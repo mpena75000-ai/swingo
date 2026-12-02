@@ -541,9 +541,8 @@
       },
       // Practice
       practice: {
-        distance: 135,
-        wind: 'calme', // 'calme' | 'face' | 'dos'
-        elevation: 'plat' // 'plat' | 'montee' | 'descente'
+        activeCategory: 'driver',
+        search: ''
       },
       // Parcours & Score
       parcours: {
@@ -562,348 +561,456 @@
     });
 
     // =========================================================================
-    // 4. MÉTÉO EN DIRECT (OPEN-METEO API SANS CLÉ REQUISE)
+    // 7. VUE 2 : PRACTICE (GUIDE TECHNIQUE & EXERCICES)
     // =========================================================================
-    async function fetchLiveWeather(lat = 48.844, lon = 2.215, cityName = 'Paris / Saint-Cloud') {
-      state.weather.loading = true;
-      if (state.currentView === 'home') renderView('home');
-
-      try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const cur = data.current;
-
-        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
-        const dirIndex = Math.round(cur.wind_direction_10m / 45) % 8;
-
-        const code = cur.weather_code;
-        let condition = 'Ensoleillé';
-        let icon = 'fa-sun';
-        if (code >= 1 && code <= 3) { condition = 'Partiellement nuageux'; icon = 'fa-cloud-sun'; }
-        else if (code >= 45 && code <= 48) { condition = 'Brume / Brouillard'; icon = 'fa-smog'; }
-        else if (code >= 51 && code <= 67) { condition = 'Pluie fine / Averses'; icon = 'fa-cloud-rain'; }
-        else if (code >= 71 && code <= 86) { condition = 'Neige / Grésil'; icon = 'fa-snowflake'; }
-        else if (code >= 95) { condition = 'Orage (Stop jeu !)'; icon = 'fa-bolt'; }
-
-        state.weather = {
-          loading: false,
-          city: cityName,
-          temp: Math.round(cur.temperature_2m),
-          windSpeed: Math.round(cur.wind_speed_10m),
-          windDir: dirs[dirIndex],
-          condition,
-          icon,
-          humidity: cur.relative_humidity_2m
-        };
-      } catch (e) {
-        // Fallback élégant en cas de mode hors-ligne
-        state.weather = {
-          loading: false,
-          city: cityName,
-          temp: 17,
-          windSpeed: 14,
-          windDir: 'O',
-          condition: 'Temps idéal',
-          icon: 'fa-cloud-sun',
-          humidity: 58
-        };
+    const PRACTICE_GUIDE_DATA = [
+      {
+        id: 'driver',
+        shortTitle: 'Driver',
+        title: 'Driver',
+        subtitle: 'Mise en jeu, angle d’attaque remontant & portée',
+        icon: 'fa-golf-ball-tee',
+        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        sections: [
+          {
+            heading: "1. Organisation et posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle', text: 'Placez la balle sur le tee en face du talon avant (le talon gauche pour un droitier).' },
+              { label: 'Hauteur du tee', text: 'Réglez le tee pour que la balle dépasse de la moitié de sa hauteur au-dessus du sommet de la face du driver.' },
+              { label: 'Stance', text: "Élargissez l'écartement des pieds à la largeur des épaules en reculant le pied droit pour créer une base stable." },
+              { label: 'Inclinaison du corps', text: "Décalez la colonne vertébrale légèrement vers la droite (à l'opposé de la cible) pour obtenir des lignes d'épaules et de hanches remontantes." },
+              { label: 'Équilibre', text: 'Conservez votre poids bien équilibré au milieu des deux pieds.' },
+              { label: 'Pression du grip', text: 'Maintenez une pression modérée (environ 4 à 5 sur 10) pour garder les poignets disponibles et libérer la vitesse du club.' }
+            ]
+          },
+          {
+            heading: "2. Dynamique du swing et zone d'impact",
+            items: [
+              { label: 'Plan de swing', text: "Du fait de la longueur du manche, le plan de swing est naturellement plus plat et s'effectue autour du corps." },
+              { label: "Point bas de l'arc", text: "Le point le plus bas de l'arc de swing se situe juste avant la balle, ce qui permet de contacter la balle dans sa phase ascendante." },
+              { label: 'Lancement et spin', text: "Cet angle d'attaque remontant optimise l'angle de décollage et réduit le taux de spin excessif pour gagner en portée et en roule." },
+              { label: 'Maintien de la tête', text: "Gardez la tête derrière la balle à l'impact pour préserver le balayage vers le haut." },
+              { label: 'Séquence de descente', text: "La descente s'amorce par un transfert de pression vers le pied avant, permettant au club d'accélérer au bon moment près de la zone de frappe." },
+              { label: 'Relâchement', text: 'Swinguez à environ 90 % de votre vitesse maximale en laissant jouer la tête de club sans chercher à forcer avec les bras.' }
+            ]
+          },
+          {
+            heading: "3. Exercice pratique pour travailler l'impact",
+            isDrill: true,
+            items: [
+              { label: 'Le drill des deux baguettes', text: 'Placez une baguette surélevée 30 cm avant la balle et une baguette au sol 10 cm après la balle. Réalisez votre swing en passant sous la première baguette puis en remontant au-dessus de la deuxième sans toucher ni l’une ni l’autre.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bois-hybrides',
+        shortTitle: 'Bois & Hybrides',
+        title: 'Bois de parcours & Hybrides',
+        subtitle: 'Contact brossé sur fairway et polyvalence en rescue',
+        icon: 'fa-wind',
+        color: 'text-sky-700 bg-sky-50 border-sky-200',
+        sections: [
+          {
+            heading: "PARTIE 1 : Bois de parcours — 1. Posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle', text: 'Placez la balle face au premier tiers gauche des pieds (légèrement à l’intérieur du talon avant).' },
+              { label: 'Position du corps & sternum', text: 'Adoptez un stance large avec le sternum légèrement en arrière de la balle.' },
+              { label: 'Ajustement de la posture', text: "Laissez tomber les bras naturellement, fléchissez les genoux et les hanches jusqu'à ce que la semelle repose à fleur de sol. Du fait du manche plus long, le club est plus incliné (flat) à l'adresse et pendant tout le swing." },
+              { label: 'Pression & Alignement', text: 'Conservez une pression de grip légère et des bras relâchés. S’utilise principalement sur le fairway (notamment sur les 2ᵉ coups de Par 5) ou sur un tee pour des mises en jeu plus courtes.' }
+            ]
+          },
+          {
+            heading: "PARTIE 1 : Bois de parcours — 2. Dynamique & zone d'impact",
+            items: [
+              { label: "Angle d'attaque", text: "Contrairement aux fers, la frappe est brossée avec un angle d'attaque neutre à légèrement remontant." },
+              { label: 'Action de la semelle', text: "L'objectif est de faire glisser la semelle du bois dans la zone d'impact sans chercher à soulever la balle artificiellement." },
+              { label: 'Démarrage & Rythme', text: 'Démarrez très doucement sur les 20 à 30 premiers centimètres pour synchroniser le corps et ressentir le poids de la tête tracté par le buste. Reposez sur un rythme régulier (en 3 temps) et swinguez à 80 % de votre vitesse maximale.' },
+              { label: 'Puissance naturelle', text: 'Le club possède déjà un volume de tête et une longueur qui génèrent de la distance ; il est inutile de chercher à forcer.' }
+            ]
+          },
+          {
+            heading: "PARTIE 1 : Bois de parcours — 3. Exercice pratique",
+            isDrill: true,
+            items: [
+              { label: 'Le drill du talon droit au sol', text: "Placer un Sandwedge sous votre talon droit. Swinguez à 80 % de vitesse en conservant le talon posé sur le club le plus longtemps possible à la descente. Cela garantit un contact glissé/remontant idéal et évite de vous précipiter vers l'avant." }
+            ]
+          },
+          {
+            heading: "PARTIE 2 : Clubs Hybrides (Rescues) — 1. Posture à l'adresse",
+            items: [
+              { label: 'Position de la balle (Fairway)', text: 'Sur le fairway (lie ras) : placez la balle en avant du sternum / légèrement en avant du centre des pieds.' },
+              { label: 'Position de la balle (Rough)', text: 'Dans le rough léger / surélevé : placez la balle plus près du talon gauche (comme pour un bois).' },
+              { label: 'Position des mains & du shaft', text: 'Élargissez légèrement le stance. Sur le fairway, posez la semelle bien à plat avec les mains très légèrement en avant de la balle.' },
+              { label: 'Hauteur du corps', text: "Ajustez la posture pour que les bras relâchés permettent à la tête de club de frôler le sol sans s'y enfoncer à l'adresse." }
+            ]
+          },
+          {
+            heading: "PARTIE 2 : Clubs Hybrides — 2. Dynamique & zone d'impact",
+            items: [
+              { label: 'Technique de jeu (Fer vs Bois)', text: "Bien que l'hybride possède une tête volumineuse tolérante, il se joue exactement comme un fer lorsqu'il est sur le fairway." },
+              { label: "Angle d'attaque", text: "Sur fairway : attaquez la balle de manière descendante (écraser légèrement la balle et prendre un léger divot juste après l'impact). Dans le rough : balayez davantage la balle avec une trajectoire plus portée." },
+              { label: 'Moteur du swing', text: 'Laissez la rotation du corps (hanches et épaules) guider le geste. Gardez des bras très neutres sans chercher à prendre une amplitude trop haute.' },
+              { label: 'Démarrage', text: 'Un démarrage lent sur les 20–30 premiers centimètres garantit la fluidité et le centrage.' }
+            ]
+          },
+          {
+            heading: "PARTIE 2 : Clubs Hybrides — 3. Exercice pratique",
+            isDrill: true,
+            items: [
+              { label: 'Le drill de la serviette derrière la balle', text: "Posez une serviette pliée à exactement une longueur de face de club derrière la balle. Swinguez en contactant la balle sans toucher la serviette. Cet exercice impose un angle d'attaque descendant propre et élimine les grattes avant l'impact." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'fers-longs',
+        shortTitle: 'Fers longs',
+        title: 'Les Fers Longs (Fers 3, 4 et 5)',
+        subtitle: 'Takeaway lent, rythme régulier et confiance au loft',
+        icon: 'fa-ruler-vertical',
+        color: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+        sections: [
+          {
+            heading: "1. Organisation et posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle', text: 'Placez la balle au niveau du talon gauche / au centre-avant des pieds. Lors des mises en jeu, l’utilisation d’un petit tee aide à faciliter le contact.' },
+              { label: 'Ajustement du corps', text: 'Adoptez une posture athlétique avec le buste incliné depuis les hanches et le poids bien réparti au milieu des pieds. Évitez de reculer la balle exagérément vers le pied droit, ce qui fermerait inutilement le loft naturel du club.' },
+              { label: 'Grip & Alignement', text: 'Maintenez une pression de grip relâchée (environ 4 à 5 sur 10) pour ne pas crisper les avant-bras. Veillez à ce que les pieds et les épaules soient parfaitement parallèles à la ligne de jeu.' }
+            ]
+          },
+          {
+            heading: "2. Dynamique du swing et zone d'impact",
+            items: [
+              { label: 'Le secret du Démarrage (Takeaway)', text: "Démarrer le swing très doucement sur les 20 à 30 premiers centimètres. Ce tempo lent empêche d'arracher le club avec les bras et permet de synchroniser la rotation du corps, qui vient tracter naturellement le poids de la tête de club." },
+              { label: 'Rythme & Intention', text: 'Ne cherchez surtout pas à forcer la frappe sous prétexte que le fer est long et fermé. Conservez le rythme régulier et complet d’un swing de fer court ou de wedge.' },
+              { label: "Angle d'attaque & Point bas", text: 'Conservez la technique propre aux fers avec un angle d’attaque légèrement descendant (contact balle puis terre), le point bas du swing se situant après la balle. Faites confiance à la face du club sans chercher à soulever la balle avec les mains.' }
+            ]
+          },
+          {
+            heading: "3. Exercice pratique pour travailler l'impact",
+            isDrill: true,
+            items: [
+              { label: 'Le drill du démarrage cadencé sur tee', text: "Mise en place : Surélevez la balle sur un petit tee au practice. Exécution : Concentrez toute votre attention sur les 30 premiers centimètres du Takeaway en les jouant au ralenti, puis laissez la chaîne cinétique du corps accélérer le club vers l'impact sans forcer, jusqu'à un finish équilibré tenu 2 secondes." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'fers-moyens',
+        shortTitle: 'Fers moyens',
+        title: 'Les Fers Moyens (Fers 6, 7, 8 et 9)',
+        subtitle: 'Compression balle-terre et point bas après la balle',
+        icon: 'fa-crosshairs',
+        color: 'text-teal-700 bg-teal-50 border-teal-200',
+        sections: [
+          {
+            heading: "1. Organisation et posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle', text: "Placez la balle au centre des pieds (légèrement en avant du centre pour le fer 6, et au centre exact pour les fers 7, 8 et 9). Les mains se trouvent très légèrement en avant de la balle, alignées avec la cuisse avant, créant une inclinaison naturelle du shaft." },
+              { label: 'Posture & Stance', text: "Adoptez une posture athlétique avec un stance écarté de la largeur des épaules. Fléchissez le buste depuis les hanches en conservant le dos droit et le menton relevé pour laisser pivoter l'épaule avant au backswing." },
+              { label: 'Grip & Alignement', text: "Conservez une pression de grip relâchée (4 à 5 sur 10) pour libérer l'action naturelle des poignets. Alignez strictement vos pieds, vos hanches et vos épaules de façon parallèle à la ligne de jeu." }
+            ]
+          },
+          {
+            heading: "2. Dynamique du swing et zone d'impact",
+            items: [
+              { label: 'Compression Balle-Terre', text: "Les fers moyens nécessitent un contact balle puis terre. Le club doit impérativement contacter la balle dans une phase descendante avec un angle d'attaque négatif (environ -3° à -4°)." },
+              { label: 'Position du Point Bas (Low Point)', text: "Le point le plus bas de l'arc de swing se situe 10 à 15 cm APRÈS la balle. Faites entièrement confiance au loft naturel du club et ne cherchez jamais à « cueillir » ou soulever la balle avec les mains." },
+              { label: 'Stabilité du centre de rotation', text: "Gardez l'axe de la colonne vertébrale parfaitement centré du démarrage jusqu'à l'impact. La descente est amorcée par une reprise d'appui sur le pied avant, permettant au club de tomber naturellement sous l'effet de la gravité et de créer le retard d'armement (lag)." }
+            ]
+          },
+          {
+            heading: "3. Exercice pratique pour travailler l'impact",
+            isDrill: true,
+            items: [
+              { label: 'Le drill du couvre-club derrière la balle', text: "Mise en place : Posez un couvre-club (ou une serviette pliée) à environ 2 à 3 longueurs de tête de club derrière la balle. Exécution : Swinguez en vous concentrant sur une rotation centrée autour de la colonne vertébrale. L'objectif est de frapper la balle en descendant pour créer un divot juste après, sans jamais toucher l'obstacle posé derrière." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'wedges',
+        shortTitle: 'Wedges',
+        title: 'Les Wedges (PW, GW, SW & LW)',
+        subtitle: 'Précision à moins de 100 m & étalonnage des amplitudes',
+        icon: 'fa-bullseye',
+        color: 'text-amber-700 bg-amber-50 border-amber-200',
+        sections: [
+          {
+            heading: "1. Organisation et posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle', text: 'Placez la balle en arrière du centre des pieds (plus proche du pied droit).' },
+              { label: 'Position des mains & du shaft', text: "Positionnez les mains en avant de la balle à l'adresse. L'inclinaison naturelle du shaft exploite le bounce (rebond) de la semelle (souvent environ 10° d'angle) et préprogramme un contact descendant pur." },
+              { label: 'Posture & Stance', text: "Réduisez l'écartement des pieds par rapport aux fers pour limiter l'amplitude inutile du bas du corps. Inclinez le buste de manière à ce que le club soit suspendu à fleur de sol sans appuyer sur l'herbe, et maintenez le centre du corps (axe de rotation) parfaitement fixe au-dessus de la balle." },
+              { label: 'Grip & Pression', text: 'Maintenez un grip relâché. Pour raccourcir la portée de 5 à 7 mètres tout en conservant une accélération franche, vous pouvez descendre la prise sur le manche (gripper plus court).' }
+            ]
+          },
+          {
+            heading: "2. Dynamique du swing et zone d'impact",
+            items: [
+              { label: "Angle d'attaque descendant", text: "Contactez la balle en descendant (angle d'attaque négatif) pour impacter la balle avant le sol et créer un léger divot après la balle. Ne cherchez jamais à « cueillir » ou soulever la balle sous prétexte que le club est ouvert ; laissez tomber le club naturellement sous l'action de la gravité." },
+              { label: 'Système de Wedging & Demi-swing', text: 'Le jeu de wedge (PW 44-48°, GW 50-55°, SW 54-57°, LW 58-64°) s’utilise pour les attaques de green et le jeu de précision à moins de 100 mètres. Le demi-swing demande d’armer complètement les poignets et de tourner les épaules avec les bras connectés au buste.' },
+              { label: 'Gestion des distances (Rythme & Amplitude)', text: "Conservez toujours le même rythme de swing et faites varier uniquement l'amplitude de la montée (mains parallèles au sol, 3/4 swing, plein swing) ou la hauteur de prise sur le grip. Gardez la tête immobile au démarrage et veillez à toujours accélérer vers la cible à la traversée." }
+            ]
+          },
+          {
+            heading: "3. Exercices pratiques pour travailler l'impact",
+            isDrill: true,
+            items: [
+              { label: 'Le drill de la serviette sous les aisselles', text: "Mise en place : Placer une serviette sous les deux bras/aisselles. Exécution : Effectuer des demi-swings en veillant à ce que la serviette reste bien plaquée sous les bras. Cela empêche les bras de s'isoler du corps, force la rotation du buste et permet d'étalonner un demi-swing régulier et reproductible." },
+              { label: 'Drill complémentaire des 3 amplitudes', text: "Avec le même wedge et à rythme égal, jouez des coups à 3 amplitudes d'élan (mains à hauteur de hanches, 3/4 de swing, swing complet) pour enregistrer précisément vos 3 distances de portée repères." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'putting',
+        shortTitle: 'Putting',
+        title: 'Le Putting',
+        subtitle: 'Balancier des épaules, métronome et dosage sur green',
+        icon: 'fa-flag-checkered',
+        color: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+        sections: [
+          {
+            heading: "1. Organisation et posture à l'adresse (Set-up)",
+            items: [
+              { label: 'Position de la balle & du corps', text: "Écartez les pieds de la largeur des épaules et positionnez la balle légèrement sur le pied avant. Le poids du corps est légèrement porté vers l'avant pour offrir une assise stable et ancrée sur le green." },
+              { label: 'Position des yeux & du shaft', text: "Placez les yeux directement au-dessus de la balle. Visualisez une ligne perpendiculaire au sol au niveau de la balle : le putter, les mains et les yeux doivent s'y trouver parfaitement alignés." },
+              { label: 'Grip & Alignement des bras', text: 'Adoptez un grip compact spécifique au putting avec les bras conservés près du corps. La face du putter doit être orientée perpendiculairement vers la cible.' }
+            ]
+          },
+          {
+            heading: '2. Dynamique du mouvement, dosage et trajectoire',
+            items: [
+              { label: 'Mouvement du balancier', text: "Contrairement aux autres clubs du sac, le putter s'utilise sans swing complet du corps, mais uniquement par un mouvement de balancier des épaules et des bras, les poignets devant rester strictement fixes." },
+              { label: 'Le secret du Dosage (Rythme & Amplitude)', text: "Conservez toujours le même rythme de métronome, quelle que soit la distance qui vous sépare du trou. Pour faire varier la portée de la balle, modifiez uniquement l'amplitude du balancier." },
+              { label: 'Traversée & Fixité de la tête', text: "Traversez la balle en finissant votre geste : le putter doit couvrir après l'impact la même distance d'amplitude qu'à la montée. Conservez la tête et le regard parfaitement immobiles à l'emplacement de la balle (ou du marque-balle) après l'impact." },
+              { label: 'Spécificités selon la distance', text: "Longs putts (10–12 m) : pour obtenir un roule fluide sans forcer le rythme, laissez la pointe du putter se refermer très légèrement lors de la traversée. Putts courts (< 1 m) : assurez un guidage direct en conservant l'axe du corps fixe et en visualisant l'arrière du trou." }
+            ]
+          },
+          {
+            heading: '3. Exercices pratiques pour travailler le putting',
+            isDrill: true,
+            items: [
+              { label: 'Le drill des 3 amplitudes de dosage', text: "Installez 3 balles à l'adresse. Jouez les 3 balles en conservant exactement le même rythme, mais en variant l'amplitude du balancier (1ʳᵉ balle : élan limité à l'intérieur du pied droit ; 2ᵉ balle : pointe du pied droit ; 3ᵉ balle : au-delà du pied droit). Observez l'étalonnage naturel des 3 distances obtenues." },
+              { label: 'Le drill de la poussée pour les putts courts', text: "Placez-vous à 80 cm du trou. Sans prendre d'élan à la montée, poussez directement la balle dans le trou en gardant le corps et la colonne immobiles. Répétez ce mouvement pendant quelques minutes pour calibrer l'orientation de la face, puis réintégrez un léger élan avec cette même sensation de poussée." },
+              { label: 'Le drill du cercle de tees', text: "Formez un cercle d'une longueur de club autour d'un trou à l'aide de tees, puis placez-vous avec 5 balles à 3 ou 4 longueurs de club. Jouez vos 5 balles en visant la zone de sécurité. Une fois les 5 balles logées dans le cercle, réduisez le diamètre d'un grip pour augmenter l'exigence de précision." }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'corrections',
+        shortTitle: 'Corrections & Lies',
+        title: 'Corrections et situations délicates',
+        subtitle: 'Slice, grattes/tops, bunkers et lies en pente',
+        icon: 'fa-wrench',
+        color: 'text-rose-700 bg-rose-50 border-rose-200',
+        sections: [
+          {
+            heading: '1. Comment Éviter le Slice',
+            items: [
+              { label: 'Principe', text: "Le slice (balle qui démarre à gauche puis fuit fortement vers la droite pour un droitier) est causé par une face de club ouverte à l'impact par rapport à un chemin de club orienté de l'extérieur vers l'intérieur." },
+              { label: 'A. Causes Principales', text: "Mauvais alignement (70 à 90 % des cas : aligné trop à droite, déclenchant un coup d'épaule par-dessus la ligne), grip trop faible (main gauche trop tournée à gauche) ou épaules ouvertes à l'adresse." },
+              { label: 'B. Ajustements Techniques', text: "Alignement square (pieds, genoux, hanches et épaules strictement parallèles à la ligne de jeu), grip renforcé (2 à 3 phalanges main gauche visibles, pression 4-5/10) et chute verticale du club dans la gravité au sommet du backswing." },
+              { label: 'C. Exercices Anti-Slice', text: "Drill des pouces (FFGolf : pouces devant à la montée, pouces derrière à la descente) ; Drill du papillon (FFGolf : ouvrir les ailes à la montée, fermer en boucle intérieur-extérieur à la descente) ; Drill des baguettes à 45° au sol." }
+            ]
+          },
+          {
+            heading: '2. Comment Éviter les Grattes et les Tops',
+            items: [
+              { label: 'A. Causes Principales', text: "L'illusion de vouloir « soulever » la balle (amène le point bas avant la balle = gratte, puis redressement = top), déplacement latéral de l'axe (Sway) sans retour sur la jambe avant, ou perte de posture." },
+              { label: 'B. Ajustements Techniques', text: "Accepter l'angle d'attaque négatif sur tous les fers (point bas 10 à 15 cm après la balle), placer le sternum légèrement en avant de la balle à l'adresse et relancer la descente par un ancrage dans le talon avant." },
+              { label: 'C. Exercices Anti-Gratte / Anti-Top', text: "Drill de la serviette derrière la balle ; Drill des 3 balles et lecture du divot (Paul Lambersens : divot démarrant pile sur la balle du milieu) ; Drill du couvre-club 2 à 3 têtes derrière ; Drill des 4 balles de profondeur (tee haut, tee bas, sol ras, sol profond)." }
+            ]
+          },
+          {
+            heading: '3. La Technique des Bunkers (Green & Fairway)',
+            items: [
+              { label: 'A. Bunker de Green (Sortie courte)', text: "Objectif : faire glisser le bounce du Sand Wedge sous la balle pour projeter une tranche de sable. Set-up : face ouverte (1-2 cm à droite), stance ouvert à gauche, balle légèrement en arrière du sternum, pieds enfoncés de 1-2 cm. Élan complet avec armement rapide et accélération franche à la traversée." },
+              { label: 'B. Bunker de Fairway (Distance 150 m)', text: "Objectif : contact pur balle-sable (toucher impérativement la balle avant le sable). Raccourcir le grip de 2-3 cm, balle légèrement plus sur le pied droit, armer tôt les poignets à la montée et garder le centre du swing fixe sans sway." }
+            ]
+          },
+          {
+            heading: '4. Les Situations et Lies Difficiles',
+            items: [
+              { label: 'A. Balle plus basse que les pieds', text: "Fléchissez davantage les genoux et les hanches (posture plus assise) sans baisser le haut du dos. La balle part naturellement en fade (à droite) : visez à gauche de la cible. Finish légèrement plus restreint." },
+              { label: 'B. Balle plus haute que les pieds', text: "Conservez une posture normale mais grippez plus bas sur le manche. La balle tourne naturellement en draw (à gauche) : visez plus à droite de la cible." },
+              { label: 'C. Balle en descente (Pente vers l’avant)', text: "Inclinez la ligne des épaules parallèlement à la pente, poids ancré sur la jambe avant (aval). Prenez un club plus ouvert (ex : fer 8 au lieu de fer 6) et accompagnez la pente vers le bas." },
+              { label: 'D. Approche dans le Rough Épais', text: "Prenez votre Sand Wedge et ouvrez légèrement la face. Armez rapidement et verticalement les poignets au backswing, gardez les bras connectés au corps et engagez une rotation puissante du buste pour traverser l'herbe." }
+            ]
+          }
+        ]
       }
-      if (state.currentView === 'home') renderView('home');
+    ];
+
+    function selectPracticeCategory(catId) {
+      state.practice.activeCategory = catId;
+      state.practice.search = '';
+      renderView('practice');
     }
 
-    function locateUserWeather() {
-      if (!navigator.geolocation) {
-        showToast("Géolocalisation non disponible sur cet appareil");
-        return;
+    function updatePracticeSearch(val) {
+      state.practice.search = val;
+      const listEl = document.getElementById('practice-content-list');
+      const clearBtn = document.getElementById('practice-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', val.trim().length === 0);
+      if (listEl) listEl.innerHTML = renderPracticeSectionsHTML();
+    }
+
+    function clearPracticeSearch() {
+      state.practice.search = '';
+      const input = document.getElementById('practice-search-input');
+      if (input) {
+        input.value = '';
+        input.focus();
       }
-      showToast("Recherche de votre position...");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          fetchLiveWeather(pos.coords.latitude, pos.coords.longitude, "Position actuelle");
-          showToast("Météo locale actualisée");
-        },
-        () => {
-          showToast("Accès GPS refusé, météo Paris affichée");
+      updatePracticeSearch('');
+    }
+
+    function renderPracticeSectionsHTML() {
+      const q = (state.practice.search || '').trim();
+      const normQ = normalizeText(q);
+
+      if (normQ) {
+        const results = [];
+        PRACTICE_GUIDE_DATA.forEach(cat => {
+          cat.sections.forEach(sec => {
+            const matchingItems = sec.items.filter(it =>
+              normalizeText(it.label).includes(normQ) ||
+              normalizeText(it.text).includes(normQ) ||
+              normalizeText(sec.heading).includes(normQ)
+            );
+            if (matchingItems.length > 0) {
+              results.push({ cat, sec, items: matchingItems });
+            }
+          });
+        });
+
+        if (results.length === 0) {
+          return `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80 shadow-sm space-y-2">
+              <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300"></i>
+              <div class="text-sm font-extrabold text-slate-800">Aucun passage trouvé</div>
+              <p class="text-xs text-slate-500">Essayez « tee », « slice », « bunker », « grip », « serviette » ou « dosage ».</p>
+            </div>
+          `;
         }
-      );
-    }
 
-    // =========================================================================
-    // 5. NAVIGATION & HELPERS UI
-    // =========================================================================
-    function navigateTo(viewName) {
-      state.currentView = viewName;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-golf-800', 'bg-golf-50', 'font-bold');
-        btn.classList.add('text-slate-400');
-      });
-      const activeBtn = document.getElementById(`nav-${viewName}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('text-slate-400');
-        activeBtn.classList.add('text-golf-800', 'bg-golf-50', 'font-bold');
-      }
-      const main = document.getElementById('main-content');
-      main.scrollTop = 0;
-      renderView(viewName);
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
-    }
-
-    function renderView(viewName) {
-      const container = document.getElementById('main-content');
-      if (viewName === 'home') container.innerHTML = getHomeHTML();
-      else if (viewName === 'practice') container.innerHTML = getPracticeHTML();
-      else if (viewName === 'parcours') container.innerHTML = getParcoursHTML();
-      else if (viewName === 'regles') container.innerHTML = getReglesHTML();
-    }
-
-    // =========================================================================
-    // 6. VUE 1 : ACCUEIL & MÉTÉO GOLF
-    // =========================================================================
-    function getGolfWeatherAdvice(w) {
-      const tips = [];
-      if (w.windSpeed >= 25) {
-        tips.push("Vent soutenu : jouez balle basse (« punch shot ») et prenez 1 à 2 clubs supplémentaires contre le vent.");
-      } else if (w.windSpeed >= 15) {
-        tips.push("Brise modérée : surveillez les drapeaux au-dessus des arbres avant de choisir votre fer.");
-      } else {
-        tips.push("Vent faible : conditions optimales pour attaquer les drapeaux en confiance.");
+        return results.map(({ cat, sec, items }) => `
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border ${cat.color}">
+                ${cat.shortTitle}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400 text-right">${sec.heading}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${items.map(it => `
+                <div class="${sec.isDrill ? 'bg-amber-50/70 border-amber-200/80' : 'bg-slate-50 border-slate-100'} rounded-2xl p-3 border">
+                  <div class="text-xs font-extrabold text-slate-900 mb-1">${highlightMatch(it.label, q)}</div>
+                  <p class="text-xs text-slate-700 leading-relaxed">${highlightMatch(it.text, q)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
       }
 
-      if (w.temp <= 10) {
-        tips.push("Air frais et dense : la balle vole environ 5 à 8 % moins loin, sur-clubbez d'un demi-club.");
-      } else if (w.temp >= 25) {
-        tips.push("Temps chaud : la balle porte plus loin, hydratez-vous régulièrement sur le parcours.");
-      } else {
-        tips.push("Température idéale pour un bon relâchement musculaire dès le trou n°1.");
-      }
-      return tips;
-    }
-
-    function getHomeHTML() {
-      const w = state.weather;
-      const advices = getGolfWeatherAdvice(w);
+      const activeCat = PRACTICE_GUIDE_DATA.find(c => c.id === state.practice.activeCategory) || PRACTICE_GUIDE_DATA[0];
 
       return `
-        <div class="view-fade flex flex-col justify-between min-h-full gap-4">
-          <!-- Carte Météo Golf Live -->
-          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 relative overflow-hidden">
-            <div class="flex items-start justify-between mb-4">
-              <div>
-                <div class="flex items-center gap-1.5 text-xs font-bold text-golf-700 uppercase tracking-wider">
-                  <i class="fa-solid fa-location-dot"></i>
-                  <span>${w.city}</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">Conditions de jeu en direct</p>
-              </div>
-              <button onclick="locateUserWeather()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-golf-50 text-slate-600 hover:text-golf-700 flex items-center justify-center transition-colors" title="Actualiser avec ma position GPS">
-                <i class="fa-solid fa-crosshairs text-sm"></i>
-              </button>
+        <!-- En-tête de la fiche technique sélectionnée -->
+        <div class="bg-gradient-to-br from-golf-950 via-golf-900 to-emerald-800 rounded-3xl p-5 text-white shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+              <i class="fa-solid ${activeCat.icon} text-emerald-300 text-base"></i>
             </div>
-
-            <div class="flex items-center justify-between my-5">
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-500 text-3xl shadow-inner">
-                  <i class="fa-solid ${w.icon}"></i>
-                </div>
-                <div>
-                  <div class="text-5xl font-extrabold text-slate-900 tracking-tight">${w.temp}°<span class="text-xl font-semibold text-slate-400">C</span></div>
-                  <div class="text-sm font-semibold text-slate-600 mt-0.5">${w.condition}</div>
-                </div>
-              </div>
-
-              <div class="bg-slate-50 rounded-2xl px-4 py-3 border border-slate-100 text-right">
-                <div class="text-[11px] font-bold text-slate-400 uppercase">Vent (${w.windDir})</div>
-                <div class="text-lg font-extrabold text-slate-800 flex items-center justify-end gap-1.5 mt-0.5">
-                  <i class="fa-solid fa-wind text-sky-500 text-sm"></i>
-                  <span>${w.windSpeed} <span class="text-xs font-medium text-slate-500">km/h</span></span>
-                </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Humidité ${w.humidity}%</div>
-              </div>
-            </div>
-
-            <!-- Conseils stratégiques liés à la météo -->
-            <div class="bg-golf-50/90 rounded-2xl p-4 border border-golf-100 space-y-2.5 mt-2">
-              <div class="text-xs font-extrabold text-golf-900 uppercase tracking-wider flex items-center gap-1.5">
-                <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                <span>Stratégie du jour</span>
-              </div>
-              ${advices.map(t => `<p class="text-[13px] text-golf-900/90 leading-relaxed flex items-start gap-2"><span class="text-golf-600 mt-0.5">•</span><span>${t}</span></p>`).join('')}
+            <div>
+              <h3 class="text-base font-extrabold leading-tight">${activeCat.title}</h3>
+              <p class="text-xs text-emerald-200/90 mt-0.5">${activeCat.subtitle}</p>
             </div>
           </div>
+        </div>
 
-          <!-- Encart Conseil Technique / Mental du jour -->
-          <div class="bg-gradient-to-r from-slate-800 to-slate-900 rounded-3xl p-5 text-white shadow-sm">
-            <div class="flex items-center gap-2 text-emerald-400 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-brain"></i>
-              <span>Routine & Tempo</span>
-            </div>
-            <p class="text-sm text-slate-100 font-medium leading-relaxed">
-              « Engagez votre cible avant d'entrer dans votre stance : une décision claire libère le relâchement du swing. »
-            </p>
-          </div>
+        <!-- Sections détaillées (Set-up, Dynamique, Exercices) -->
+        <div class="space-y-3">
+          ${activeCat.sections.map((sec, sIdx) => `
+            <details class="group bg-white rounded-3xl shadow-sm border ${sec.isDrill ? 'border-amber-200/90' : 'border-slate-200/80'} overflow-hidden" open>
+              <summary class="flex items-center justify-between p-4 cursor-pointer select-none ${sec.isDrill ? 'bg-amber-50/50' : ''}">
+                <div class="flex items-center gap-2.5 pr-2">
+                  <span class="w-6 h-6 rounded-lg ${sec.isDrill ? 'bg-amber-500 text-white' : 'bg-golf-100 text-golf-800'} text-xs font-extrabold flex items-center justify-center shrink-0">
+                    ${sec.isDrill ? '<i class="fa-solid fa-dumbbell text-[10px]"></i>' : (sIdx + 1)}
+                  </span>
+                  <span class="text-xs font-extrabold text-slate-900 leading-snug">${sec.heading}</span>
+                </div>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+              </summary>
+              <div class="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+                ${sec.items.map(it => `
+                  <div class="${sec.isDrill ? 'bg-amber-50/60 border-amber-200/70' : 'bg-slate-50 border-slate-100'} rounded-2xl p-3 border">
+                    <div class="text-xs font-extrabold ${sec.isDrill ? 'text-amber-900' : 'text-golf-900'} mb-1 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full ${sec.isDrill ? 'bg-amber-500' : 'bg-golf-600'} shrink-0"></span>
+                      <span>${it.label}</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed pl-3">${it.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          `).join('')}
         </div>
       `;
     }
 
-    // =========================================================================
-    // 7. VUE 2 : PRACTICE & SIMULATEUR DE CLUB
-    // =========================================================================
-    function getClubRecommendation(realDist, wind, elevation) {
-      let adjustedDist = realDist;
-
-      // Ajustement vent
-      if (wind === 'face') adjustedDist = Math.round(adjustedDist * 1.10);
-      else if (wind === 'dos') adjustedDist = Math.round(adjustedDist * 0.92);
-
-      // Ajustement dénivelé
-      if (elevation === 'montee') adjustedDist += 8;
-      else if (elevation === 'descente') adjustedDist -= 7;
-
-      const clubs = [
-        { name: 'Sand Wedge (56°)', min: 0, max: 85, loft: '56°', traj: 'Haute & stoppante', tip: 'Gardez les mains devant la balle à l’impact, tempo doux 75%.' },
-        { name: 'Pitching Wedge (PW)', min: 86, max: 110, loft: '45°', traj: 'Haute contrôlée', tip: 'Privilégiez un swing rythmé plutôt que de forcer le wedge.' },
-        { name: 'Fer 9', min: 111, max: 122, loft: '40°', traj: 'Moyenne-Haute', tip: 'Balle centrée dans le stance, finish équilibré face à la cible.' },
-        { name: 'Fer 8', min: 123, max: 134, loft: '35°', traj: 'Pénétrante haute', tip: 'Idéal pour attaquer le cœur du green en sécurité.' },
-        { name: 'Fer 7', min: 135, max: 146, loft: '31°', traj: 'Équilibrée', tip: 'Club de référence : tournez pleinement les épaules au backswing.' },
-        { name: 'Fer 6', min: 147, max: 158, loft: '27°', traj: 'Moyenne tendue', tip: 'Balayez l’herbe sans chercher à soulever la balle.' },
-        { name: 'Fer 5', min: 159, max: 170, loft: '24°', traj: 'Tendue', tip: 'Assurez un bon transfert de poids vers la jambe avant.' },
-        { name: 'Hybride 4 (22°)', min: 171, max: 188, loft: '22°', traj: 'Longue & tolérante', tip: 'Jouez-le comme un fer moyen avec un rythme fluide.' },
-        { name: 'Bois 3 (15°)', min: 189, max: 215, loft: '15°', traj: 'Puissante', tip: 'Balle placée légèrement vers le talon avant, balayage large.' },
-        { name: 'Driver (10.5°)', min: 216, max: 350, loft: '10.5°', traj: 'Maximale (Tee)', tip: 'Frappez en remontant légèrement sur la balle pour optimiser le carry.' }
-      ];
-
-      const selected = clubs.find(c => adjustedDist >= c.min && adjustedDist <= c.max) || clubs[clubs.length - 1];
-      return { adjustedDist, club: selected };
-    }
-
-    function updatePracticeDistance(val) {
-      state.practice.distance = parseInt(val, 10);
-      renderView('practice');
-    }
-
-    function setPracticeWind(val) {
-      state.practice.wind = val;
-      renderView('practice');
-    }
-
-    function setPracticeElevation(val) {
-      state.practice.elevation = val;
-      renderView('practice');
-    }
-
     function getPracticeHTML() {
-      const { distance, wind, elevation } = state.practice;
-      const { adjustedDist, club } = getClubRecommendation(distance, wind, elevation);
+      const activeId = state.practice.activeCategory;
+      const currentSearch = state.practice.search || '';
 
       return `
-        <div class="view-fade space-y-5">
+        <div class="view-fade space-y-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Simulateur de Club</h2>
-            <p class="text-xs text-slate-500">Étalonnage intelligent selon la distance, le vent et le dénivelé</p>
+            <h2 class="text-lg font-extrabold text-slate-900">Guide Technique & Practice</h2>
+            <p class="text-xs text-slate-500">Set-up, dynamique de swing, exercices et corrections</p>
           </div>
 
-          <!-- Carte Réglage Distance -->
-          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-5">
-            <div class="flex items-end justify-between">
-              <div>
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Distance réelle au drapeau</span>
-                <div class="text-4xl font-extrabold text-slate-900 mt-0.5">${distance} <span class="text-base font-semibold text-slate-400">mètres</span></div>
-              </div>
-              <div class="text-right">
-                <span class="text-[10px] font-bold text-golf-700 bg-golf-50 px-2.5 py-1 rounded-full border border-golf-200">
-                  Distance jouée : ${adjustedDist} m
-                </span>
-              </div>
-            </div>
-
-            <!-- Slider -->
-            <div class="space-y-2">
-              <input type="range" min="40" max="240" step="1" value="${distance}"
-                oninput="updatePracticeDistance(this.value)"
-                class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-golf-700">
-              <div class="flex justify-between text-[10px] font-bold text-slate-400">
-                <span>40 m (Approche)</span>
-                <span>140 m (Fer 7)</span>
-                <span>240 m (Drive)</span>
-              </div>
-            </div>
-
-            <!-- Boutons Vent -->
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Conditions de vent</label>
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="setPracticeWind('dos')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${wind === 'dos' ? 'bg-golf-800 text-white border-golf-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  <i class="fa-solid fa-arrow-down mr-1"></i> Vent dos
-                </button>
-                <button onclick="setPracticeWind('calme')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${wind === 'calme' ? 'bg-golf-800 text-white border-golf-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  <i class="fa-solid fa-minus mr-1"></i> Calme
-                </button>
-                <button onclick="setPracticeWind('face')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${wind === 'face' ? 'bg-golf-800 text-white border-golf-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  <i class="fa-solid fa-arrow-up mr-1"></i> Vent face
-                </button>
-              </div>
-            </div>
-
-            <!-- Boutons Dénivelé -->
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Dénivelé du green</label>
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="setPracticeElevation('descente')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${elevation === 'descente' ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  <i class="fa-solid fa-arrow-trend-down mr-1"></i> Descente
-                </button>
-                <button onclick="setPracticeElevation('plat')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${elevation === 'plat' ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  Plat
-                </button>
-                <button onclick="setPracticeElevation('montee')" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${elevation === 'montee' ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                  <i class="fa-solid fa-arrow-trend-up mr-1"></i> Montée
-                </button>
-              </div>
-            </div>
+          <!-- Recherche rapide dans tout le guide -->
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            <input
+              id="practice-search-input"
+              type="text"
+              value="${currentSearch.replace(/"/g, '&quot;')}"
+              oninput="updatePracticeSearch(this.value)"
+              placeholder="Rechercher un club, un drill, slice, bunker..."
+              class="w-full bg-white border border-slate-200 text-slate-900 placeholder-slate-400 text-xs font-semibold rounded-2xl pl-10 pr-10 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-golf-600 focus:border-transparent"
+            />
+            <button
+              id="practice-search-clear"
+              onclick="clearPracticeSearch()"
+              class="${currentSearch.trim() ? '' : 'hidden'} absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
 
-          <!-- Carte Résultat Club Recommandé -->
-          <div class="bg-gradient-to-br from-golf-900 to-emerald-800 rounded-3xl p-5 text-white shadow-md">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Club conseillé</span>
-              <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Loft ${club.loft}</span>
-            </div>
-            <div class="text-2xl font-extrabold tracking-tight mb-1">${club.name}</div>
-            <div class="text-xs text-emerald-200 font-medium mb-4">Trajectoire : ${club.traj}</div>
-            <div class="bg-black/20 rounded-2xl p-3.5 text-xs text-emerald-50 leading-relaxed border border-white/10">
-              <i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i> ${club.tip}
-            </div>
+          <!-- Sélecteur de chapitres (7 thèmes) -->
+          <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+            ${PRACTICE_GUIDE_DATA.map(cat => {
+              const isActive = !currentSearch.trim() && cat.id === activeId;
+              return `
+                <button onclick="selectPracticeCategory('${cat.id}')"
+                  class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition-all flex items-center gap-1.5 ${isActive ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  <i class="fa-solid ${cat.icon} text-[11px] ${isActive ? 'text-emerald-300' : 'text-golf-700'}"></i>
+                  <span>${cat.shortTitle}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
 
-          <!-- Mémo Checklist Pré-Swing -->
-          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
-            <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-3">Checklist Practice & Parcours</h3>
-            <div class="space-y-2.5 text-xs text-slate-600">
-              <div class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-golf-100 text-golf-700 font-bold flex items-center justify-center shrink-0">1</span>
-                <span><strong>Grip & Posture :</strong> Pression légère (4/10), dos droit et genoux déverrouillés.</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-golf-100 text-golf-700 font-bold flex items-center justify-center shrink-0">2</span>
-                <span><strong>Alignement :</strong> Choisissez un repère intermédiaire 1 mètre devant la balle.</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-golf-100 text-golf-700 font-bold flex items-center justify-center shrink-0">3</span>
-                <span><strong>Rythme :</strong> Montée calme, accélération progressive à travers la balle.</span>
-              </div>
-            </div>
+          <!-- Contenu du chapitre ou résultats de recherche -->
+          <div id="practice-content-list" class="space-y-3">
+            ${renderPracticeSectionsHTML()}
           </div>
         </div>
       `;
