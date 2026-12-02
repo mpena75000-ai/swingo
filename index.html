@@ -561,6 +561,235 @@
     });
 
     // =========================================================================
+    // 4. NAVIGATION & UTILITAIRES UI
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function navigateTo(view) {
+      state.currentView = view;
+
+      // Mise à jour de la barre de navigation inférieure
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-golf-800', 'bg-golf-50');
+        btn.classList.add('text-slate-400');
+        const label = btn.querySelector('span');
+        if (label) {
+          label.classList.remove('font-bold');
+          label.classList.add('font-semibold');
+        }
+      });
+
+      const activeBtn = document.getElementById(`nav-${view}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('text-golf-800', 'bg-golf-50');
+        const label = activeBtn.querySelector('span');
+        if (label) {
+          label.classList.remove('font-semibold');
+          label.classList.add('font-bold');
+        }
+      }
+
+      renderView(view);
+      const main = document.getElementById('main-content');
+      if (main) main.scrollTop = 0;
+    }
+
+    function renderView(view) {
+      const container = document.getElementById('main-content');
+      if (!container) return;
+
+      switch (view) {
+        case 'home':
+          container.innerHTML = getHomeHTML();
+          break;
+        case 'practice':
+          container.innerHTML = getPracticeHTML();
+          break;
+        case 'parcours':
+          container.innerHTML = getParcoursHTML();
+          break;
+        case 'regles':
+          container.innerHTML = getReglesHTML();
+          break;
+        default:
+          container.innerHTML = getHomeHTML();
+      }
+    }
+
+    // =========================================================================
+    // 5. MODULE MÉTÉO EN DIRECT (OPEN-METEO ÎLE-DE-FRANCE)
+    // =========================================================================
+    function degreesToCardinal(deg) {
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      return dirs[Math.round(deg / 45) % 8];
+    }
+
+    function mapWeatherCode(code) {
+      if (code === 0) return { label: 'Ciel dégagé', icon: 'fa-sun' };
+      if (code <= 3) return { label: 'Éclaircies', icon: 'fa-cloud-sun' };
+      if (code <= 48) return { label: 'Brouillard', icon: 'fa-smog' };
+      if (code <= 67) return { label: 'Pluie fine', icon: 'fa-cloud-rain' };
+      if (code <= 77) return { label: 'Averses fraîches', icon: 'fa-snowflake' };
+      if (code <= 82) return { label: 'Averses', icon: 'fa-cloud-showers-heavy' };
+      return { label: 'Orageux', icon: 'fa-cloud-bolt' };
+    }
+
+    async function fetchLiveWeather() {
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh');
+        if (!res.ok) throw new Error('Erreur réseau météo');
+        const data = await res.json();
+        if (data && data.current) {
+          const mapped = mapWeatherCode(data.current.weather_code);
+          state.weather = {
+            loading: false,
+            city: 'Île-de-France',
+            temp: Math.round(data.current.temperature_2m),
+            windSpeed: Math.round(data.current.wind_speed_10m),
+            windDir: degreesToCardinal(data.current.wind_direction_10m),
+            condition: mapped.label,
+            icon: mapped.icon,
+            humidity: Math.round(data.current.relative_humidity_2m)
+          };
+          if (state.currentView === 'home') {
+            renderView('home');
+          }
+        }
+      } catch (e) {
+        state.weather.loading = false;
+      }
+    }
+
+    // =========================================================================
+    // 6. VUE 1 : ACCUEIL (TABLEAU DE BORD GOLFEUR)
+    // =========================================================================
+    function getHomeHTML() {
+      const w = state.weather;
+      const selectedGolf = GOLFS_DATA.find(g => g.id === state.parcours.selectedGolfId) || GOLFS_DATA[0];
+      const scoresMap = state.parcours.scores[selectedGolf.id] || {};
+      const whs = calculateWHSStats(selectedGolf, state.parcours.playerHcp, scoresMap);
+
+      const windAdvice = w.windSpeed >= 22
+        ? 'Vent soutenu : jouez un à deux clubs de plus face au vent et privilégiez une balle basse.'
+        : w.windSpeed >= 12
+          ? 'Brise modérée : surveillez les drapeaux en hauteur avant de choisir votre fer.'
+          : 'Conditions calmes idéales pour attaquer les drapeaux en confiance.';
+
+      return `
+        <div class="view-fade space-y-4">
+          <!-- Carte Météo Golf en Direct -->
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-extrabold text-slate-800">${w.city}</span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-400">Conditions de jeu</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-gradient-to-r from-golf-50 to-emerald-50/60 rounded-2xl p-3.5 border border-golf-100">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white shadow-xs flex items-center justify-center text-amber-500 text-xl">
+                  <i class="fa-solid ${w.icon}"></i>
+                </div>
+                <div>
+                  <div class="text-2xl font-extrabold text-slate-900 leading-none">${w.temp}°C</div>
+                  <div class="text-xs font-semibold text-slate-600 mt-1">${w.condition}</div>
+                </div>
+              </div>
+              <div class="text-right space-y-1">
+                <div class="text-xs font-extrabold text-golf-800">
+                  <i class="fa-solid fa-wind mr-1 text-golf-600"></i> ${w.windSpeed} km/h (${w.windDir})
+                </div>
+                <div class="text-[11px] font-semibold text-slate-500">
+                  <i class="fa-solid fa-droplet mr-1 text-sky-500"></i> Humidité ${w.humidity}%
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 leading-relaxed">
+              <i class="fa-solid fa-compass text-golf-600 mr-1"></i> ${windAdvice}
+            </p>
+          </div>
+
+          <!-- Accès Rapides aux 3 Piliers -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Votre sac numérique</h2>
+              <span class="text-[11px] font-bold text-golf-700">Index : ${state.parcours.playerHcp}</span>
+            </div>
+
+            <!-- Carte Practice -->
+            <button onclick="navigateTo('practice')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">Guide Practice & Technique</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Driver, bois, fers, wedges, putting & drills</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+            </button>
+
+            <!-- Carte Parcours & Score -->
+            <button onclick="navigateTo('parcours')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">Parcours & Carte de Score</div>
+                  <p class="text-xs text-slate-500 mt-0.5">${selectedGolf.name} • ${whs.holesPlayed > 0 ? whs.totalStableford + ' pts Stableford' : '10 golfs IDF'}</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+            </button>
+
+            <!-- Carte Règles -->
+            <button onclick="navigateTo('regles')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">Règles & Étiquette WHS</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Recherche instantanée sur le terrain</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Astuce rapide du jour -->
+          <div class="bg-gradient-to-br from-golf-950 via-golf-900 to-emerald-800 rounded-3xl p-4 text-white shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Mémo Routine Avant-Coup</span>
+            </div>
+            <p class="text-xs text-emerald-50/95 leading-relaxed">
+              Pression de grip modérée (4 à 5/10), alignement parallèle à la cible et démarrage lent sur les 30 premiers centimètres pour synchroniser la rotation du buste.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // 7. VUE 2 : PRACTICE (GUIDE TECHNIQUE & EXERCICES)
     // =========================================================================
     const PRACTICE_GUIDE_DATA = [
