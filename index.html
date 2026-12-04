@@ -767,6 +767,131 @@
     }
 
     // =========================================================================
+    // 4. NAVIGATION, SCROLL & NOTIFICATIONS TOAST
+    // =========================================================================
+    function navigateTo(viewName) {
+      state.currentView = viewName;
+      renderView(viewName);
+      scrollToTop();
+    }
+
+    function renderView(viewName) {
+      const main = document.getElementById('main-content');
+      if (!main) return;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-golf-800', 'bg-golf-50');
+        btn.classList.add('text-slate-400');
+        const span = btn.querySelector('span');
+        if (span) {
+          span.classList.remove('font-bold');
+          span.classList.add('font-semibold');
+        }
+      });
+
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('text-golf-800', 'bg-golf-50');
+        const span = activeBtn.querySelector('span');
+        if (span) {
+          span.classList.remove('font-semibold');
+          span.classList.add('font-bold');
+        }
+      }
+
+      if (viewName === 'home') {
+        main.innerHTML = getHomeHTML();
+      } else if (viewName === 'practice') {
+        main.innerHTML = getPracticeHTML();
+      } else if (viewName === 'parcours') {
+        main.innerHTML = getParcoursHTML();
+      } else if (viewName === 'regles') {
+        main.innerHTML = getReglesHTML();
+      }
+    }
+
+    function handleMainScroll(el) {
+      const btn = document.getElementById('scroll-top-btn');
+      if (!btn) return;
+      if (el.scrollTop > 220) {
+        btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }
+    }
+
+    function scrollToTop() {
+      const main = document.getElementById('main-content');
+      if (main) main.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. MÉTÉO EN DIRECT (OPEN-METEO)
+    // =========================================================================
+    function getCardinalDirection(deg) {
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      return dirs[Math.round(deg / 45) % 8];
+    }
+
+    function mapWeatherCode(code) {
+      if (code === 0) return { label: 'Ciel dégagé', icon: 'fa-sun' };
+      if (code <= 3) return { label: 'Éclaircies', icon: 'fa-cloud-sun' };
+      if (code <= 48) return { label: 'Brouillard / Brume', icon: 'fa-smog' };
+      if (code <= 67) return { label: 'Pluie fine', icon: 'fa-cloud-rain' };
+      if (code <= 77) return { label: 'Froid / Neige', icon: 'fa-snowflake' };
+      if (code <= 82) return { label: 'Averses', icon: 'fa-cloud-showers-heavy' };
+      return { label: 'Orageux', icon: 'fa-bolt' };
+    }
+
+    async function fetchLiveWeather() {
+      const updateFromCoords = async (lat, lon, cityLabel) => {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('Erreur météo');
+          const data = await res.json();
+          const cur = data.current;
+          const mapped = mapWeatherCode(cur.weather_code);
+          state.weather.loading = false;
+          state.weather.city = cityLabel;
+          state.weather.temp = Math.round(cur.temperature_2m);
+          state.weather.humidity = Math.round(cur.relative_humidity_2m);
+          state.weather.windSpeed = Math.round(cur.wind_speed_10m);
+          state.weather.windDir = getCardinalDirection(cur.wind_direction_10m);
+          state.weather.condition = mapped.label;
+          state.weather.icon = mapped.icon;
+          if (state.currentView === 'home') renderView('home');
+        } catch (e) {
+          state.weather.loading = false;
+        }
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => updateFromCoords(pos.coords.latitude, pos.coords.longitude, 'Position actuelle'),
+          () => updateFromCoords(48.8566, 2.3522, 'Paris / Île-de-France'),
+          { timeout: 4000 }
+        );
+      } else {
+        updateFromCoords(48.8566, 2.3522, 'Paris / Île-de-France');
+      }
+    }
+
+    // =========================================================================
     // 6. VUE 1 : ACCUEIL (MÉTÉO EN DIRECT & STRATÉGIE TERRAIN)
     // =========================================================================
     const WEATHER_PLAYBOOK = {
