@@ -28,7 +28,7 @@
     }
     /* Animation fluide d'ouverture */
     details[open] summary ~ * {
-      animation: slideDown 0.22s ease-out;
+      animation: slideDown 0.2s ease-out;
     }
     @keyframes slideDown {
       0% { opacity: 0; transform: translateY(-4px); }
@@ -193,427 +193,219 @@
       { id: 'regles-etiquette', categoryId: null, group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel' }
     ];
 
-    // Contenu structuré et catégorisé pour la partie Practice
+    // Vue « L'essentiel » équilibrée + textes détaillés d'origine pour la partie Exercice / Drill
     const PRACTICE_CONTENT = {
       'driver': {
-        subtitle: 'Set-up, dynamique d’impact et drill des deux baguettes',
-        sections: [
+        subtitle: 'Adresse remontante, frappe ascendante & drill des deux baguettes',
+        essentials: [
+          { badge: 'Balle & Tee', text: 'Balle face au talon gauche, tee réglé pour que la balle dépasse d’une demi-balle au-dessus du sommet de la face.' },
+          { badge: 'Posture & Grip', text: 'Stance largeur d’épaules (pied droit reculé), poids centré, colonne légèrement inclinée à droite et grip souple (4–5/10).' },
+          { badge: 'Swing & Impact', text: 'Plan plat autour du corps, point bas juste avant la balle (angle remontant pour limiter le spin) et ~90 % de vitesse max.' }
+        ],
+        drills: [
           {
-            category: '1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle : Placez la balle sur le tee en face du talon avant (le talon gauche pour un droitier).',
-              'Hauteur du tee : Réglez le tee pour que la balle dépasse de la moitié de sa hauteur au-dessus du sommet de la face du driver.',
-              'Stance : Élargissez l\'écartement des pieds à la largeur des épaules en reculant le pied droit pour créer une base stable.',
-              'Inclinaison du corps : Décalez la colonne vertébrale légèrement vers la droite (à l\'opposé de la cible) pour obtenir des lignes d\'épaules et de hanches remontantes.',
-              'Équilibre : Conservez votre poids bien équilibré au milieu des deux pieds.',
-              'Pression du grip : Maintenez une pression modérée (environ 4 à 5 sur 10) pour garder les poignets disponibles et libérer la vitesse du club.'
-            ]
-          },
-          {
-            category: '2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Plan de swing : Du fait de la longueur du manche, le plan de swing est naturellement plus plat et s\'effectue autour du corps.',
-              'Point bas de l\'arc : Le point le plus bas de l\'arc de swing se situe juste avant la balle, ce qui permet de contacter la balle dans sa phase ascendante.',
-              'Lancement et spin : Cet angle d\'attaque remontant optimise l\'angle de décollage et réduit le taux de spin excessif pour gagner en portée et en roule.',
-              'Maintien de la tête : Gardez la tête derrière la balle à l\'impact pour préserver le balayage vers le haut.',
-              'Séquence de descente : La descente s\'amorce par un transfert de pression vers le pied avant, permettant au club d\'accélérer au bon moment près de la zone de frappe.',
-              'Relâchement : Swinguez à environ 90 % de votre vitesse maximale en laissant jouer la tête de club sans chercher à forcer avec les bras.'
-            ]
-          },
-          {
-            category: '3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill des deux baguettes : Placez une baguette surélevée 30 cm avant la balle et une baguette au sol 10 cm après la balle. Réalisez votre swing en passant sous la première baguette puis en remontant au-dessus de la deuxième sans toucher ni l\'une ni l\'autre.'
-            ]
+            title: 'Drill des deux baguettes',
+            description: 'Placer une baguette surélevée 30 cm avant la balle et une baguette posée au sol 10 cm après. Frapper en passant sous la baguette avant puis en remontant au-dessus de celle placée après la balle, sans accrocher l’une ni l’autre.'
           }
         ]
       },
       'bois-hybrides': {
-        subtitle: 'Partie 1 : Bois de parcours • Partie 2 : Clubs hybrides (Rescues)',
-        sections: [
+        subtitle: 'Bois de parcours (balayage) & Hybrides (contact de fer sur fairway)',
+        essentials: [
+          { badge: 'Bois Set-up', text: 'Balle vers le tiers gauche / talon gauche, sternum légèrement en arrière, posture souple et grip léger.' },
+          { badge: 'Bois Impact', text: 'Angle neutre à légèrement remontant en faisant glisser la semelle ; démarrage lent (20–30 cm) à ~80 % de vitesse.' },
+          { badge: 'Hybride', text: 'Balle légèrement en avant du centre sur fairway (talon gauche en rough) ; contact descendant comme un fer sur fairway, plus balayé en rough.' }
+        ],
+        drills: [
           {
-            category: 'PARTIE 1 : LES BOIS DE PARCOURS — 1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle : Placez la balle face au premier tiers gauche des pieds (légèrement à l\'intérieur du talon avant).',
-              'Position du corps & sternum : Adoptez un stance large avec le sternum légèrement en arrière de la balle.',
-              'Ajustement de la posture : Laissez tomber les bras naturellement, fléchissez les genoux et les hanches jusqu\'à ce que la semelle repose à fleur de sol. Du fait du manche plus long, le club est plus incliné (flat) à l\'adresse et pendant tout le swing.',
-              'Pression & Alignement : Conservez une pression de grip légère et des bras relâchés. S\'utilise principalement sur le fairway (notamment sur les 2ᵉ coups de Par 5) ou sur un tee pour des mises en jeu plus courtes.'
-            ]
+            title: 'Bois — Talon droit sur un Sandwedge',
+            description: 'Placer un Sandwedge sous le talon droit à l’adresse et conserver le talon droit au sol le plus longtemps possible pendant la descente, à ~80 % de vitesse maximale.'
           },
           {
-            category: 'PARTIE 1 : LES BOIS DE PARCOURS — 2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Angle d\'attaque : Contrairement aux fers, la frappe est brossée avec un angle d\'attaque neutre à légèrement remontant.',
-              'Action de la semelle : L\'objectif est de faire glisser la semelle du bois dans la zone d\'impact sans chercher à soulever la balle artificiellement.',
-              'Démarrage & Rythme : Démarrez très doucement sur les 20 à 30 premiers centimètres pour synchroniser le corps et ressentir le poids de la tête tracté par le buste. Reposez sur un rythme régulier (en 3 temps) et swinguez à 80 % de votre vitesse maximale.',
-              'Puissance naturelle : Le club possède déjà un volume de tête et une longueur qui génèrent de la distance ; il est inutile de chercher à forcer.'
-            ]
-          },
-          {
-            category: 'PARTIE 1 : LES BOIS DE PARCOURS — 3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill du talon droit au sol : Placer un Sandwedge sous votre talon droit.',
-              'Exécution & Objectif : Swinguez à 80 % de vitesse en conservant le talon posé sur le club le plus longtemps possible à la descente. Cela garantit un contact glissé/remontant idéal et évite de vous précipiter vers l\'avant.'
-            ]
-          },
-          {
-            category: 'PARTIE 2 : LES CLUBS HYBRIDES (RESCUES) — 1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle — Sur le fairway (lie ras) : Placez la balle en avant du sternum / légèrement en avant du centre des pieds.',
-              'Position de la balle — Dans le rough léger / surélevé : Placez la balle plus près du talon gauche (comme pour un bois).',
-              'Position des mains & du shaft : Élargissez légèrement le stance. Sur le fairway, posez la semelle bien à plat avec les mains très légèrement en avant de la balle.',
-              'Hauteur du corps : Ajustez la posture pour que les bras relâchés permettent à la tête de club de frôler le sol sans s\'y enfoncer à l\'adresse.'
-            ]
-          },
-          {
-            category: 'PARTIE 2 : LES CLUBS HYBRIDES (RESCUES) — 2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Technique de jeu (Fer vs Bois) : Bien que l\'hybride possède une tête volumineuse tolérante, il se joue exactement comme un fer lorsqu\'il est sur le fairway.',
-              'Angle d\'attaque — Sur fairway : Attaquez la balle de manière descendante (écraser légèrement la balle et prendre un léger divot juste après l\'impact).',
-              'Angle d\'attaque — Dans le rough : Balayez davantage la balle avec une trajectoire plus portée.',
-              'Moteur du swing : Laissez la rotation du corps (hanches et épaules) guider le geste. Gardez des bras très neutres sans chercher à prendre une amplitude trop haute.',
-              'Démarrage : Un démarrage lent sur les 20–30 premiers centimètres garantit la fluidité et le centrage.'
-            ]
-          },
-          {
-            category: 'PARTIE 2 : LES CLUBS HYBRIDES (RESCUES) — 3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill de la serviette derrière la balle : Posez une serviette pliée à exactement une longueur de face de club derrière la balle.',
-              'Exécution & Objectif : Swinguez en contactant la balle sans toucher la serviette. Cet exercice impose un angle d\'attaque descendant propre et élimine les grattes avant l\'impact.'
-            ]
+            title: 'Hybride — Serviette à une longueur de face derrière la balle',
+            description: 'Poser une serviette pliée à une longueur de tête de club derrière la balle et frapper en touchant la balle sans accrocher la serviette.'
           }
         ]
       },
       'fers-longs': {
-        subtitle: 'Les Fers Longs (Fers 3, 4 et 5)',
-        sections: [
+        subtitle: 'Fers 3, 4 et 5 : démarrage lent & rythme complet sans forcer',
+        essentials: [
+          { badge: 'Balle & Stance', text: 'Balle au niveau du talon gauche / centre-avant (petit tee utile au départ), poids équilibré au milieu et lignes parallèles.' },
+          { badge: 'Grip & Posture', text: 'Buste incliné depuis les hanches et pression de grip relâchée (4–5/10) pour éviter de crisper les avant-bras.' },
+          { badge: 'Swing & Impact', text: 'Takeaway très lent sur 20–30 cm, rythme complet d’un fer court/wedge sans forcer et contact légèrement descendant (point bas après la balle).' }
+        ],
+        drills: [
           {
-            category: '1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle : Placez la balle au niveau du talon gauche / au centre-avant des pieds. Lors des mises en jeu, l\'utilisation d\'un petit tee aide à faciliter le contact.',
-              'Ajustement du corps : Adoptez une posture athlétique avec le buste incliné depuis les hanches et le poids bien réparti au milieu des pieds. Évitez de reculer la balle exagérément vers le pied droit, ce qui fermerait inutilement le loft naturel du club.',
-              'Grip & Alignement : Maintenez une pression de grip relâchée (environ 4 à 5 sur 10) pour ne pas crisper les avant-bras. Veillez à ce que les pieds et les épaules soient parfaitement parallèles à la ligne de jeu.'
-            ]
-          },
-          {
-            category: '2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Le secret du Démarrage (Takeaway) : Démarrer le swing très doucement sur les 20 à 30 premiers centimètres. Ce tempo lent empêche d\'arracher le club avec les bras et permet de synchroniser la rotation du corps, qui vient tracter naturellement le poids de la tête de club.',
-              'Rythme & Intention : Ne cherchez surtout pas à forcer la frappe sous prétexte que le fer est long et fermé. Conservez le rythme régulier et complet d\'un swing de fer court ou de wedge.',
-              'Angle d\'attaque & Point bas : Conservez la technique propre aux fers avec un angle d\'attaque légèrement descendant (contact balle puis terre), le point bas du swing se situant après la balle. Faites confiance à la face du club sans chercher à soulever la balle avec les mains.'
-            ]
-          },
-          {
-            category: '3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill du démarrage cadencé sur tee — Mise en place : Surélevez la balle sur un petit tee au practice.',
-              'Le drill du démarrage cadencé sur tee — Exécution : Concentrez toute votre attention sur les 30 premiers centimètres du Takeaway en les jouant au ralenti, puis laissez la chaîne cinétique du corps accélérer le club vers l\'impact sans forcer, jusqu\'à un finish équilibré tenu 2 secondes.'
-            ]
+            title: 'Démarrage cadencé sur petit tee',
+            description: 'Placer la balle sur un petit tee, exécuter les 20–30 premiers centimètres au ralenti pour synchroniser le corps et la tête de club, puis accélérer naturellement avec une chaîne cinétique fluide jusqu’à un finish tenu 2 secondes.'
           }
         ]
       },
       'fers-moyens': {
-        subtitle: 'Les Fers Moyens (Fers 6, 7, 8 et 9)',
-        sections: [
+        subtitle: 'Fers 6 à 9 : compression balle-terre & point bas 10–15 cm après la balle',
+        essentials: [
+          { badge: 'Balle & Mains', text: 'Balle au centre (légèrement en avant au fer 6), mains très légèrement avancées pour incliner le shaft naturellement.' },
+          { badge: 'Posture & Grip', text: 'Stance largeur d’épaules, dos droit, menton relevé, lignes parallèles et grip souple (4–5/10).' },
+          { badge: 'Swing & Impact', text: 'Angle descendant (-3° à -4°) avec point bas 10–15 cm après la balle ; axe centré et relance par l’appui sur le pied avant.' }
+        ],
+        drills: [
           {
-            category: '1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle : Placez la balle au centre des pieds (légèrement en avant du centre pour le fer 6, et au centre exact pour les fers 7, 8 et 9). Les mains se trouvent très légèrement en avant de la balle, alignées avec la cuisse avant, créant une inclinaison naturelle du shaft.',
-              'Posture & Stance : Adoptez une posture athlétique avec un stance écarté de la largeur des épaules. Fléchissez le buste depuis les hanches en conservant le dos droit et le menton relevé pour laisser pivoter l\'épaule avant au backswing.',
-              'Grip & Alignement : Conservez une pression de grip relâchée (4 à 5 sur 10) pour libérer l\'action naturelle des poignets. Alignez strictement vos pieds, vos hanches et vos épaules de façon parallèle à la ligne de jeu.'
-            ]
-          },
-          {
-            category: '2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Compression Balle-Terre : Les fers moyens nécessitent un contact balle puis terre. Le club doit impérativement contacter la balle dans une phase descendante avec un angle d\'attaque négatif (environ -3° à -4°).',
-              'Position du Point Bas (Low Point) : Le point le plus bas de l\'arc de swing se situe 10 à 15 cm APRÈS la balle. Faites entièrement confiance au loft naturel du club et ne cherchez jamais à « cueillir » ou soulever la balle avec les mains.',
-              'Stabilité du centre de rotation : Gardez l\'axe de la colonne vertébrale parfaitement centré du démarrage jusqu\'à l\'impact. La descente est amorcée par une reprise d\'appui sur le pied avant, permettant au club de tomber naturellement sous l\'effet de la gravité et de créer le retard d\'armement (lag).'
-            ]
-          },
-          {
-            category: '3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill du couvre-club derrière la balle — Mise en place : Posez un couvre-club (ou une serviette pliée) à environ 2 à 3 longueurs de tête de club derrière la balle.',
-              'Le drill du couvre-club derrière la balle — Exécution : Swinguez en vous concentrant sur une rotation centrée autour de la colonne vertébrale. L\'objectif est de frapper la balle en descendant pour créer un divot juste après, sans jamais toucher l\'obstacle posé derrière. Si le club accroche le couvre-club, c\'est le signe d\'un poids resté sur le pied arrière ou d\'une tentative de soulever la balle.'
-            ]
+            title: 'Couvre-club ou serviette 2–3 longueurs derrière la balle',
+            description: 'Placer un couvre-club ou une serviette à 2 ou 3 longueurs de tête derrière la balle. Frapper la balle en créant un divot après la balle, sans toucher l’obstacle placé en arrière.'
           }
         ]
       },
       'wedges': {
-        subtitle: 'Les Wedges (Pitching, Gap, Sand et Lob Wedges)',
-        sections: [
+        subtitle: 'PW, GW, SW, LW : bounce, demi-swing connecté & gestion des distances',
+        essentials: [
+          { badge: 'Balle & Mains', text: 'Balle en arrière du centre (vers pied droit), mains avancées pour exploiter le bounce (~10°) et club à fleur de sol.' },
+          { badge: 'Posture & Grip', text: 'Stance plus étroit que les fers, axe du corps fixe ; grip relâché (gripper plus bas fait perdre ~5–7 m à rythme égal).' },
+          { badge: 'Swing & Impact', text: 'Contact descendant (balle puis terre) ; garder un rythme constant et faire varier l’amplitude (hanches, 3/4, plein) ou la prise.' }
+        ],
+        drills: [
           {
-            category: '1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle : Placez la balle en arrière du centre des pieds (plus proche du pied droit).',
-              'Position des mains & du shaft : Positionnez les mains en avant de la balle à l\'adresse. L\'inclinaison naturelle du shaft exploite le bounce (rebond) de la semelle (souvent environ 10° d\'angle) et préprogramme un contact descendant pur.',
-              'Posture & Stance : Réduisez l\'écartement des pieds par rapport aux fers pour limiter l\'amplitude inutile du bas du corps. Inclinez le buste de manière à ce que le club soit suspendu à fleur de sol sans appuyer sur l\'herbe, et maintenez le centre du corps (axe de rotation) parfaitement fixe au-dessus de la balle.',
-              'Grip & Pression : Maintenez un grip relâché. Pour raccourcir la portée de 5 à 7 mètres tout en conservant une accélération franche, vous pouvez descendre la prise sur le manche (gripper plus court).'
-            ]
+            title: 'Demi-swing avec serviette sous les aisselles',
+            description: 'Glisser une serviette sous les deux aisselles et réaliser des demi-swings connectés en gardant la serviette maintenue et les poignets armés avec la rotation des épaules.'
           },
           {
-            category: '2. Dynamique du swing et zone d\'impact',
-            items: [
-              'Angle d\'attaque descendant : Contactez la balle en descendant (angle d\'attaque négatif) pour impacter la balle avant le sol et créer un léger divot après la balle. Ne cherchez jamais à « cueillir » ou soulever la balle sous prétexte que le club est ouvert ; laissez tomber le club naturellement sous l\'action de la gravité.',
-              'Système de Wedging & Demi-swing : Le jeu de wedge (PW 44-48°, GW 50-55°, SW 54-57°, LW 58-64°) s\'utilise pour les attaques de green et le jeu de précision à moins de 100 mètres. Le demi-swing demande d\'armer complètement les poignets et de tourner les épaules avec les bras connectés au buste.',
-              'Gestion des distances (Rythme & Amplitude) : Conservez toujours le même rythme de swing et faites varier uniquement l\'amplitude de la montée (mains parallèles au sol, 3/4 swing, plein swing) ou la hauteur de prise sur le grip. Gardez la tête immobile au démarrage et veillez à toujours accélérer vers la cible à la traversée.'
-            ]
-          },
-          {
-            category: '3. Exercice pratique pour travailler l\'impact',
-            items: [
-              'Le drill de la serviette sous les aisselles (connexion & demi-swing) — Mise en place : Placer une serviette sous les deux bras/aisselles.',
-              'Le drill de la serviette sous les aisselles (connexion & demi-swing) — Exécution : Effectuer des demi-swings en veillant à ce que la serviette reste bien plaquée sous les bras. Cela empêche les bras de s\'isoler du corps, force la rotation du buste et permet d\'étalonner un demi-swing régulier et reproductible.',
-              'Drill complémentaire des 3 amplitudes : Avec le même wedge et à rythme égal, jouez des coups à 3 amplitudes d\'élan (mains à hauteur de hanches, 3/4 de swing, swing complet) pour enregistrer précisément vos 3 distances de portée repères.'
-            ]
+            title: 'Étalonnage sur 3 amplitudes à rythme égal',
+            description: 'Avec le même wedge et un rythme identique, frapper des balles sur 3 amplitudes distinctes (hanches, 3/4, plein) ou en ajustant la hauteur sur le grip pour relever vos distances repères.'
           }
         ]
       },
       'approches': {
-        subtitle: 'Les 6 méthodes d’approches au golf : du bord de green aux attaques de green',
-        sections: [
+        subtitle: '6 méthodes d’approches : Roulée, 30–50 m, 50–100 m, Lobée, Rough & Pente',
+        essentials: [
+          { badge: '1. Roulée & 30–50 m', text: 'Roulée : bord de green, fer 8/9 ou wedge, pieds resserrés, poids gauche, balancier poignets fixes. 30–50 m : GW/PW, balle pied droit, sternum 20–30 cm en avant, face qui se ferme naturellement.' },
+          { badge: '3. 50–100 m', text: 'PW/GW/SW/LW : balle arrière du centre, mains avancées, rythme constant ; varier l’amplitude ou gripper plus bas (-5 à -7 m).' },
+          { badge: '4. Lobée, 5. Rough & 6. Pente', text: 'Lobée : LW 58–64° / SW, face ouverte, balle avant, armement vertical. Rough : SW, face très légèrement ouverte, buste + bras connectés. Pente : club plus ouvert, épaules parallèles à la pente, poids aval.' }
+        ],
+        drills: [
           {
-            category: '1. L\'Approche Roulée (Bord de Green) — Set-up & Posture',
-            items: [
-              'Objectif & Principe : Coup simple et très sécurisant aux abords immédiats du green. L\'objectif est de faire décoller la balle très peu de temps pour qu\'elle roule rapidement vers le trou comme un putt.',
-              'Clubs à utiliser : Le choix du club détermine la proportion de vol et de roule. Un fer fermé (ex. fer 8 ou fer 9) offre une trajectoire basse avec beaucoup de roule, tandis qu\'un wedge apporte plus de vol et moins de roule.',
-              'Pieds très resserrés : Un stance étroit empêche le corps de transmettre trop d\'énergie au club et évite d\'envoyer la balle trop loin.',
-              'Poids sur le pied avant (gauche pour droitier) : L\'ancrage du poids sur la jambe avant garantit un contact descendant propre et empêche la balle de prendre trop de hauteur.',
-              'Position de la balle & mains : Balle placée au centre-arrière du stance (vers le pied droit) avec les mains légèrement avancées devant la balle.'
-            ]
+            title: '1. Approche Roulée — Balancier poignets fixes',
+            description: 'Pieds très resserrés, poids sur le pied avant, balle centre-arrière et mains légèrement en avant. Effectuer un balancier tranquille mené par les épaules et les bras avec les poignets strictement fixes et la tête de club au ras du sol.'
           },
           {
-            category: '1. L\'Approche Roulée (Bord de Green) — Gestuelle & Mouvement',
-            items: [
-              'Mouvement de balancier : Mouvement tranquille et fluide mené par les épaules et les bras vers la cible.',
-              'Poignets fixes : Poignets strictement fixes et neutres du démarrage à la traversée pour éliminer tout risque de gratte ou de top.',
-              'Trajectoire du club : La tête de club longe le sol à la montée comme au retour sans chercher à soulever la balle.'
-            ]
+            title: '2. Long Chip & Approche Média (30–50 m) — Sternum avancé & fermeture naturelle',
+            description: 'Balle sur le pied droit, corps/épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas. Laisser la pointe et la face se refermer naturellement à la traversée sans bloquer la face vers le ciel.'
           },
           {
-            category: '2. Le Long Chip & Approche Média (30 à 50 mètres) — Set-up & Posture',
-            items: [
-              'Objectif & Principe : Coup de précision intermédiaire où le principal danger réside dans la gratte causée par l\'envie instinctive de soulever la balle.',
-              'Clubs à utiliser : Wedge intermédiaire (ex. Gap Wedge 52° ou Pitching Wedge) pour obtenir un vol contrôlé suivi d\'une roule régulière vers le drapeau.',
-              'Balle sur le pied droit : Balle positionnée sur le pied arrière.',
-              'Sternum en avant de la balle : Pivoter tout le corps vers la gauche (stance et épaules ouverts) de sorte que le sternum se trouve 20 à 30 cm en avant de la balle. Le sternum représentant le point le plus bas de l\'arc de swing, cette posture garantit un contact descendant.',
-              'Épaules descendantes : Épaule gauche légèrement plus basse, corps ancré au-dessus du pied avant.'
-            ]
+            title: '3. Système de Wedging (50–100 m) — Serviette sous les aisselles',
+            description: 'Enchaîner des demi-swings connectés avec une serviette sous les aisselles : armement des poignets, rotation synchrone des épaules et contact descendant par gravité, en faisant varier uniquement l’amplitude ou la hauteur de grip (-5 à -7 m).'
           },
           {
-            category: '2. Le Long Chip & Approche Média (30 à 50 mètres) — Gestuelle & Mouvement',
-            items: [
-              'Transfert de poids : C\'est le transfert du poids du corps qui prend en charge la trajectoire du club dans un timing fluide.',
-              'Libération de la face : Ne pas chercher à maintenir la face de club ouverte vers le ciel après l\'impact (cause majeure d\'aile de poulet et de gratte).',
-              'Fermeture naturelle : Laisser la pointe et la face du club se refermer naturellement à la traversée (sensation d\'exécuter une frappe en léger draw).',
-              'Finish compact : Mains et coudes restent bas près du corps au finish.'
-            ]
+            title: '4. Approche Lobée (LW 58–64° / SW) — Armement vertical & glisse du bounce',
+            description: 'Ouvrir légèrement la face, placer la balle sur l’avant du stance avec un stance ouvert à gauche, armer rapidement et verticalement les poignets puis faire glisser la semelle sous la balle par rotation du corps.'
           },
           {
-            category: '3. Le Système de Wedging (50 à 100 mètres) — Set-up & Posture',
-            items: [
-              'Objectif & Principe : Attaquer les greens avec précision et étalonner ses distances à moins de 100 mètres.',
-              'Pitching Wedge (PW, 44–48°) : Approches jusqu\'à 100 m et jeu sur l\'herbe.',
-              'Gap Wedge (GW, 50–55°) : Coups plus hauts sur des distances légèrement plus courtes.',
-              'Sand Wedge (SW, 54–57°) : Petites approches et sorties autour du green.',
-              'Lob Wedge (LW, 58–64°) : Approches très courtes et très hautes avec peu de roulement.',
-              'Balle & Mains : Balle placée en arrière du centre des pieds (vers le pied droit), mains en avant de la balle pour exploiter le bounce et incliner le shaft vers l\'avant, club suspendu à fleur de sol à l\'adresse.'
-            ]
+            title: '5. Approche depuis le Rough Épais — Connexion buste-bras & armement vertical',
+            description: 'Avec un SW (face très légèrement ouverte), fléchir genoux et hanches, garder les bras connectés près du corps, armer verticalement et faire tourner franchement le buste pour extraire la balle sans blocage.'
           },
           {
-            category: '3. Le Système de Wedging (50 à 100 mètres) — Gestuelle & Exercice clé',
-            items: [
-              'Le Demi-swing connecté : Armer complètement les poignets à la montée et tourner les épaules de manière synchrone avec les mains face au sternum.',
-              'Attaque descendante (Balle puis Terre) : Contacter la balle avant la terre en laissant tomber le club sous l\'action de la gravité.',
-              'Gestion des distances (Amplitude) : Conserver un rythme de métronome identique et faire varier l\'amplitude du swing (mains hauteur de hanches, 3/4 swing, plein swing) avec un espacement des pieds proportionnel.',
-              'Gestion des distances (Grip) : Raccourcir sa prise sur le manche (gripper plus bas) réduit la vitesse en tête de club et fait perdre 5 à 7 mètres de portée à rythme égal.',
-              'Exercice clé : Effectuer des demi-swings avec une serviette coincée sous les aisselles pour verrouiller la connexion bras-buste.'
-            ]
-          },
-          {
-            category: '4. L\'Approche Lobée / Levée (Lob Wedge - 58° à 64°) — Set-up & Gestuelle',
-            items: [
-              'Objectif & Principe : Survoler un obstacle rapproché (bunker, butte) avec une trajectoire très haute en cloche et un arrêt quasi immédiat sur le green.',
-              'Clubs à utiliser : Lob Wedge (58° à 64°) ou Sand Wedge (54° à 57°).',
-              'Set-up & Posture : Ouvrir légèrement la face de club au départ pour augmenter le loft et exposer le bounce, balle placée sur l\'avant du stance (vers le talon avant), stance ouvert vers la gauche de la cible.',
-              'Armement & Traversée : Armement rapide et vertical des poignets dès le début de la montée, suivi d\'une traversée franche accélérée par la rotation du corps.',
-              'Action de la semelle : Laisse la semelle glisser sous la balle sans la cueillir manuellement ; l\'ouverture du club propulse la balle en cloche vers le ciel.'
-            ]
-          },
-          {
-            category: '5. L\'Approche depuis le Rough Épais — Set-up & Gestuelle',
-            items: [
-              'Objectif & Principe : Extraire la balle d\'une herbe haute autour du green où le tapis végétal risque de bloquer la tête de club et de supprimer le spin rétro.',
-              'Clubs à utiliser : Sand Wedge (club le plus ouvert du sac).',
-              'Set-up & Posture : Ouvrir très légèrement la face de club, posture solide avec genoux et hanches bien fléchis, bras connectés près du corps.',
-              'Gestuelle & Mouvement : Armement vertical rapide des poignets au backswing, puis rotation puissante du buste avec les bras fermement connectés au corps pour traverser la résistance de l\'herbe sans ralentir.',
-              'Anticipation : La balle volera plus haut mais roulera davantage à l\'atterrissage en l\'absence de spin.'
-            ]
-          },
-          {
-            category: '6. L\'Approche en Pente Descendante — Set-up & Gestuelle',
-            items: [
-              'Objectif & Principe : Réussir le contact sur un terrain incliné vers l\'avant sans gratter en amont.',
-              'Clubs à utiliser : Prendre un club plus ouvert que d\'habitude (ex. fer 8 au lieu d\'un fer 6, ou un wedge plus ouvert) car la pente ferme naturellement l\'ouverture du club à l\'adresse.',
-              'Set-up & Posture : Incliner la ligne des épaules pour la placer strictement parallèle à la pente et ancrer le poids du corps sur la jambe aval (avant).',
-              'Gestuelle & Mouvement : Swinguer le long du profil naturel de la pente vers le bas sans redresser le corps, et accepter une trajectoire plus basse et plus roulante.'
-            ]
+            title: '6. Approche en Pente Descendante — Alignement sur la pente',
+            description: 'Choisir un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), aligner les épaules parallèles à la pente avec le poids sur la jambe aval et faire passer le club dans le sens de la pente sans se redresser.'
           }
         ]
       },
       'putting': {
-        subtitle: 'Le Putting — Posture, balancier, dosage et exercices',
-        sections: [
+        subtitle: 'Yeux au-dessus de la balle, rythme régulier & dosage par l’amplitude',
+        essentials: [
+          { badge: 'Balle & Yeux', text: 'Stance largeur d’épaules, balle légèrement sur le pied avant, poids léger sur l’avant et yeux directement au-dessus de la balle.' },
+          { badge: 'Grip & Face', text: 'Grip compact de putting, bras près du corps et face du putter perpendiculaire à la ligne de jeu.' },
+          { badge: 'Dosage & Tête', text: 'Balancier épaules/bras (poignets fixes) ; garder le même rythme et varier l’amplitude, tête immobile après l’impact.' }
+        ],
+        drills: [
           {
-            category: '1. Organisation et posture à l\'adresse (Set-up)',
-            items: [
-              'Position de la balle & du corps : Écartez les pieds de la largeur des épaules et positionnez la balle légèrement sur le pied avant. Le poids du corps est légèrement porté vers l\'avant pour offrir une assise stable et ancrée sur le green.',
-              'Position des yeux & du shaft : Placez les yeux directement au-dessus de la balle. Visualisez une ligne perpendiculaire au sol au niveau de la balle : le putter, les mains et les yeux doivent s\'y trouver parfaitement alignés.',
-              'Grip & Alignement des bras : Adoptez un grip compact spécifique au putting avec les bras conservés près du corps. La face du putter doit être orientée perpendiculairement vers la cible.'
-            ]
+            title: '3 amplitudes sur 3 balles',
+            description: 'Jouer 3 balles successives en conservant exactement le même tempo, avec une montée jusqu’à l’intérieur du pied droit, puis jusqu’à la pointe du pied droit, puis légèrement au-delà pour calibrer le dosage par l’amplitude.'
           },
           {
-            category: '2. Dynamique du mouvement, dosage et trajectoire',
-            items: [
-              'Mouvement du balancier : Contrairement aux autres clubs du sac, le putter s\'utilise sans swing complet du corps, mais uniquement par un mouvement de balancier des épaules et des bras, les poignets devant rester strictement fixes.',
-              'Le secret du Dosage (Rythme & Amplitude) : Conservez toujours le même rythme de métronome, quelle que soit la distance qui vous sépare du trou. Pour faire varier la portée de la balle, modifiez uniquement l\'amplitude du balancier.',
-              'Traversée & Fixité de la tête : Traversez la balle en finissant votre geste : le putter doit couvrir après l\'impact la même distance d\'amplitude qu\'à la montée. Conservez la tête et le regard parfaitement immobiles à l\'emplacement de la balle (ou du marque-balle) après l\'impact.',
-              'Longs putts (10–12 m) : Pour obtenir un roule fluide sans forcer le rythme, laissez la pointe du putter se refermer très légèrement lors de la traversée.',
-              'Putts courts (< 1 m) : Assurez un guidage direct en conservant l\'axe du corps fixe et en visualisant l\'arrière du trou.'
-            ]
+            title: 'Poussée à 80 cm (putts courts)',
+            description: 'Pousser la balle sur 80 cm sans élan arrière en gardant le corps fixe pour caler l’orientation de la face à l’impact, puis réintégrer progressivement un léger élan.'
           },
           {
-            category: '3. Exercices pratiques pour travailler le putting',
-            items: [
-              'Le drill des 3 amplitudes de dosage — Mise en place : Installez 3 balles à l\'adresse.',
-              'Le drill des 3 amplitudes de dosage — Exécution : Jouez les 3 balles en conservant exactement le même rythme, mais en variant l\'amplitude du balancier (1ʳᵉ balle : élan limité à l\'intérieur du pied droit ; 2ᵉ balle : pointe du pied droit ; 3ᵉ balle : au-delà du pied droit). Observez l\'étalonnage naturel des 3 distances obtenues.',
-              'Le drill de la poussée pour les putts courts — Mise en place : Placez-vous à 80 cm du trou.',
-              'Le drill de la poussée pour les putts courts — Exécution : Sans prendre d\'élan à la montée, poussez directement la balle dans le trou en gardant le corps et la colonne immobiles. Répétez ce mouvement pendant quelques minutes pour calibrer l\'orientation de la face, puis réintégrez un léger élan avec cette même sensation de poussée.',
-              'Le drill du cercle de tees — Mise en place : Formez un cercle d\'une longueur de club autour d\'un trou à l\'aide de tees, puis placez-vous avec 5 balles à 3 ou 4 longueurs de club.',
-              'Le drill du cercle de tees — Exécution : Jouez vos 5 balles en visant la zone de sécurité. Une fois les 5 balles logées dans le cercle, réduisez le diamètre d\'un grip pour augmenter l\'exigence de précision.'
-            ]
+            title: 'Cercle de tees (5 balles à 3–4 longueurs)',
+            description: 'Placer 5 balles à 3 ou 4 longueurs de club autour du trou dans un cercle d’une longueur de club, réussir le tour complet, puis resserrer le cercle d’un grip pour valider la régularité.'
           }
         ]
       },
       'slice': {
-        subtitle: '1. Comment Éviter le Slice — Causes, ajustements et exercices',
-        sections: [
+        subtitle: 'Alignement square, grip renforcé & chute intérieure par gravité',
+        essentials: [
+          { badge: 'Causes', text: 'Alignement trop à droite (70–90 % des cas), grip main gauche trop faible ou épaules ouvertes déclenchant un par-dessus la ligne.' },
+          { badge: 'Alignement & Grip', text: 'Pieds, hanches et épaules strictement parallèles à la cible ; 2–3 phalanges main gauche visibles avec pression souple (4–5/10).' },
+          { badge: 'Descente', text: 'Au sommet, laisser tomber le club verticalement sous la gravité avant d’engager les épaules pour favoriser un chemin intérieur.' }
+        ],
+        drills: [
           {
-            category: 'A. Les Causes Principales',
-            items: [
-              'Le mauvais alignement (70 à 90 % des cas) : L\'œil humain perceiving les lignes de fuite comme convergentes à l\'horizon, la majorité des amateurs s\'alignent trop à droite sans s\'en rendre compte. Pour renvoyer la balle vers la cible, le cerveau déclenche inconsciemment un « coup d\'épaule » par-dessus la ligne au retour.',
-              'Un grip trop faible : Une prise de club avec la main gauche trop tournée vers la gauche laisse la face de club ouverte à l\'impact et produit du spin latéral.',
-              'Épaules ouvertes à l\'adresse : L\'épaule droite avancée par rapport aux pieds coupe la ligne de jeu.'
-            ]
+            title: 'Drill des pouces (montée devant, descente derrière)',
+            description: 'À la montée, garder les pouces devant la ligne des mains ; à la descente, faire passer les pouces derrière pour coucher le club dans le plan intérieur.'
           },
           {
-            category: 'B. Les Ajustements Techniques',
-            items: [
-              'Alignement square : Placez impérativement vos pieds, vos genoux, vos hanches et vos épaules de façon strictement parallèle à la ligne de jeu.',
-              'Grip renforcé et relâché : Adoptez un grip où 2 à 3 phalanges de la main gauche sont visibles à l\'adresse, avec une pression modérée (4 à 5 sur 10) pour permettre le release et la fermeture naturelle de la face.',
-              'Chute du club dans la gravité : Au sommet du backswing, laissez tomber le club verticalement derrière vous sous l\'effet de la gravité plutôt que d\'engager brutalement les épaules vers l\'avant.'
-            ]
+            title: 'Drill du papillon',
+            description: 'Ouvrir les « ailes » à la montée et les refermer à la descente en dessinant une boucle intérieur-extérieur fluide plutôt qu’un trajet par-dessus la ligne.'
           },
           {
-            category: 'C. Exercices Pratiques Anti-Slice',
-            items: [
-              'Drill des pouces (FFGolf) : Montez les pouces devant vous au backswing (tête de club devant les mains), puis revenez avec les pouces derrière au downswing pour coucher le club dans le plan intérieur.',
-              'Drill du papillon (FFGolf) : Mimez l\'ouverture des ailes du papillon à la montée, puis fermez les ailes à la descente en décrivant une boucle fluide de l\'intérieur vers l\'extérieur.',
-              'Drill des baguettes à 45° : Installez au sol une baguette parallèle à la ligne de jeu et une seconde baguette orientée à 45° vers l\'intérieur pour imposer un chemin de club intérieur-extérieur.'
-            ]
+            title: 'Baguettes à 45° vers l’intérieur',
+            description: 'Poser une baguette parallèle à la ligne de cible et une seconde baguette orientée à 45° vers l’intérieur pour visualiser et guider la chute du club vers l’intérieur.'
           }
         ]
       },
       'grattes-tops': {
-        subtitle: '2. Comment Éviter les Grattes et les Tops — Low Point & précision',
-        sections: [
+        subtitle: 'Point bas après la balle, sternum avancé & relance par les appuis',
+        essentials: [
+          { badge: 'Causes', text: 'Vouloir soulever la balle (point bas trop tôt = gratte, puis redressement = top), sway non compensé ou perte de hauteur du buste.' },
+          { badge: 'Point bas', text: 'Accepter l’angle descendant sur les fers (point bas 10–15 cm après la balle) et placer le sternum légèrement en avant.' },
+          { badge: 'Appuis', text: 'Amorcer la descente par l’ancrage dans le talon avant pour ramener le bassin et le corps au-dessus de la balle.' }
+        ],
+        drills: [
           {
-            category: 'A. Les Causes Principales',
-            items: [
-              'L\'illusion de vouloir « soulever » la balle : Chercher à cueillir la balle par le dessous amène le point bas de l\'arc avant la balle (gratte), puis pousse le joueur à se redresser sur la balle suivante pour éviter la terre (top).',
-              'Axe de rotation déplacé / Sway : Un glissement du corps vers l\'arrière au backswing sans retour suffisant du poids sur la jambe avant à la descente.',
-              'Perte de posture : Un affaissement du haut du corps ou une variation de la hauteur du buste durant le geste.'
-            ]
+            title: 'Serviette juste derrière la balle',
+            description: 'Placer une serviette pliée juste derrière la balle et frapper la balle sans toucher la serviette afin d’éviter que le point bas n’arrive trop tôt.'
           },
           {
-            category: 'B. Les Ajustements Techniques',
-            items: [
-              'Accepter l\'angle d\'attaque négatif : Sur tous les fers, le club doit impacter la balle en descendant, le point bas se situant 10 à 15 cm après la balle.',
-              'Sternum en avant de la balle : Placez le sternum (centre du corps) légèrement en avant de la balle à l\'adresse pour garantir un point bas situé après la balle.',
-              'Relance par les appuis : Amorcez la descente par un ancrage dans le talon avant (pied gauche) pour ramener le bassin et le corps au-dessus de la balle avant l\'impact.'
-            ]
+            title: 'Drill des 3 balles (divot après la balle)',
+            description: 'Aligner 3 balles et frapper celle du milieu en vérifiant que le divot commence au niveau de la balle et part vers l’avant.'
           },
           {
-            category: 'C. Exercices Pratiques Anti-Gratte / Anti-Top',
-            items: [
-              'Drill de la serviette derrière la balle (École Golf) : Poser une serviette pliée juste derrière la balle sur le tapis ou l\'herbe ; swinguez en contactant la balle sans toucher la serviette.',
-              'Drill des 3 balles et lecture du divot (Paul Lambersens) : Alignez 3 balles dans l\'herbe, frappez celle du milieu et vérifiez que l\'empreinte du divot commence pile au niveau de la balle témoins et s\'étire vers l\'avant.',
-              'Drill du couvre-club (Paul Lambersens) : Placer un capuchon de club 2 à 3 longueurs de tête derrière la balle pour obliger le club à descendre de haut en bas.',
-              'Drill des 4 balles de profondeur (École Golf) : Jouer 4 balles sur des hauteurs différentes (tee haut, tee bas, sol ras, sol profond) pour apprendre à contrôler la hauteur exacte de votre point bas.'
-            ]
+            title: 'Couvre-club derrière la balle & 4 hauteurs',
+            description: 'Placer 2–3 longueurs de tête derrière la balle pour imposer la descente, puis alterner 4 hauteurs de balle (tee haut, tee bas, sol ras, sol profond) pour maîtriser la profondeur du point bas.'
           }
         ]
       },
       'bunkers': {
-        subtitle: '3. La Technique des Bunkers (Green & Fairway)',
-        sections: [
+        subtitle: 'Bunker de green (tranche de sable & accélération) et bunker de fairway',
+        essentials: [
+          { badge: 'Green Set-up', text: 'Face ouverte (1–2 cm à droite) pour le bounce, stance ouvert, balle légèrement en arrière du sternum, pieds enfoncés de 1–2 cm.' },
+          { badge: 'Green Swing', text: 'Rotation des épaules, armement rapide et accélération franche dans le sable pour projeter la balle sans caler.' },
+          { badge: 'Fairway', text: 'Toucher la balle avant le sable : grip raccourci de 2–3 cm, balle légèrement à droite, armement tôt et axe fixe.' }
+        ],
+        drills: [
           {
-            category: 'A. Bunker de Green (Sortie courte)',
-            items: [
-              'Objectif : Faire glisser le bounce (rebond) du Sand Wedge sous la balle pour projeter une tranche de sable qui fait décoller la balle.',
-              'Set-up — Ouvrir légèrement la face de club (1 à 2 cm vers la droite) pour exposer la semelle.',
-              'Set-up — Stance ouvert (corps orienté à gauche), balle placée légèrement en arrière du sternum.',
-              'Set-up — S\'enfoncer de 1 à 2 cm dans le sable avec les pieds pour abaisser le point bas du swing sous le niveau de la balle.',
-              'Gestuelle : Réaliser un élan complet porté par la rotation des épaules et un armement rapide des poignets. Le sable freinant fortement le club, il est crucial d\'accélérer franchement à la traversée.'
-            ]
+            title: 'Bunker de green — Tranche de sable & accélération',
+            description: 'Enfoncer les pieds de 1–2 cm, ouvrir la face (1–2 cm à droite) et le stance, placer la balle légèrement en arrière du sternum, puis armer vite et accélérer franchement dans le sable pour projeter la balle.'
           },
           {
-            category: 'B. Bunker de Fairway (Recherche de distance à 150 m)',
-            items: [
-              'Objectif : Obtenir un contact pur balle-sable (toucher impérativement la balle avant le sable).',
-              'Set-up & Gestuelle — Raccourcir la prise sur le grip de 2 à 3 cm pour éviter de gratter.',
-              'Set-up & Gestuelle — Placer la balle légèrement plus sur le pied droit.',
-              'Set-up & Gestuelle — Armer très tôt les poignets à la montée pour imposer un angle d\'attaque vertical.',
-              'Set-up & Gestuelle — Maintenir le centre du swing parfaitement fixe, sans aucun glissement latéral (sway).'
-            ]
+            title: 'Bunker de fairway — Contact pur balle-sable',
+            description: 'Gripper 2–3 cm plus bas, placer la balle légèrement à droite, armer tôt les poignets et stabiliser l’axe sans sway pour toucher la balle nettement avant le sable.'
           }
         ]
       },
       'lies-difficiles': {
-        subtitle: '4. Les Situations et Lies Difficiles',
-        sections: [
+        subtitle: 'Balle basse, balle haute, pente descendante & rough épais',
+        essentials: [
+          { badge: 'Balle basse', text: 'Fléchir davantage genoux et hanches sans casser le haut du dos ; viser à gauche (fade naturel) et finish plus court.' },
+          { badge: 'Balle haute', text: 'Grip plus court pour compenser la hauteur ; viser à droite (draw naturel qui compense la distance).' },
+          { badge: 'Descente & Rough', text: 'Descente : épaules parallèles à la pente, poids aval, club plus ouvert, swing dans la pente. Rough : SW, face légèrement ouverte, buste + bras connectés.' }
+        ],
+        drills: [
           {
-            category: 'A. Balle plus basse que les pieds',
-            items: [
-              'Ajustement de la posture : Fléchissez davantage les genoux et les hanches (posture plus assise) pour rapprocher le club du sol. Ne baissez surtout pas le haut du dos, sous peine de perdre tout dynamisme.',
-              'Comportement & Visée : La balle suit la pente en l\'air et tend naturellement à partir en fade (virage à droite). Visez la partie gauche de la cible pour compenser.',
-              'Finish : Du fait des angles plus marqués, le finish sera légèrement plus restreint qu\'à l\'accoutumée.'
-            ]
+            title: 'Balle basse & Balle haute — Ajustement posture, grip et visée',
+            description: 'Sur balle basse : fléchir davantage genoux et hanches sans arrondir le haut du dos, viser à gauche (fade naturel) et raccourcir le finish. Sur balle haute : gripper plus court et viser à droite (draw naturel).'
           },
           {
-            category: 'B. Balle plus haute que les pieds',
-            items: [
-              'Ajustement de la posture : Conservez une posture normale mais raccourcissez la prise sur le grip (gripper plus bas sur le manche) pour compenser la hauteur du terrain.',
-              'Comportement & Visée : La balle va naturellement tourner en draw (virage à gauche). Visez plus à droite de la cible.',
-              'Distance : Le fait de raccourcir le club est compensé par la puissance naturelle du draw.'
-            ]
-          },
-          {
-            category: 'C. Balle en descente (Pente vers l\'avant)',
-            items: [
-              'Position du corps : Inclinez la ligne des épaules pour la placer strictement parallèle à la pente. Le poids du corps se retrouve ancré sur la jambe aval (avant).',
-              'Choix du club : Prenez un club plus ouvert (par exemple un fer 8 au lieu d\'un fer 6) car la pente ferme le loft naturel du club à l\'adresse.',
-              'Gestuelle : Swinguez en accompagnant le relief de la pente vers le bas sans chercher à redresser le corps.'
-            ]
-          },
-          {
-            category: 'D. Approche dans le Rough Épais',
-            items: [
-              'Ajustement : Prenez votre Sand Wedge (club le plus ouvert) et ouvrez très légèrement la face de club.',
-              'Gestuelle — Armez rapidement et verticalement les poignets au backswing.',
-              'Gestuelle — Conservez les bras fermement connectés au corps et engagez une rotation puissante du buste. C\'est la masse du corps en rotation qui traverse la résistance mécanique de l\'herbe sans laisser le club se bloquer.'
-            ]
+            title: 'Pente descendante & Rough épais — Alignement et traversée',
+            description: 'En pente descendante : aligner les épaules parallèles à la pente, mettre le poids sur la jambe aval, prendre un club plus ouvert (ex. fer 8 au lieu de fer 6) et swinguer dans la pente. Dans le rough épais : jouer un SW avec la face très légèrement ouverte, un armement vertical rapide et une rotation franche du buste avec les bras connectés.'
           }
         ]
       }
@@ -640,7 +432,6 @@
       rulesNote: '',
       activeRubricId: 'driver',
       practiceRubricSelected: false,
-      practiceDetailTab: 'all',
       approchesMethodFilter: 'all',
       selectedCourseId: 'rueil',
       weather: {
@@ -735,7 +526,6 @@
       const isCold = w.temp < 10;
       const isHot = w.temp >= 23;
 
-      // Priorité 1 : Orage
       if (isThunder) {
         return {
           title: 'Alerte Orage — Arrêt du jeu immédiat',
@@ -752,7 +542,6 @@
         };
       }
 
-      // Priorité 2 : Pluie & Herbe humide (avec éventuel cumul thermique)
       if (isRain && isCold) {
         return {
           title: 'Pluie & Froid (< 10 °C)',
@@ -805,7 +594,6 @@
         };
       }
 
-      // Priorité 3 : Froid & Sol gelé (< 10 °C)
       if (isCold) {
         return {
           title: 'Froid & Sol gelé (< 10 °C)',
@@ -823,7 +611,6 @@
         };
       }
 
-      // Priorité 4 : Chaleur & Sol sec (≥ 23 °C)
       if (isHot) {
         return {
           title: 'Chaleur & Sol sec (≥ 23 °C)',
@@ -841,7 +628,6 @@
         };
       }
 
-      // Conditions tempérées idéales (10 °C à 22 °C hors pluie / orage)
       return null;
     }
 
@@ -849,7 +635,6 @@
       state.weather.loading = true;
       if (state.currentTab === 'home') renderView('home');
 
-      // Coordonnées de repli : Rueil-Malmaison
       let lat = 48.8769;
       let lon = 2.1893;
       let cityName = 'Rueil-Malmaison';
@@ -870,7 +655,6 @@
           isFallback = false;
         }
       } catch (e) {
-        // Repli silencieux sur Rueil-Malmaison
         lat = 48.8769;
         lon = 2.1893;
         cityName = 'Rueil-Malmaison';
@@ -918,7 +702,6 @@
       state.currentTab = tabName;
       if (tabName === 'practice') {
         state.practiceRubricSelected = false;
-        state.practiceDetailTab = 'all';
         state.approchesMethodFilter = 'all';
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -964,7 +747,7 @@
     }
 
     // =========================================================================
-    // 5. VUE ACCUEIL (COMPTEUR RÉEL DE PARCOURS + CARTE MÉTÉO SYNTHÉTIQUE)
+    // 5. VUE ACCUEIL
     // =========================================================================
     function getHomeHTML() {
       const w = state.weather;
@@ -974,7 +757,6 @@
 
       return `
         <div class="view-fade space-y-3.5">
-          <!-- Carte Météo Locale & Conseil Synthétique Unique -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
@@ -1046,7 +828,6 @@
             `}
           </div>
 
-          <!-- Accès Directs -->
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
               <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Accès rapides</h2>
@@ -1086,7 +867,7 @@
     }
 
     // =========================================================================
-    // 6. VUE PRACTICE (MASQUAGE DU MENU DU HAUT DÈS QU'UN CLUB/THÈME EST CHOISI)
+    // 6. VUE PRACTICE (L'ESSENTIEL SEUL + DRILLS DÉTAILLÉS D'ORIGINE)
     // =========================================================================
     const APPROCHES_METHODS = [
       { id: 'all', label: 'Toutes (6)' },
@@ -1101,7 +882,6 @@
     function selectRubric(rubricId) {
       state.activeRubricId = rubricId;
       state.practiceRubricSelected = true;
-      state.practiceDetailTab = 'all';
       state.approchesMethodFilter = 'all';
       renderView('practice');
       scrollToTop();
@@ -1113,29 +893,9 @@
       scrollToTop();
     }
 
-    function setPracticeDetailTab(tabKey) {
-      state.practiceDetailTab = tabKey;
-      renderView('practice');
-    }
-
     function setApprochesMethodFilter(methodPrefix) {
       state.approchesMethodFilter = methodPrefix;
       renderView('practice');
-    }
-
-    function matchDetailTab(sectionCategory, tabKey) {
-      if (tabKey === 'all') return true;
-      const lower = sectionCategory.toLowerCase();
-      if (tabKey === 'setup') {
-        return lower.includes('set-up') || lower.includes('posture') || lower.includes('adresse');
-      }
-      if (tabKey === 'swing') {
-        return lower.includes('dynamique') || lower.includes('gestuelle') || lower.includes('mouvement') || lower.includes('impact');
-      }
-      if (tabKey === 'drill') {
-        return lower.includes('exercice') || lower.includes('drill') || lower.includes('clé');
-      }
-      return true;
     }
 
     function getPracticeHTML() {
@@ -1144,14 +904,26 @@
       const contentBlock = PRACTICE_CONTENT[current.id];
       const showSelector = !state.practiceRubricSelected;
 
-      let filteredSections = contentBlock ? contentBlock.sections : [];
+      let filteredEssentials = contentBlock ? contentBlock.essentials : [];
+      let filteredDrills = contentBlock ? contentBlock.drills : [];
+
       if (current.id === 'approches' && state.approchesMethodFilter !== 'all') {
-        filteredSections = filteredSections.filter(sec => sec.category.startsWith(state.approchesMethodFilter));
-      }
-      if (state.practiceDetailTab !== 'all') {
-        const byTab = filteredSections.filter(sec => matchDetailTab(sec.category, state.practiceDetailTab));
-        if (byTab.length > 0) {
-          filteredSections = byTab;
+        const idxMap = {
+          '1. L\'Approche Roulée': 0,
+          '2. Le Long Chip': 1,
+          '3. Le Système de Wedging': 2,
+          '4. L\'Approche Lobée': 3,
+          '5. L\'Approche depuis le Rough': 4,
+          '6. L\'Approche en Pente': 5
+        };
+        const targetIdx = idxMap[state.approchesMethodFilter];
+        if (typeof targetIdx === 'number') {
+          if (filteredEssentials[targetIdx]) {
+            filteredEssentials = [filteredEssentials[targetIdx]];
+          }
+          if (filteredDrills[targetIdx]) {
+            filteredDrills = [filteredDrills[targetIdx]];
+          }
         }
       }
 
@@ -1163,7 +935,6 @@
               <p class="text-xs text-slate-500">Choisissez un club ou un thème à travailler</p>
             </div>
 
-            <!-- Catégories et sous-catégories -->
             <div class="space-y-3">
               ${PRACTICE_CATEGORIES.map(cat => {
                 const items = practiceRubrics.filter(r => r.categoryId === cat.id);
@@ -1203,7 +974,7 @@
             </div>
           `}
 
-          <!-- Fiche technique catégorisée -->
+          <!-- Fiche technique — Vue L'essentiel + Exercices détaillés -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
             <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
               <div>
@@ -1231,57 +1002,30 @@
               </div>
             ` : ''}
 
-            <div class="grid grid-cols-4 gap-1.5 bg-slate-100/90 p-1 rounded-2xl">
-              ${[
-                { id: 'all', label: 'Tout' },
-                { id: 'setup', label: 'Set-up' },
-                { id: 'swing', label: 'Swing' },
-                { id: 'drill', label: 'Exercice' }
-              ].map(t => {
-                const active = state.practiceDetailTab === t.id;
-                return `
-                  <button onclick="setPracticeDetailTab('${t.id}')"
-                    class="py-1.5 rounded-xl text-[11px] font-extrabold transition-all ${active ? 'bg-white text-golf-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
-                    ${t.label}
-                  </button>
-                `;
-              }).join('')}
+            <div class="space-y-2">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">L'essentiel</div>
+              ${filteredEssentials.map(item => `
+                <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 flex items-start gap-2.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-golf-900 text-white shrink-0 mt-0.5">
+                    ${item.badge}
+                  </span>
+                  <p class="text-xs font-semibold text-slate-800 leading-relaxed">${item.text}</p>
+                </div>
+              `).join('')}
             </div>
 
-            ${filteredSections.length > 0 ? `
-              <div class="space-y-3">
-                ${filteredSections.map(sec => `
-                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-3 space-y-2">
-                    <div class="text-xs font-extrabold text-golf-900">${sec.category}</div>
-                    <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                      ${sec.items.map(bullet => {
-                        const sepIndex = bullet.indexOf(' : ');
-                        if (sepIndex > -1) {
-                          const head = bullet.slice(0, sepIndex);
-                          const rest = bullet.slice(sepIndex + 3);
-                          return `
-                            <li class="flex items-start gap-2">
-                              <span class="w-1.5 h-1.5 rounded-full bg-golf-600 mt-1.5 shrink-0"></span>
-                              <span><strong class="font-bold text-slate-900">${head} :</strong> ${rest}</span>
-                            </li>
-                          `;
-                        }
-                        return `
-                          <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-golf-600 mt-1.5 shrink-0"></span>
-                            <span>${bullet}</span>
-                          </li>
-                        `;
-                      }).join('')}
-                    </ul>
+            <div class="space-y-2 pt-1 border-t border-slate-100">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-0.5">Exercice / Drill détaillé</div>
+              ${filteredDrills.map(drill => `
+                <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
+                  <div class="text-xs font-extrabold text-golf-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                    <span>${drill.title}</span>
                   </div>
-                `).join('')}
-              </div>
-            ` : `
-              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3 text-xs text-slate-500">
-                Aucun repère spécifique pour ce filtre sur cette fiche. Sélectionnez « Tout » pour afficher l'ensemble de la fiche.
-              </div>
-            `}
+                  <p class="text-xs text-slate-700 leading-relaxed">${drill.description}</p>
+                </div>
+              `).join('')}
+            </div>
           </div>
         </div>
       `;
@@ -1352,7 +1096,6 @@
             </span>
           </div>
 
-          <!-- Liste des parcours -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <div class="text-xs font-extrabold text-slate-900">Les Parcours que je joue (${courses.length})</div>
             <div class="grid grid-cols-1 gap-2">
@@ -1368,7 +1111,6 @@
               }).join('')}
             </div>
 
-            <!-- Ajout d'un parcours personnalisé -->
             <div class="pt-2 border-t border-slate-100 space-y-2">
               <div class="text-[11px] font-bold text-slate-500">Ajouter un parcours personnalisé</div>
               <div class="flex gap-2">
@@ -1384,7 +1126,6 @@
             </div>
           </div>
 
-          <!-- Stratégie & notes du parcours sélectionné -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-slate-900 truncate">${currentCourse.name}</h3>
@@ -1399,7 +1140,6 @@
             </button>
           </div>
 
-          <!-- Règles et étiquette -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
             <h3 class="text-sm font-extrabold text-slate-900">Règles et étiquette</h3>
             <div class="space-y-2 text-xs text-slate-700">
