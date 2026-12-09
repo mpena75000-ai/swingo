@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-slate-100">
+<html lang="fr" class="h-full bg-zinc-950">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#052e16" />
+  <meta name="theme-color" content="#064e3b" />
   <link id="app-icon" rel="icon" type="image/png" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="app-manifest" rel="manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
@@ -40,12 +40,16 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #a1a1aa;
       border-radius: 9999px;
     }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
     }
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
@@ -73,14 +77,14 @@
         extend: {
           colors: {
             golf: {
-              950: '#052e16',
-              900: '#14532d',
-              800: '#166534',
-              700: '#15803d',
-              600: '#16a34a',
-              500: '#22c55e',
-              100: '#dcfce7',
-              50: '#f0fdf4',
+              950: '#042f24',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#047857',
+              600: '#059669',
+              500: '#10b981',
+              100: '#d1fae5',
+              50: '#ecfdf5',
             }
           }
         }
@@ -88,21 +92,24 @@
     };
   </script>
 </head>
-<body class="h-full flex justify-center bg-slate-200/80 text-slate-800 select-none sm:py-4">
+<body class="h-full flex justify-center bg-zinc-950 text-zinc-900 select-none sm:py-4">
 
   <!-- Conteneur Principal Mobile-First -->
-  <div id="app-shell" class="w-full max-w-md bg-slate-50 h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-2xl sm:border-[6px] sm:border-slate-900 flex flex-col relative overflow-hidden">
+  <div id="app-shell" class="w-full max-w-md bg-stone-100 h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-zinc-800 flex flex-col relative overflow-hidden">
 
-    <!-- En-tête Global -->
-    <header class="bg-gradient-to-br from-golf-950 via-golf-900 to-emerald-800 text-white px-5 pt-5 pb-4 shrink-0 shadow-md z-10">
+    <!-- En-tête Global Sportif -->
+    <header class="bg-gradient-to-r from-zinc-950 via-golf-950 to-golf-800 text-white px-5 pt-5 pb-4 shrink-0 border-b border-emerald-400/20 z-10">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5 cursor-pointer active:opacity-80 transition-opacity" onclick="navigateTo('home')">
-          <div class="w-9 h-9 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center backdrop-blur-sm">
-            <i class="fa-solid fa-flag text-emerald-300 text-base"></i>
+        <div class="flex items-center gap-3 cursor-pointer active:opacity-80 transition-opacity" onclick="navigateTo('home')">
+          <div class="w-10 h-10 rounded-2xl bg-lime-400 text-zinc-950 flex items-center justify-center shadow-sm">
+            <i class="fa-solid fa-flag text-base"></i>
           </div>
           <div>
-            <h1 class="text-xl font-extrabold tracking-tight leading-none">SWINGO</h1>
-            <p class="text-[11px] text-emerald-200/80 font-medium tracking-wider uppercase mt-0.5">Compagnon Golf Pro</p>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-bold tracking-tight leading-none">SWINGO</h1>
+              <span class="text-[9px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded bg-lime-400/20 text-lime-300 border border-lime-400/30">PRO</span>
+            </div>
+            <p class="text-[11px] text-emerald-200/80 font-medium tracking-wide mt-0.5">Performance & Parcours</p>
           </div>
         </div>
       </div>
@@ -113,29 +120,29 @@
 
     <!-- Bouton Flottant Retour en Haut -->
     <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Retour en haut"
-      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-20 right-4 w-10 h-10 rounded-full bg-golf-900/90 text-white shadow-lg border border-white/15 flex items-center justify-center z-20 active:scale-90">
+      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-20 right-4 w-10 h-10 rounded-full bg-zinc-950 text-lime-400 shadow-lg border border-lime-400/30 flex items-center justify-center z-20 active:scale-90">
       <i class="fa-solid fa-arrow-up text-xs"></i>
     </button>
 
     <!-- Navigation Inférieure Fixe (3 onglets : Accueil, Practice, Parcours) -->
-    <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex justify-around items-center z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-      <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-golf-800 bg-golf-50">
-        <i class="fa-solid fa-house text-lg mb-1"></i>
-        <span class="text-[10px] font-bold">Accueil</span>
+    <nav class="absolute bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex justify-around items-center z-20 shadow-[0_-8px_24px_rgba(0,0,0,0.25)]">
+      <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-lime-400 bg-zinc-900 border border-lime-400/25">
+        <i class="fa-solid fa-house text-base mb-1"></i>
+        <span class="text-[10px] font-bold tracking-wide">Accueil</span>
       </button>
-      <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-slate-400 hover:text-slate-600">
-        <i class="fa-solid fa-bullseye text-lg mb-1"></i>
-        <span class="text-[10px] font-semibold">Practice</span>
+      <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <i class="fa-solid fa-bullseye text-base mb-1"></i>
+        <span class="text-[10px] font-semibold tracking-wide">Practice</span>
       </button>
-      <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-slate-400 hover:text-slate-600">
-        <i class="fa-solid fa-map-location-dot text-lg mb-1"></i>
-        <span class="text-[10px] font-semibold">Parcours</span>
+      <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <i class="fa-solid fa-map-location-dot text-base mb-1"></i>
+        <span class="text-[10px] font-semibold tracking-wide">Parcours</span>
       </button>
     </nav>
 
     <!-- Toast / Notification non bloquante -->
-    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 z-50 whitespace-nowrap">
-      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-zinc-950 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-lime-400/30 flex items-center gap-2 z-50 whitespace-nowrap">
+      <i class="fa-solid fa-circle-check text-lime-400"></i>
       <span id="toast-msg">Action effectuée</span>
     </div>
 
@@ -1153,7 +1160,7 @@
           title: 'Alerte Orage — Arrêt du jeu immédiat',
           icon: 'fa-bolt',
           color: 'text-rose-950 bg-rose-50 border-rose-300',
-          pillColor: 'bg-rose-100 text-rose-800',
+          pillColor: 'bg-rose-900 text-white',
           quick: [
             { tag: 'Sécurité', text: 'Interruption immédiate de la partie' },
             { tag: 'Abri', text: "Éloignez-vous des arbres, mâts & points d'eau" }
@@ -1168,8 +1175,8 @@
         return {
           title: 'Pluie & Froid (< 10 °C)',
           icon: 'fa-cloud-rain',
-          color: 'text-indigo-950 bg-indigo-50/90 border-indigo-200',
-          pillColor: 'bg-indigo-100 text-indigo-800',
+          color: 'text-sky-950 bg-sky-50 border-sky-200',
+          pillColor: 'bg-sky-900 text-white',
           quick: [
             { tag: 'Club', text: '+2 clubs (perte -15 à -20 m, roule quasi nulle)' },
             { tag: 'Swing', text: '3/4 swing fluide • Grip -1 cm • Hybride / Bois de parcours' },
@@ -1185,8 +1192,8 @@
         return {
           title: 'Pluie & Chaleur (≥ 23 °C)',
           icon: 'fa-cloud-sun-rain',
-          color: 'text-indigo-950 bg-indigo-50/90 border-indigo-200',
-          pillColor: 'bg-indigo-100 text-indigo-800',
+          color: 'text-sky-950 bg-sky-50 border-sky-200',
+          pillColor: 'bg-sky-900 text-white',
           quick: [
             { tag: 'Club', text: '+1 club (portée freinée par l’humidité & l’herbe)' },
             { tag: 'Swing', text: 'Essuyer face & grip avant chaque coup • Rythme fluide' },
@@ -1202,8 +1209,8 @@
         return {
           title: 'Pluie & Herbe humide',
           icon: 'fa-cloud-rain',
-          color: 'text-indigo-950 bg-indigo-50/90 border-indigo-200',
-          pillColor: 'bg-indigo-100 text-indigo-800',
+          color: 'text-sky-950 bg-sky-50 border-sky-200',
+          pillColor: 'bg-sky-900 text-white',
           quick: [
             { tag: 'Club', text: '+1 club (perte portée & roule freinée)' },
             { tag: 'Swing', text: 'Grip -1 cm • Rythme fluide • Essuyer face & grip' },
@@ -1219,8 +1226,8 @@
         return {
           title: 'Froid & Sol gelé (< 10 °C)',
           icon: 'fa-snowflake',
-          color: 'text-cyan-950 bg-cyan-50/90 border-cyan-200',
-          pillColor: 'bg-cyan-100 text-cyan-800',
+          color: 'text-cyan-950 bg-cyan-50 border-cyan-200',
+          pillColor: 'bg-cyan-900 text-white',
           quick: [
             { tag: 'Club', text: '+1 à +2 clubs (perte -10 à -15 m au froid)' },
             { tag: 'Swing', text: '3/4 swing fluide • Hybride / Bois de parcours sur sol dur' },
@@ -1236,8 +1243,8 @@
         return {
           title: 'Chaleur & Sol sec (≥ 23 °C)',
           icon: 'fa-sun',
-          color: 'text-amber-950 bg-amber-50/90 border-amber-200',
-          pillColor: 'bg-amber-100 text-amber-800',
+          color: 'text-amber-950 bg-amber-50 border-amber-200',
+          pillColor: 'bg-amber-900 text-white',
           quick: [
             { tag: 'Club', text: '-1 club (gain +5 à +10 m + forte roule)' },
             { tag: 'Stratégie', text: "Viser l'entrée de green en carry" },
@@ -1328,9 +1335,11 @@
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.id === `nav-${tabName}`;
-        btn.classList.toggle('text-golf-800', isActive);
-        btn.classList.toggle('bg-golf-50', isActive);
-        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('text-lime-400', isActive);
+        btn.classList.toggle('bg-zinc-900', isActive);
+        btn.classList.toggle('border-lime-400/25', isActive);
+        btn.classList.toggle('text-zinc-400', !isActive);
+        btn.classList.toggle('border-transparent', !isActive);
       });
       renderView(tabName);
       scrollToTop();
@@ -1379,36 +1388,36 @@
 
       return `
         <div class="view-fade space-y-3.5">
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2 h-2 rounded-full ${w.isFallback ? 'bg-amber-500' : 'bg-emerald-500'} shrink-0"></span>
-                <span class="text-xs font-extrabold text-slate-800 truncate">${w.city}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200/70' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'}">
+                <span class="w-2.5 h-2.5 rounded-full ${w.isFallback ? 'bg-amber-500' : 'bg-lime-500'} shrink-0"></span>
+                <span class="text-xs font-extrabold text-zinc-900 truncate">${w.city}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-golf-50 text-golf-800 border border-golf-200'}">
                   ${w.isFallback ? 'Repli' : 'GPS'}
                 </span>
               </div>
               <button onclick="fetchLiveWeather(true)" title="Actualiser la météo" aria-label="Actualiser la météo"
-                class="w-8 h-8 rounded-full bg-slate-100 hover:bg-golf-100 text-slate-600 hover:text-golf-800 flex items-center justify-center transition-all active:scale-90 shrink-0">
+                class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-lime-400 flex items-center justify-center transition-all active:scale-90 shrink-0">
                 <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-golf-700' : ''}"></i>
               </button>
             </div>
 
-            <div class="flex items-center justify-between bg-gradient-to-r from-golf-50 to-emerald-50/60 rounded-2xl p-3 border border-golf-100">
+            <div class="flex items-center justify-between bg-gradient-to-r from-zinc-950 to-golf-900 text-white rounded-2xl p-3.5">
               <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-white shadow-xs flex items-center justify-center text-amber-500 text-lg">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-lime-300 text-lg">
                   <i class="fa-solid ${w.icon}"></i>
                 </div>
                 <div>
-                  <div class="text-2xl font-extrabold text-slate-900 leading-none">${w.temp}°C</div>
-                  <div class="text-xs font-semibold text-slate-600 mt-0.5">${w.condition}</div>
+                  <div class="text-2xl font-bold leading-none font-display">${w.temp}°C</div>
+                  <div class="text-xs font-medium text-emerald-100/85 mt-1">${w.condition}</div>
                 </div>
               </div>
-              <div class="text-right space-y-0.5">
-                <div class="text-xs font-extrabold text-golf-800">
-                  <i class="fa-solid fa-droplet mr-1 text-sky-500"></i> ${w.precipitation} mm
+              <div class="text-right space-y-1">
+                <div class="text-xs font-bold text-lime-300">
+                  <i class="fa-solid fa-droplet mr-1 text-sky-300"></i> ${w.precipitation} mm
                 </div>
-                <div class="text-[11px] font-semibold text-slate-500">
+                <div class="text-[11px] font-medium text-zinc-300">
                   Humidité ${w.humidity}%
                 </div>
               </div>
@@ -1422,11 +1431,11 @@
                 </div>
                 <div class="space-y-1.5">
                   ${unifiedCard.quick.map(item => `
-                    <div class="flex items-center gap-2 bg-white/85 rounded-xl px-2.5 py-1.5 border border-black/5 text-xs">
+                    <div class="flex items-center gap-2 bg-white/90 rounded-xl px-2.5 py-1.5 border border-black/5 text-xs">
                       <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md shrink-0 ${unifiedCard.pillColor}">
                         ${item.tag}
                       </span>
-                      <span class="font-semibold text-slate-800 leading-snug">${item.text}</span>
+                      <span class="font-semibold text-zinc-800 leading-snug">${item.text}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -1437,13 +1446,13 @@
                   </summary>
                   <div class="mt-1.5 space-y-1.5 pt-1.5 border-t border-black/10">
                     ${unifiedCard.details.map(line => `
-                      <p class="bg-white/80 rounded-xl p-2 text-[11px] leading-relaxed text-slate-700">${line}</p>
+                      <p class="bg-white/85 rounded-xl p-2 text-[11px] leading-relaxed text-zinc-700">${line}</p>
                     `).join('')}
                   </div>
                 </details>
               </div>
             ` : `
-              <div class="rounded-2xl px-3.5 py-2.5 bg-golf-50/80 border border-golf-200/80 flex items-center gap-2 text-xs font-bold text-golf-900">
+              <div class="rounded-2xl px-3.5 py-2.5 bg-golf-50 border border-golf-200 flex items-center gap-2 text-xs font-bold text-golf-950">
                 <i class="fa-solid fa-circle-check text-golf-600"></i>
                 <span>Conditions tempérées idéales — Distances standard</span>
               </div>
@@ -1452,35 +1461,35 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Accès rapides</h2>
-              <span class="text-[11px] font-bold text-golf-700">${coursesLabel}</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Accès rapides</h2>
+              <span class="text-[11px] font-bold text-golf-800">${coursesLabel}</span>
             </div>
 
-            <div class="grid grid-cols-1 gap-2">
-              <button onclick="navigateTo('practice')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="grid grid-cols-1 gap-2.5">
+              <button onclick="navigateTo('practice')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center text-base shrink-0">
+                  <div class="w-11 h-11 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
                     <i class="fa-solid fa-bullseye"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-extrabold text-slate-900">Practice & Technique</div>
-                    <p class="text-xs text-slate-500">Grand jeu, petit jeu & situations</p>
+                    <div class="text-sm font-bold text-zinc-950">Practice & Technique</div>
+                    <p class="text-xs text-zinc-500">Grand jeu, petit jeu & situations</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
               </button>
 
-              <button onclick="navigateTo('parcours')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+              <button onclick="navigateTo('parcours')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 border border-amber-100 flex items-center justify-center text-base shrink-0">
+                  <div class="w-11 h-11 rounded-2xl bg-golf-900 text-lime-300 flex items-center justify-center text-base shrink-0">
                     <i class="fa-solid fa-map-location-dot"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-extrabold text-slate-900">Parcours & Règles</div>
-                    <p class="text-xs text-slate-500">${coursesLabel} • Règles & étiquette</p>
+                    <div class="text-sm font-bold text-zinc-950">Parcours & Règles</div>
+                    <p class="text-xs text-zinc-500">${coursesLabel} • Règles & étiquette</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
               </button>
             </div>
           </div>
@@ -1543,8 +1552,8 @@
         return `
           <div class="view-fade space-y-4">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Practice & Technique</h2>
-              <p class="text-xs text-slate-500">Choisissez un secteur de jeu</p>
+              <h2 class="text-lg font-bold text-zinc-950">Practice & Technique</h2>
+              <p class="text-xs text-zinc-500">Choisissez un secteur de jeu</p>
             </div>
 
             <div class="space-y-2.5">
@@ -1552,19 +1561,19 @@
                 const count = SUB_RUBRICS_13.filter(r => r.categoryId === cat.id).length;
                 return `
                   <button onclick="selectSector('${cat.id}')"
-                    class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+                    class="w-full text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3.5">
-                      <div class="w-12 h-12 rounded-2xl bg-golf-50 text-golf-800 border border-golf-200/80 flex items-center justify-center text-base shrink-0">
+                      <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
                         <i class="fa-solid ${cat.icon}"></i>
                       </div>
                       <div>
-                        <div class="text-sm font-extrabold text-slate-900">${cat.title}</div>
-                        <p class="text-xs text-slate-500 mt-0.5">${cat.description}</p>
+                        <div class="text-sm font-bold text-zinc-950">${cat.title}</div>
+                        <p class="text-xs text-zinc-500 mt-0.5">${cat.description}</p>
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${count}</span>
-                      <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                      <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-50 text-golf-900 border border-golf-200">${count}</span>
+                      <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
                     </div>
                   </button>
                 `;
@@ -1582,27 +1591,27 @@
           <div class="view-fade space-y-4">
             <div class="flex items-center justify-between gap-2">
               <button onclick="backToSectors()"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
-                <i class="fa-solid fa-arrow-left text-xs"></i>
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 border border-zinc-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+                <i class="fa-solid fa-arrow-left text-xs text-golf-700"></i>
                 <span>Secteurs</span>
               </button>
-              <span class="text-[11px] font-bold text-slate-500">${sector.title}</span>
+              <span class="text-[11px] font-bold text-zinc-500">${sector.title}</span>
             </div>
 
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">${sector.title}</h2>
-              <p class="text-xs text-slate-500">${sector.description}</p>
+              <h2 class="text-lg font-bold text-zinc-950">${sector.title}</h2>
+              <p class="text-xs text-zinc-500">${sector.description}</p>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
               ${sectorRubrics.map(r => `
                 <button onclick="selectRubric('${r.id}')"
-                  class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+                  class="w-full text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
                   <div>
-                    <div class="text-sm font-extrabold text-slate-900">${r.label}</div>
-                    <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${r.club}</div>
+                    <div class="text-sm font-bold text-zinc-950">${r.label}</div>
+                    <div class="text-[11px] font-semibold text-zinc-500 mt-0.5">${r.club}</div>
                   </div>
-                  <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                  <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
                 </button>
               `).join('')}
             </div>
@@ -1619,35 +1628,35 @@
           <div class="view-fade space-y-4">
             <div class="flex items-center justify-between gap-2">
               <button onclick="backToClubs()"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
-                <i class="fa-solid fa-arrow-left text-xs"></i>
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 border border-zinc-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+                <i class="fa-solid fa-arrow-left text-xs text-golf-700"></i>
                 <span>${current.group}</span>
               </button>
-              <span class="text-[11px] font-bold text-slate-500">${current.label}</span>
+              <span class="text-[11px] font-bold text-zinc-500">${current.label}</span>
             </div>
 
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-              <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
+              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
                 <div>
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
-                  <h3 class="text-base font-extrabold text-slate-900">${current.label}</h3>
-                  <p class="text-[11px] font-semibold text-slate-500 mt-0.5">
+                  <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
+                  <p class="text-[11px] font-medium text-zinc-500 mt-0.5">
                     ${selectedApproach ? selectedApproach.subtitle : 'Choisissez un type d’approche pour voir le détail'}
                   </p>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-800 border border-golf-200 shrink-0">${current.club}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
               </div>
 
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Type d'approche</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Type d'approche</div>
                 <div class="grid grid-cols-2 gap-2">
                   ${APPROCHES_TYPES.map(t => {
                     const active = state.approchesSelectedTypeId === t.id;
                     return `
                       <button onclick="selectApprocheType('${t.id}')"
-                        class="text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}">
-                        <div class="text-xs font-extrabold leading-snug">${t.label}</div>
-                        <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${t.badgeShort}</div>
+                        class="text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm' : 'bg-stone-50 text-zinc-800 border-zinc-200 hover:bg-zinc-100'}">
+                        <div class="text-xs font-bold leading-snug ${active ? 'text-lime-300' : 'text-zinc-900'}">${t.label}</div>
+                        <div class="text-[10px] mt-0.5 ${active ? 'text-zinc-300' : 'text-zinc-500'}">${t.badgeShort}</div>
                       </button>
                     `;
                   }).join('')}
@@ -1655,33 +1664,33 @@
               </div>
 
               ${selectedApproach ? `
-                <div class="space-y-2 pt-1 border-t border-slate-100">
+                <div class="space-y-2 pt-1 border-t border-zinc-100">
                   <div class="flex items-center justify-between px-0.5">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">L'essentiel — ${selectedApproach.label}</span>
-                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-slate-500 hover:text-slate-800">Changer</button>
+                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-zinc-500 hover:text-zinc-900">Changer</button>
                   </div>
                   ${selectedApproach.essentials.map(item => `
-                    <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 flex items-start gap-2.5">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-golf-900 text-white shrink-0 mt-0.5">
+                    <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
                         ${item.badge}
                       </span>
-                      <p class="text-xs font-semibold text-slate-800 leading-relaxed">${item.text}</p>
+                      <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <div class="space-y-2 pt-1 border-t border-slate-100">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-0.5">Exercice / Drill détaillé</div>
-                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
-                    <div class="text-xs font-extrabold text-golf-900 flex items-center gap-1.5">
+                <div class="space-y-2 pt-1 border-t border-zinc-100">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
+                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
+                    <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
                       <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
                       <span>${selectedApproach.drill.title}</span>
                     </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${selectedApproach.drill.description}</p>
+                    <p class="text-xs text-zinc-700 leading-relaxed">${selectedApproach.drill.description}</p>
                   </div>
                 </div>
               ` : `
-                <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3.5 text-center text-xs font-semibold text-slate-500">
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-3.5 text-center text-xs font-semibold text-zinc-500">
                   Sélectionnez l’un des 6 types d’approche ci-dessus pour afficher ses repères et son exercice détaillé.
                 </div>
               `}
@@ -1698,44 +1707,44 @@
         <div class="view-fade space-y-4">
           <div class="flex items-center justify-between gap-2">
             <button onclick="backToClubs()"
-              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
-              <i class="fa-solid fa-arrow-left text-xs"></i>
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 border border-zinc-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+              <i class="fa-solid fa-arrow-left text-xs text-golf-700"></i>
               <span>${current.group}</span>
             </button>
-            <span class="text-[11px] font-bold text-slate-500">${current.label}</span>
+            <span class="text-[11px] font-bold text-zinc-500">${current.label}</span>
           </div>
 
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
               <div>
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
-                <h3 class="text-base font-extrabold text-slate-900">${current.label}</h3>
-                ${contentBlock ? `<p class="text-[11px] font-semibold text-slate-500 mt-0.5">${contentBlock.subtitle}</p>` : ''}
+                <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
+                ${contentBlock ? `<p class="text-[11px] font-medium text-zinc-500 mt-0.5">${contentBlock.subtitle}</p>` : ''}
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-800 border border-golf-200 shrink-0">${current.club}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
             </div>
 
             <div class="space-y-2">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">L'essentiel</div>
               ${essentials.map(item => `
-                <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 flex items-start gap-2.5">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-golf-900 text-white shrink-0 mt-0.5">
+                <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
                     ${item.badge}
                   </span>
-                  <p class="text-xs font-semibold text-slate-800 leading-relaxed">${item.text}</p>
+                  <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
                 </div>
               `).join('')}
             </div>
 
-            <div class="space-y-2 pt-1 border-t border-slate-100">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-0.5">Exercice / Drill détaillé</div>
+            <div class="space-y-2 pt-1 border-t border-zinc-100">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
               ${drills.map(drill => `
-                <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
-                  <div class="text-xs font-extrabold text-golf-900 flex items-center gap-1.5">
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
+                  <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
                     <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
                     <span>${drill.title}</span>
                   </div>
-                  <p class="text-xs text-slate-700 leading-relaxed">${drill.description}</p>
+                  <p class="text-xs text-zinc-700 leading-relaxed">${drill.description}</p>
                 </div>
               `).join('')}
             </div>
@@ -1745,7 +1754,7 @@
     }
 
     // =========================================================================
-    // 9. VUE PARCOURS & RÈGLES (ERGONOMIE OPTIMISÉE, SANS DOUBLON)
+    // 9. VUE PARCOURS & RÈGLES
     // =========================================================================
     function setParcoursSubTab(tab) {
       state.parcoursSubTab = tab;
@@ -1812,22 +1821,22 @@
         <div class="view-fade space-y-3.5">
           <div class="flex items-end justify-between gap-2">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">Parcours & Règles</h2>
-              <p class="text-xs text-slate-500">Tracés, cartes de score, stratégie & règles</p>
+              <h2 class="text-lg font-bold text-zinc-950">Parcours & Règles</h2>
+              <p class="text-xs text-zinc-500">Tracés, cartes de score, stratégie & règles</p>
             </div>
-            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-golf-50 text-golf-800 border border-golf-200 shrink-0">
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
               ${COURSES_DATA.length} parcours
             </span>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 bg-slate-200/70 p-1 rounded-2xl">
+          <div class="grid grid-cols-2 gap-2 bg-zinc-200/80 p-1 rounded-2xl">
             <button onclick="setParcoursSubTab('courses')"
-              class="py-2 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'courses' ? 'bg-golf-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white/60'}">
+              class="py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'courses' ? 'bg-zinc-950 text-lime-300 shadow-xs' : 'text-zinc-700 hover:bg-white/60'}">
               <i class="fa-solid fa-flag text-[11px]"></i>
               <span>Mes Parcours (${COURSES_DATA.length})</span>
             </button>
             <button onclick="setParcoursSubTab('rules')"
-              class="py-2 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'rules' ? 'bg-golf-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white/60'}">
+              class="py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'rules' ? 'bg-zinc-950 text-lime-300 shadow-xs' : 'text-zinc-700 hover:bg-white/60'}">
               <i class="fa-solid fa-book-open text-[11px]"></i>
               <span>Règles & Étiquette</span>
             </button>
@@ -1845,7 +1854,6 @@
       const safeHoleIdx = hasHoles ? Math.min(state.selectedHoleIndex, currentCourse.holes.length - 1) : 0;
       const currentHole = hasHoles ? currentCourse.holes[safeHoleIdx] : null;
 
-      // Filtrage des colonnes de carte de score selon le repère choisi
       const teeOptions = ['ALL', 'Blanc', 'Jaune', 'Bleu', 'Rouge'].filter(tee => {
         if (tee === 'ALL') return true;
         return currentCourse.scoreHeaders.some(h => normalizeText(h).includes(normalizeText(tee)));
@@ -1871,51 +1879,51 @@
 
       return `
         <!-- Sélecteur compact du parcours actif -->
-        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
+        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
           <div class="flex items-center justify-between gap-2 px-0.5">
-            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
               Parcours actif
             </label>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-golf-50 text-golf-800 border border-golf-200">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-50 text-golf-900 border border-golf-200">
               ${currentCourse.formatBadge}
             </span>
           </div>
 
           <div class="relative">
             <select id="course-select-dropdown" onchange="selectCourseItem(this.value)"
-              class="w-full appearance-none rounded-2xl bg-slate-50 border border-slate-200 pl-3.5 pr-9 py-2.5 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">
+              class="w-full appearance-none rounded-2xl bg-stone-50 border border-zinc-200 pl-3.5 pr-9 py-2.5 text-xs font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">
               ${COURSES_DATA.map(c => `
                 <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
                   ${c.name} (${c.formatBadge})
                 </option>
               `).join('')}
             </select>
-            <i class="fa-solid fa-chevron-down text-slate-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i class="fa-solid fa-chevron-down text-zinc-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
         </div>
 
         <!-- Fiche du parcours sélectionné -->
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-          <div class="pb-2.5 border-b border-slate-100">
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${currentCourse.name}</h3>
-            ${currentCourse.location ? `<p class="text-[11px] text-slate-500 mt-0.5">${currentCourse.location}</p>` : ''}
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
+          <div class="pb-2.5 border-b border-zinc-100">
+            <h3 class="text-sm font-bold text-zinc-950 leading-snug">${currentCourse.name}</h3>
+            ${currentCourse.location ? `<p class="text-[11px] text-zinc-500 mt-0.5">${currentCourse.location}</p>` : ''}
           </div>
 
           <!-- Sous-onglets du parcours -->
           <div class="grid grid-cols-3 gap-1.5">
             <button onclick="setCourseDetailTab('info')"
-              class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'info' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+              class="py-2 px-2 rounded-xl text-[11px] font-bold border text-center transition-all ${state.courseDetailTab === 'info' ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
               Infos & Stratégie
             </button>
             ${hasScore ? `
               <button onclick="setCourseDetailTab('scorecard')"
-                class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'scorecard' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                class="py-2 px-2 rounded-xl text-[11px] font-bold border text-center transition-all ${state.courseDetailTab === 'scorecard' ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
                 Carte de score
               </button>
             ` : ''}
             ${hasHoles ? `
               <button onclick="setCourseDetailTab('holes')"
-                class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'holes' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                class="py-2 px-2 rounded-xl text-[11px] font-bold border text-center transition-all ${state.courseDetailTab === 'holes' ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
                 Trou par trou
               </button>
             ` : ''}
@@ -1924,21 +1932,21 @@
           ${state.courseDetailTab === 'scorecard' && hasScore ? `
             <div class="space-y-3">
               ${currentCourse.summaryLine ? `
-                <div class="rounded-2xl bg-golf-50/80 border border-golf-200/70 p-2.5 text-[11px] font-bold text-golf-950">
+                <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-2.5 text-[11px] font-bold text-golf-950">
                   ${currentCourse.summaryLine}
                 </div>
               ` : ''}
 
               <!-- Filtre rapide de couleur de repère -->
               <div class="space-y-1">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Repère de départ</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Repère de départ</div>
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   ${teeOptions.map(tee => {
                     const active = state.scoreTeeFilter === tee;
                     const label = tee === 'ALL' ? 'Tous repères' : tee;
                     return `
                       <button onclick="setScoreTeeFilter('${tee}')"
-                        class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-800 text-white border-golf-800' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                        class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-golf-800 text-white border-golf-800' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
                         ${label}
                       </button>
                     `;
@@ -1948,18 +1956,18 @@
 
               ${hasRatings ? `
                 <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Étalonnages (Slope & SSS)</div>
-                  <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Étalonnages (Slope & SSS)</div>
+                  <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
                     <table class="w-full text-[11px] text-left border-collapse">
-                      <thead class="bg-slate-100 text-slate-700 font-extrabold">
+                      <thead class="bg-zinc-100 text-zinc-800 font-extrabold">
                         <tr>
                           ${currentCourse.ratingsHeaders.map(h => `<th class="px-2.5 py-2 whitespace-nowrap">${h}</th>`).join('')}
                         </tr>
                       </thead>
-                      <tbody class="divide-y divide-slate-100 bg-white">
+                      <tbody class="divide-y divide-zinc-100 bg-white">
                         ${currentCourse.ratingsRows.map(row => `
                           <tr>
-                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-slate-900' : 'font-semibold text-slate-700'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'font-semibold text-zinc-700'}">${cell}</td>`).join('')}
                           </tr>
                         `).join('')}
                       </tbody>
@@ -1969,20 +1977,20 @@
               ` : ''}
 
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Carte de score intégrale</div>
-                <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Carte de score intégrale</div>
+                <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
                   <table class="w-full text-[11px] text-left border-collapse">
-                    <thead class="bg-golf-900 text-white font-extrabold">
+                    <thead class="bg-zinc-950 text-lime-300 font-bold">
                       <tr>
                         ${filteredHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
                       </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white">
+                    <tbody class="divide-y divide-zinc-100 bg-white">
                       ${filteredRows.map(row => {
                         const isTotal = String(row[0] || '').toUpperCase().includes('TOTAL');
                         return `
                           <tr class="${isTotal ? 'bg-golf-50 font-extrabold text-golf-950' : ''}">
-                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-slate-900' : 'text-slate-700'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'text-zinc-700'}">${cell}</td>`).join('')}
                           </tr>
                         `;
                       }).join('')}
@@ -1992,31 +2000,31 @@
               </div>
             </div>
           ` : state.courseDetailTab === 'holes' && hasHoles && currentHole ? `
-            <div class="space-y-3">
+            <div class="space-y-3.5">
               <!-- Navigation Trou précédent / Trou suivant -->
               <div class="flex items-center justify-between gap-2">
                 <button onclick="selectHoleIndex(${safeHoleIdx - 1}, ${currentCourse.holes.length})" ${safeHoleIdx === 0 ? 'disabled' : ''}
-                  class="px-3 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === 0 ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-golf-900 border-slate-200 hover:bg-slate-50 active:scale-95'}">
+                  class="px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === 0 ? 'bg-zinc-100 text-zinc-300 border-zinc-200 cursor-not-allowed' : 'bg-white text-zinc-950 border-zinc-200 hover:bg-zinc-50 active:scale-95'}">
                   <i class="fa-solid fa-chevron-left text-[10px]"></i>
                   <span>Préc.</span>
                 </button>
-                <span class="text-xs font-extrabold text-slate-800">
+                <span class="text-xs font-extrabold text-zinc-900 font-display">
                   ${safeHoleIdx + 1} / ${currentCourse.holes.length}
                 </span>
                 <button onclick="selectHoleIndex(${safeHoleIdx + 1}, ${currentCourse.holes.length})" ${safeHoleIdx === currentCourse.holes.length - 1 ? 'disabled' : ''}
-                  class="px-3 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === currentCourse.holes.length - 1 ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-golf-900 border-slate-200 hover:bg-slate-50 active:scale-95'}">
+                  class="px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === currentCourse.holes.length - 1 ? 'bg-zinc-100 text-zinc-300 border-zinc-200 cursor-not-allowed' : 'bg-white text-zinc-950 border-zinc-200 hover:bg-zinc-50 active:scale-95'}">
                   <span>Suiv.</span>
                   <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
               </div>
 
-              <!-- Barre rapide des trous -->
+              <!-- Barre rapide des trous (sélection un par un) -->
               <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${currentCourse.holes.map((h, idx) => {
                   const active = idx === safeHoleIdx;
                   return `
                     <button onclick="selectHoleIndex(${idx}, ${currentCourse.holes.length})"
-                      class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                      class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
                       ${h.hole.replace('Trou ', 'T')}
                     </button>
                   `;
@@ -2024,54 +2032,37 @@
               </div>
 
               <!-- Fiche détaillée du trou courant -->
-              <div class="rounded-2xl bg-golf-50/60 border border-golf-200/80 p-3.5 space-y-2">
+              <div class="rounded-2xl bg-gradient-to-br from-golf-50/90 to-stone-50 border border-golf-200/90 p-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-sm font-extrabold text-golf-950">${currentHole.hole}</span>
-                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-900 text-white">
+                  <span class="text-base font-bold text-zinc-950 font-display">${currentHole.hole}</span>
+                  <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300">
                     Par ${currentHole.par} • Hcp ${currentHole.hcp}
                   </span>
                 </div>
-                <div class="text-xs font-extrabold text-slate-800">${currentHole.dist}</div>
-                <p class="text-xs text-slate-700 leading-relaxed pt-1.5 border-t border-golf-200/70">${currentHole.note}</p>
-              </div>
-
-              <!-- Liste complète des trous -->
-              <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Tous les trous</div>
-                <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
-                  ${currentCourse.holes.map((h, idx) => `
-                    <button onclick="selectHoleIndex(${idx}, ${currentCourse.holes.length})"
-                      class="w-full text-left rounded-xl p-2.5 border transition-all ${idx === safeHoleIdx ? 'bg-golf-50/80 border-golf-300' : 'bg-white border-slate-100 hover:bg-slate-50'}">
-                      <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-slate-900">
-                        <span>${h.hole} <span class="font-bold text-slate-500">• Par ${h.par} • Hcp ${h.hcp}</span></span>
-                        <span class="text-[11px] text-golf-800 shrink-0">${h.dist.split('•')[0].trim()}</span>
-                      </div>
-                      <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${h.note}</p>
-                    </button>
-                  `).join('')}
-                </div>
+                <div class="text-xs font-extrabold text-golf-900">${currentHole.dist}</div>
+                <p class="text-xs text-zinc-800 leading-relaxed pt-2 border-t border-golf-200/80">${currentHole.note}</p>
               </div>
             </div>
           ` : `
             <div class="space-y-3">
               ${currentCourse.summaryLine ? `
-                <div class="rounded-2xl bg-golf-50/80 border border-golf-200/70 p-2.5 text-[11px] font-bold text-golf-950">
+                <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-2.5 text-[11px] font-bold text-golf-950">
                   ${currentCourse.summaryLine}
                 </div>
               ` : ''}
 
               ${currentCourse.architect || currentCourse.contact || currentCourse.access ? `
-                <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1.5 text-xs text-slate-700">
-                  ${currentCourse.architect ? `<div><span class="font-extrabold text-slate-900">Conception :</span> ${currentCourse.architect}</div>` : ''}
-                  ${currentCourse.contact ? `<div><span class="font-extrabold text-slate-900">Contact :</span> ${currentCourse.contact}</div>` : ''}
-                  ${currentCourse.access ? `<div><span class="font-extrabold text-slate-900">Accès :</span> ${currentCourse.access}</div>` : ''}
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5 text-xs text-zinc-700">
+                  ${currentCourse.architect ? `<div><span class="font-extrabold text-zinc-950">Conception :</span> ${currentCourse.architect}</div>` : ''}
+                  ${currentCourse.contact ? `<div><span class="font-extrabold text-zinc-950">Contact :</span> ${currentCourse.contact}</div>` : ''}
+                  ${currentCourse.access ? `<div><span class="font-extrabold text-zinc-950">Accès :</span> ${currentCourse.access}</div>` : ''}
                 </div>
               ` : ''}
 
               ${Array.isArray(currentCourse.hours) && currentCourse.hours.length > 0 ? `
                 <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Horaires</div>
-                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1 text-xs text-slate-700">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Horaires</div>
+                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1 text-xs text-zinc-700">
                     ${currentCourse.hours.map(line => `<div class="leading-snug">• ${line}</div>`).join('')}
                   </div>
                 </div>
@@ -2079,8 +2070,8 @@
 
               ${Array.isArray(currentCourse.facilities) && currentCourse.facilities.length > 0 ? `
                 <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Infrastructures & Services</div>
-                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1.5 text-xs text-slate-700">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Infrastructures & Services</div>
+                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5 text-xs text-zinc-700">
                     ${currentCourse.facilities.map(line => `<div class="leading-relaxed">• ${line}</div>`).join('')}
                   </div>
                 </div>
@@ -2091,7 +2082,7 @@
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">Principes stratégiques globaux</div>
                   <div class="space-y-1.5">
                     ${currentCourse.strategies.map((strat, idx) => `
-                      <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 text-xs text-slate-800 leading-relaxed">
+                      <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 text-xs text-zinc-800 leading-relaxed">
                         <span class="font-extrabold text-golf-950">${idx + 1}.</span> ${strat}
                       </div>
                     `).join('')}
@@ -2102,7 +2093,7 @@
               ${Array.isArray(currentCourse.localRules) && currentCourse.localRules.length > 0 ? `
                 <div class="space-y-1.5">
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-0.5">Règles locales particulières</div>
-                  <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-3 space-y-1.5 text-xs text-slate-800">
+                  <div class="rounded-2xl bg-amber-50 border border-amber-200/90 p-3 space-y-1.5 text-xs text-zinc-800">
                     ${currentCourse.localRules.map(rule => `<div class="leading-relaxed">• ${rule}</div>`).join('')}
                   </div>
                 </div>
@@ -2134,21 +2125,21 @@
         });
 
         return `
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
             <div class="relative flex items-center">
-              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 pointer-events-none"></i>
+              <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
               <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
                 oninput="handleRulesSearchInput(this.value)"
                 placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-                class="w-full rounded-2xl bg-slate-50 border border-slate-200 pl-9 pr-9 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
+                class="w-full rounded-2xl bg-stone-50 border border-zinc-200 pl-9 pr-9 py-2.5 text-xs font-semibold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
               <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-                class="absolute right-2.5 w-6 h-6 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-[10px]">
+                class="absolute right-2.5 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-800 flex items-center justify-center text-[10px]">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
 
             <div class="flex items-center justify-between px-0.5">
-              <span class="text-[11px] font-bold text-slate-500">
+              <span class="text-[11px] font-bold text-zinc-500">
                 ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
               </span>
               <button onclick="clearRulesSearch()" class="text-[11px] font-extrabold text-golf-800 hover:underline">
@@ -2159,17 +2150,17 @@
             ${matches.length > 0 ? `
               <div class="space-y-2">
                 ${matches.map(m => `
-                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
+                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">
                       ${m.chapterNumber}. ${m.chapterTitle}
                     </div>
-                    <div class="text-xs font-extrabold text-slate-900">${m.topic}</div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${m.text}</p>
+                    <div class="text-xs font-bold text-zinc-950">${m.topic}</div>
+                    <p class="text-xs text-zinc-700 leading-relaxed">${m.text}</p>
                   </div>
                 `).join('')}
               </div>
             ` : `
-              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 text-center text-xs font-semibold text-slate-500">
+              <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-4 text-center text-xs font-semibold text-zinc-500">
                 Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
               </div>
             `}
@@ -2180,16 +2171,16 @@
       const activeChapter = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || null;
 
       return `
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
           <div class="relative flex items-center">
-            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 pointer-events-none"></i>
+            <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
             <input id="rules-search-input" type="text" value=""
               oninput="handleRulesSearchInput(this.value)"
               placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-              class="w-full rounded-2xl bg-slate-50 border border-slate-200 pl-9 pr-4 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
+              class="w-full rounded-2xl bg-stone-50 border border-zinc-200 pl-9 pr-4 py-2.5 text-xs font-semibold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
           </div>
 
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">
             6 chapitres — Règles & Étiquette
           </div>
 
@@ -2197,27 +2188,27 @@
             ${RULES_CHAPTERS.map(chap => {
               const isOpen = activeChapter && activeChapter.id === chap.id;
               return `
-                <div class="rounded-2xl border transition-all ${isOpen ? 'bg-golf-50/40 border-golf-300' : 'bg-slate-50/80 border-slate-200/80'}">
+                <div class="rounded-2xl border transition-all ${isOpen ? 'bg-golf-50/50 border-golf-300' : 'bg-stone-50 border-zinc-200/90'}">
                   <button onclick="toggleRuleChapter('${chap.id}')"
                     class="w-full text-left p-3 flex items-center justify-between gap-2.5">
                     <div class="flex items-start gap-2.5 min-w-0">
-                      <span class="w-6 h-6 rounded-lg bg-golf-900 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="w-6 h-6 rounded-lg bg-zinc-950 text-lime-300 text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                         ${chap.number}
                       </span>
                       <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-slate-900 leading-snug">${chap.title}</div>
-                        <div class="text-[10px] font-semibold text-slate-500 mt-0.5 leading-snug">${chap.subtitle}</div>
+                        <div class="text-xs font-bold text-zinc-950 leading-snug">${chap.title}</div>
+                        <div class="text-[10px] font-medium text-zinc-500 mt-0.5 leading-snug">${chap.subtitle}</div>
                       </div>
                     </div>
-                    <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-slate-400'} text-xs shrink-0"></i>
+                    <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-zinc-400'} text-xs shrink-0"></i>
                   </button>
 
                   ${isOpen ? `
-                    <div class="px-3 pb-3 pt-1 space-y-2 border-t border-golf-200/60">
+                    <div class="px-3 pb-3 pt-1 space-y-2 border-t border-golf-200/70">
                       ${chap.entries.map(entry => `
-                        <div class="rounded-xl bg-white p-2.5 border border-slate-200/70 space-y-0.5">
-                          <div class="text-xs font-extrabold text-golf-950">${entry.topic}</div>
-                          <p class="text-xs text-slate-700 leading-relaxed">${entry.text}</p>
+                        <div class="rounded-xl bg-white p-2.5 border border-zinc-200/80 space-y-0.5">
+                          <div class="text-xs font-bold text-golf-950">${entry.topic}</div>
+                          <p class="text-xs text-zinc-700 leading-relaxed">${entry.text}</p>
                         </div>
                       `).join('')}
                     </div>
@@ -2242,13 +2233,13 @@
         const ctx = canvas.getContext('2d');
 
         const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#052e16');
-        grad.addColorStop(1, '#14532d');
+        grad.addColorStop(0, '#09090b');
+        grad.addColorStop(1, '#064e3b');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        ctx.fillStyle = '#34d399';
-        ctx.font = '800 180px sans-serif';
+        ctx.fillStyle = '#a3e635';
+        ctx.font = '700 190px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('S', size / 2, size / 2);
@@ -2264,23 +2255,24 @@
           short_name: 'SWINGO',
           start_url: window.location.href,
           display: 'standalone',
-          background_color: '#052e16',
-          theme_color: '#052e16',
+          background_color: '#09090b',
+          theme_color: '#064e3b',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const manifestEl = document.getElementById('app-manifest');
-        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+        const manifestUrl = URL.createObjectURL(blob);
+        const manifestLink = document.getElementById('app-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
       } catch (e) {
-        // Ignorer si l'environnement restreint canvas/blob
+        // Ignoré si le contexte ne permet pas la génération d'icône/manifest
       }
     }
 
-    window.onload = function () {
+    (function initSwingo() {
       generateAppIcons();
       renderView('home');
-      fetchLiveWeather();
-    };
+      fetchLiveWeather(false);
+    })();
   </script>
 </body>
 </html>
