@@ -161,18 +161,21 @@
         id: 'grand-jeu',
         title: 'Grand Jeu',
         description: 'Mises en jeu & longs coups',
+        icon: 'fa-golf-ball-tee',
         rubricIds: ['driver', 'bois-hybrides', 'fers-longs', 'fers-moyens']
       },
       {
         id: 'petit-jeu',
         title: 'Petit Jeu',
         description: 'Approches, wedges & putting',
+        icon: 'fa-flag-checkered',
         rubricIds: ['wedges', 'approches', 'putting']
       },
       {
         id: 'situations-corrections',
         title: 'Situations & Corrections',
         description: 'Trajectoires, contacts, bunkers & pentes',
+        icon: 'fa-sliders',
         rubricIds: ['slice', 'grattes-tops', 'bunkers', 'lies-difficiles']
       }
     ];
@@ -183,7 +186,7 @@
       { id: 'fers-longs', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 et 5' },
       { id: 'fers-moyens', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Moyens', club: 'Fers 6, 7, 8 et 9' },
       { id: 'wedges', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Wedges', club: 'PW, GW, SW, LW' },
-      { id: 'approches', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Approches', club: '6 méthodes & jeu court' },
+      { id: 'approches', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Approches', club: '6 types d’approche' },
       { id: 'putting', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Putting', club: 'Green & dosage' },
       { id: 'slice', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Slice', club: 'Trajectoire' },
       { id: 'grattes-tops', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Grattes et Tops', club: 'Point bas (Low Point)' },
@@ -191,6 +194,100 @@
       { id: 'lies-difficiles', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Lies Difficiles', club: 'Pentes & rough épais' },
       { id: 'mes-parcours', categoryId: null, group: 'Parcours', label: 'Les Parcours que je joue', club: 'Carnets & stratégies' },
       { id: 'regles-etiquette', categoryId: null, group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel' }
+    ];
+
+    // Types d'approches (sélection individuelle obligatoire avant affichage du détail)
+    const APPROCHES_TYPES = [
+      {
+        id: 'roulee',
+        label: 'Approche Roulée',
+        badgeShort: 'Bord de green',
+        subtitle: 'Coup simple aux abords du green, peu de vol et beaucoup de roule comme un putt',
+        essentials: [
+          { badge: 'Clubs & Balle', text: 'Fer fermé (ex. fer 8 ou 9) pour plus de roule ou wedge pour plus de vol ; balle centre-arrière (vers le pied droit), mains légèrement en avant.' },
+          { badge: 'Pieds & Poids', text: 'Pieds très resserrés pour limiter l’excès d’énergie ; poids ancré sur le pied avant (gauche pour droitier).' },
+          { badge: 'Gestuelle', text: 'Balancier tranquille et fluide mené par les épaules et les bras vers la cible ; poignets strictement fixes et tête de club au ras du sol.' }
+        ],
+        drill: {
+          title: '1. Approche Roulée — Balancier poignets fixes',
+          description: 'Pieds très resserrés, poids sur le pied avant, balle centre-arrière et mains légèrement en avant. Effectuer un balancier tranquille mené par les épaules et les bras avec les poignets strictement fixes et la tête de club au ras du sol.'
+        }
+      },
+      {
+        id: '30-50m',
+        label: 'Long Chip / Approche Média (30–50 m)',
+        badgeShort: '30–50 m',
+        subtitle: 'Précision intermédiaire avec un wedge intermédiaire (GW 52° ou PW)',
+        essentials: [
+          { badge: 'Balle & Sternum', text: 'Balle sur le pied droit ; corps et épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas.' },
+          { badge: 'Épaules', text: 'Épaule gauche légèrement plus basse, corps ancré sur l’avant afin d’éviter la gratte liée à l’envie de lever la balle.' },
+          { badge: 'Transfert & Face', text: 'Transfert du poids fluide ; ne pas garder la face ouverte vers le ciel, laisser pointe et face se refermer naturellement (léger draw), mains et coudes bas au finish.' }
+        ],
+        drill: {
+          title: '2. Long Chip & Approche Média (30–50 m) — Sternum avancé & fermeture naturelle',
+          description: 'Balle sur le pied droit, corps/épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas. Laisser la pointe et la face se refermer naturellement à la traversée sans bloquer la face vers le ciel.'
+        }
+      },
+      {
+        id: 'wedging',
+        label: 'Système de Wedging (50–100 m)',
+        badgeShort: '50–100 m',
+        subtitle: 'Étalonner les distances < 100 m (PW 44–48°, GW 50–55°, SW 54–57°, LW 58–64°)',
+        essentials: [
+          { badge: 'Balle & Mains', text: 'Balle arrière du centre (vers le pied droit), mains avancées pour exploiter le rebond du bounce et le shaft incliné, club à fleur de sol.' },
+          { badge: 'Demi-swing', text: 'Armement complet des poignets et rotation synchrone des épaules avec les mains face au sternum ; contact descendant (balle puis terre) par gravité.' },
+          { badge: 'Distances', text: 'Conserver exactement le même rythme et faire varier l’amplitude (hanches, 3/4, plein + pieds proportionnels) ou gripper plus bas (-5 à -7 m).' }
+        ],
+        drill: {
+          title: '3. Système de Wedging (50–100 m) — Serviette sous les aisselles',
+          description: 'Enchaîner des demi-swings connectés avec une serviette sous les aisselles : armement des poignets, rotation synchrone des épaules et contact descendant par gravité, en faisant varier uniquement l’amplitude ou la hauteur de grip (-5 à -7 m).'
+        }
+      },
+      {
+        id: 'lobee',
+        label: 'Approche Lobée / Levée (LW 58–64°)',
+        badgeShort: 'Lobée',
+        subtitle: 'Trajectoire haute en cloche et arrêt rapide au-dessus d’un obstacle proche',
+        essentials: [
+          { badge: 'Club & Face', text: 'Lob Wedge (58–64°) ou Sandwedge (54–57°) ; face légèrement ouverte pour combiner loft et bounce.' },
+          { badge: 'Position', text: 'Balle sur l’avant du stance (talon avant) avec un stance ouvert vers la gauche.' },
+          { badge: 'Gestuelle', text: 'Armement rapide et vertical des poignets, traversée franche par rotation du corps ; semelle qui glisse sans cueillir la balle.' }
+        ],
+        drill: {
+          title: '4. Approche Lobée (LW 58–64° / SW) — Armement vertical & glisse du bounce',
+          description: 'Ouvrir légèrement la face, placer la balle sur l’avant du stance avec un stance ouvert à gauche, armer rapidement et verticalement les poignets puis faire glisser la semelle sous la balle par rotation du corps.'
+        }
+      },
+      {
+        id: 'rough',
+        label: 'Approche depuis le Rough Épais',
+        badgeShort: 'Rough épais',
+        subtitle: 'Extraire la balle d’une herbe haute sans blocage ni perte de contrôle',
+        essentials: [
+          { badge: 'Club & Face', text: 'Sandwedge avec la face très légèrement ouverte.' },
+          { badge: 'Posture', text: 'Genoux et hanches bien fléchis, bras connectés près du corps.' },
+          { badge: 'Gestuelle & Roule', text: 'Armement vertical rapide et rotation puissante du buste avec les bras connectés ; balle plus haute et plus roulante à l’atterrissage.' }
+        ],
+        drill: {
+          title: '5. Approche depuis le Rough Épais — Connexion buste-bras & armement vertical',
+          description: 'Avec un SW (face très légèrement ouverte), fléchir genoux et hanches, garder les bras connectés près du corps, armer verticalement et faire tourner franchement le buste pour extraire la balle sans blocage.'
+        }
+      },
+      {
+        id: 'pente',
+        label: 'Approche en Pente Descendante',
+        badgeShort: 'Pente',
+        subtitle: 'Contact propre en descente sans gratter en amont',
+        essentials: [
+          { badge: 'Choix de club', text: 'Prendre un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), car la pente ferme naturellement le loft.' },
+          { badge: 'Alignement & Poids', text: 'Épaules alignées parallèles à la pente et poids sur la jambe aval.' },
+          { badge: 'Trajectoire', text: 'Swinguer le long de la pente sans se redresser pour obtenir une trajectoire basse et roulante.' }
+        ],
+        drill: {
+          title: '6. Approche en Pente Descendante — Alignement sur la pente',
+          description: 'Choisir un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), aligner les épaules parallèles à la pente avec le poids sur la jambe aval et faire passer le club dans le sens de la pente sans se redresser.'
+        }
+      }
     ];
 
     // Vue « L'essentiel » équilibrée + textes détaillés d'origine pour la partie Exercice / Drill
@@ -274,38 +371,7 @@
         ]
       },
       'approches': {
-        subtitle: '6 méthodes d’approches : Roulée, 30–50 m, 50–100 m, Lobée, Rough & Pente',
-        essentials: [
-          { badge: '1. Roulée & 30–50 m', text: 'Roulée : bord de green, fer 8/9 ou wedge, pieds resserrés, poids gauche, balancier poignets fixes. 30–50 m : GW/PW, balle pied droit, sternum 20–30 cm en avant, face qui se ferme naturellement.' },
-          { badge: '3. 50–100 m', text: 'PW/GW/SW/LW : balle arrière du centre, mains avancées, rythme constant ; varier l’amplitude ou gripper plus bas (-5 à -7 m).' },
-          { badge: '4. Lobée, 5. Rough & 6. Pente', text: 'Lobée : LW 58–64° / SW, face ouverte, balle avant, armement vertical. Rough : SW, face très légèrement ouverte, buste + bras connectés. Pente : club plus ouvert, épaules parallèles à la pente, poids aval.' }
-        ],
-        drills: [
-          {
-            title: '1. Approche Roulée — Balancier poignets fixes',
-            description: 'Pieds très resserrés, poids sur le pied avant, balle centre-arrière et mains légèrement en avant. Effectuer un balancier tranquille mené par les épaules et les bras avec les poignets strictement fixes et la tête de club au ras du sol.'
-          },
-          {
-            title: '2. Long Chip & Approche Média (30–50 m) — Sternum avancé & fermeture naturelle',
-            description: 'Balle sur le pied droit, corps/épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas. Laisser la pointe et la face se refermer naturellement à la traversée sans bloquer la face vers le ciel.'
-          },
-          {
-            title: '3. Système de Wedging (50–100 m) — Serviette sous les aisselles',
-            description: 'Enchaîner des demi-swings connectés avec une serviette sous les aisselles : armement des poignets, rotation synchrone des épaules et contact descendant par gravité, en faisant varier uniquement l’amplitude ou la hauteur de grip (-5 à -7 m).'
-          },
-          {
-            title: '4. Approche Lobée (LW 58–64° / SW) — Armement vertical & glisse du bounce',
-            description: 'Ouvrir légèrement la face, placer la balle sur l’avant du stance avec un stance ouvert à gauche, armer rapidement et verticalement les poignets puis faire glisser la semelle sous la balle par rotation du corps.'
-          },
-          {
-            title: '5. Approche depuis le Rough Épais — Connexion buste-bras & armement vertical',
-            description: 'Avec un SW (face très légèrement ouverte), fléchir genoux et hanches, garder les bras connectés près du corps, armer verticalement et faire tourner franchement le buste pour extraire la balle sans blocage.'
-          },
-          {
-            title: '6. Approche en Pente Descendante — Alignement sur la pente',
-            description: 'Choisir un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), aligner les épaules parallèles à la pente avec le poids sur la jambe aval et faire passer le club dans le sens de la pente sans se redresser.'
-          }
-        ]
+        subtitle: 'Sélectionnez le type d’approche à travailler'
       },
       'putting': {
         subtitle: 'Yeux au-dessus de la balle, rythme régulier & dosage par l’amplitude',
@@ -430,9 +496,10 @@
       courseNotes: {},
       customCourses: [],
       rulesNote: '',
+      practiceStep: 'sectors', // 'sectors' | 'clubs' | 'detail'
+      selectedSectorId: null,
       activeRubricId: 'driver',
-      practiceRubricSelected: false,
-      approchesMethodFilter: 'all',
+      approchesSelectedTypeId: null,
       selectedCourseId: 'rueil',
       weather: {
         city: 'Rueil-Malmaison',
@@ -701,8 +768,9 @@
     function navigateTo(tabName) {
       state.currentTab = tabName;
       if (tabName === 'practice') {
-        state.practiceRubricSelected = false;
-        state.approchesMethodFilter = 'all';
+        state.practiceStep = 'sectors';
+        state.selectedSectorId = null;
+        state.approchesSelectedTypeId = null;
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.id === `nav-${tabName}`;
@@ -867,114 +935,227 @@
     }
 
     // =========================================================================
-    // 6. VUE PRACTICE (L'ESSENTIEL SEUL + DRILLS DÉTAILLÉS D'ORIGINE)
+    // 6. VUE PRACTICE (SECTEURS -> CLUBS -> DÉTAIL + SÉLECTION APPROCHE)
     // =========================================================================
-    const APPROCHES_METHODS = [
-      { id: 'all', label: 'Toutes (6)' },
-      { id: '1. L\'Approche Roulée', label: '1. Roulée' },
-      { id: '2. Le Long Chip', label: '2. 30–50 m' },
-      { id: '3. Le Système de Wedging', label: '3. 50–100 m' },
-      { id: '4. L\'Approche Lobée', label: '4. Lobée' },
-      { id: '5. L\'Approche depuis le Rough', label: '5. Rough' },
-      { id: '6. L\'Approche en Pente', label: '6. Pente' }
-    ];
+    function selectSector(sectorId) {
+      state.selectedSectorId = sectorId;
+      state.practiceStep = 'clubs';
+      state.approchesSelectedTypeId = null;
+      renderView('practice');
+      scrollToTop();
+    }
+
+    function backToSectors() {
+      state.practiceStep = 'sectors';
+      state.selectedSectorId = null;
+      state.approchesSelectedTypeId = null;
+      renderView('practice');
+      scrollToTop();
+    }
 
     function selectRubric(rubricId) {
+      const rubric = SUB_RUBRICS_13.find(r => r.id === rubricId);
       state.activeRubricId = rubricId;
-      state.practiceRubricSelected = true;
-      state.approchesMethodFilter = 'all';
+      if (rubric && rubric.categoryId) {
+        state.selectedSectorId = rubric.categoryId;
+      }
+      state.approchesSelectedTypeId = null;
+      state.practiceStep = 'detail';
       renderView('practice');
       scrollToTop();
     }
 
-    function openRubricSelector() {
-      state.practiceRubricSelected = false;
+    function backToClubs() {
+      state.practiceStep = 'clubs';
+      state.approchesSelectedTypeId = null;
       renderView('practice');
       scrollToTop();
     }
 
-    function setApprochesMethodFilter(methodPrefix) {
-      state.approchesMethodFilter = methodPrefix;
+    function selectApprocheType(typeId) {
+      state.approchesSelectedTypeId = typeId;
       renderView('practice');
+      scrollToTop();
+    }
+
+    function resetApprocheSelection() {
+      state.approchesSelectedTypeId = null;
+      renderView('practice');
+      scrollToTop();
     }
 
     function getPracticeHTML() {
       const practiceRubrics = SUB_RUBRICS_13.filter(r => r.categoryId !== null);
-      const current = practiceRubrics.find(r => r.id === state.activeRubricId) || practiceRubrics[0];
-      const contentBlock = PRACTICE_CONTENT[current.id];
-      const showSelector = !state.practiceRubricSelected;
 
-      let filteredEssentials = contentBlock ? contentBlock.essentials : [];
-      let filteredDrills = contentBlock ? contentBlock.drills : [];
-
-      if (current.id === 'approches' && state.approchesMethodFilter !== 'all') {
-        const idxMap = {
-          '1. L\'Approche Roulée': 0,
-          '2. Le Long Chip': 1,
-          '3. Le Système de Wedging': 2,
-          '4. L\'Approche Lobée': 3,
-          '5. L\'Approche depuis le Rough': 4,
-          '6. L\'Approche en Pente': 5
-        };
-        const targetIdx = idxMap[state.approchesMethodFilter];
-        if (typeof targetIdx === 'number') {
-          if (filteredEssentials[targetIdx]) {
-            filteredEssentials = [filteredEssentials[targetIdx]];
-          }
-          if (filteredDrills[targetIdx]) {
-            filteredDrills = [filteredDrills[targetIdx]];
-          }
-        }
-      }
-
-      return `
-        <div class="view-fade space-y-4">
-          ${showSelector ? `
+      // Étape 1 : Uniquement les 3 secteurs de jeu
+      if (state.practiceStep === 'sectors') {
+        return `
+          <div class="view-fade space-y-4">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Practice & Technique</h2>
-              <p class="text-xs text-slate-500">Choisissez un club ou un thème à travailler</p>
+              <p class="text-xs text-slate-500">Choisissez un secteur de jeu</p>
             </div>
 
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               ${PRACTICE_CATEGORIES.map(cat => {
-                const items = practiceRubrics.filter(r => r.categoryId === cat.id);
+                const count = practiceRubrics.filter(r => r.categoryId === cat.id).length;
                 return `
-                  <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2 px-0.5">
-                      <div>
-                        <div class="text-xs font-extrabold text-golf-900">${cat.title}</div>
-                        <div class="text-[10px] font-semibold text-slate-500">${cat.description}</div>
+                  <button onclick="selectSector('${cat.id}')"
+                    class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-12 h-12 rounded-2xl bg-golf-50 text-golf-800 border border-golf-200/80 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid ${cat.icon}"></i>
                       </div>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${items.length}</span>
+                      <div>
+                        <div class="text-sm font-extrabold text-slate-900">${cat.title}</div>
+                        <p class="text-xs text-slate-500 mt-0.5">${cat.description}</p>
+                      </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                      ${items.map(r => {
-                        const active = r.id === current.id;
-                        return `
-                          <button onclick="selectRubric('${r.id}')"
-                            class="text-left p-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50/90 text-slate-800 border-slate-200 hover:bg-slate-100'}">
-                            <div class="text-xs font-extrabold leading-tight">${r.label}</div>
-                            <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${r.club}</div>
-                          </button>
-                        `;
-                      }).join('')}
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${count}</span>
+                      <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </div>
-                  </div>
+                  </button>
                 `;
               }).join('')}
             </div>
-          ` : `
+          </div>
+        `;
+      }
+
+      // Étape 2 : Clubs / thèmes du secteur choisi
+      if (state.practiceStep === 'clubs') {
+        const sector = PRACTICE_CATEGORIES.find(c => c.id === state.selectedSectorId) || PRACTICE_CATEGORIES[0];
+        const sectorRubrics = practiceRubrics.filter(r => r.categoryId === sector.id);
+
+        return `
+          <div class="view-fade space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <button onclick="openRubricSelector()"
+              <button onclick="backToSectors()"
                 class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
                 <i class="fa-solid fa-arrow-left text-xs"></i>
-                <span>← Practice</span>
+                <span>Secteurs</span>
               </button>
-              <span class="text-[11px] font-bold text-slate-500">${current.group}</span>
+              <span class="text-[11px] font-bold text-slate-500">${sector.title}</span>
             </div>
-          `}
 
-          <!-- Fiche technique — Vue L'essentiel + Exercices détaillés -->
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">${sector.title}</h2>
+              <p class="text-xs text-slate-500">${sector.description}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+              ${sectorRubrics.map(r => `
+                <button onclick="selectRubric('${r.id}')"
+                  class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900">${r.label}</div>
+                    <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${r.club}</div>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Étape 3 : Fiche détaillée (avec sélection par type d'approche pour Approches, sans « Toutes »)
+      const current = practiceRubrics.find(r => r.id === state.activeRubricId) || practiceRubrics[0];
+
+      if (current.id === 'approches') {
+        const selectedApproach = APPROCHES_TYPES.find(a => a.id === state.approchesSelectedTypeId) || null;
+
+        return `
+          <div class="view-fade space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="backToClubs()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span>${current.group}</span>
+              </button>
+              <span class="text-[11px] font-bold text-slate-500">${current.label}</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+              <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
+                  <h3 class="text-base font-extrabold text-slate-900">${current.label}</h3>
+                  <p class="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    ${selectedApproach ? selectedApproach.subtitle : 'Choisissez un type d’approche pour voir le détail'}
+                  </p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-800 border border-golf-200 shrink-0">${current.club}</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Type d'approche</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${APPROCHES_TYPES.map(t => {
+                    const active = state.approchesSelectedTypeId === t.id;
+                    return `
+                      <button onclick="selectApprocheType('${t.id}')"
+                        class="text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}">
+                        <div class="text-xs font-extrabold leading-snug">${t.label}</div>
+                        <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${t.badgeShort}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${selectedApproach ? `
+                <div class="space-y-2 pt-1 border-t border-slate-100">
+                  <div class="flex items-center justify-between px-0.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">L'essentiel — ${selectedApproach.label}</span>
+                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-slate-500 hover:text-slate-800">Changer</button>
+                  </div>
+                  ${selectedApproach.essentials.map(item => `
+                    <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 flex items-start gap-2.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-golf-900 text-white shrink-0 mt-0.5">
+                        ${item.badge}
+                      </span>
+                      <p class="text-xs font-semibold text-slate-800 leading-relaxed">${item.text}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="space-y-2 pt-1 border-t border-slate-100">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-0.5">Exercice / Drill détaillé</div>
+                  <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
+                    <div class="text-xs font-extrabold text-golf-900 flex items-center gap-1.5">
+                      <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                      <span>${selectedApproach.drill.title}</span>
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">${selectedApproach.drill.description}</p>
+                  </div>
+                </div>
+              ` : `
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-3.5 text-center text-xs font-semibold text-slate-500">
+                  Sélectionnez l’un des 6 types d’approche ci-dessus pour afficher ses repères et son exercice détaillé.
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      const contentBlock = PRACTICE_CONTENT[current.id];
+      const essentials = contentBlock ? contentBlock.essentials : [];
+      const drills = contentBlock ? contentBlock.drills : [];
+
+      return `
+        <div class="view-fade space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="backToClubs()"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+              <span>${current.group}</span>
+            </button>
+            <span class="text-[11px] font-bold text-slate-500">${current.label}</span>
+          </div>
+
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
             <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
               <div>
@@ -985,26 +1166,9 @@
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-800 border border-golf-200 shrink-0">${current.club}</span>
             </div>
 
-            ${current.id === 'approches' ? `
-              <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Méthode d'approche</div>
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                  ${APPROCHES_METHODS.map(m => {
-                    const active = state.approchesMethodFilter === m.id;
-                    return `
-                      <button onclick="setApprochesMethodFilter('${m.id.replace(/'/g, "\\'")}')"
-                        class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                        ${m.label}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            ` : ''}
-
             <div class="space-y-2">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">L'essentiel</div>
-              ${filteredEssentials.map(item => `
+              ${essentials.map(item => `
                 <div class="rounded-2xl bg-golf-50/70 border border-golf-200/70 p-3 flex items-start gap-2.5">
                   <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-golf-900 text-white shrink-0 mt-0.5">
                     ${item.badge}
@@ -1016,7 +1180,7 @@
 
             <div class="space-y-2 pt-1 border-t border-slate-100">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-0.5">Exercice / Drill détaillé</div>
-              ${filteredDrills.map(drill => `
+              ${drills.map(drill => `
                 <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3 space-y-1">
                   <div class="text-xs font-extrabold text-golf-900 flex items-center gap-1.5">
                     <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
