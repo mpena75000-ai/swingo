@@ -105,10 +105,7 @@
             <i class="fa-solid fa-flag text-base"></i>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl font-bold tracking-tight leading-none">SWINGO</h1>
-              <span class="text-[9px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded bg-lime-400/20 text-lime-300 border border-lime-400/30">PRO</span>
-            </div>
+            <h1 class="text-xl font-bold tracking-tight leading-none">SWINGO</h1>
             <p class="text-[11px] text-emerald-200/80 font-medium tracking-wide mt-0.5">Performance & Parcours</p>
           </div>
         </div>
@@ -1557,27 +1554,21 @@
             </div>
 
             <div class="space-y-2.5">
-              ${PRACTICE_CATEGORIES.map(cat => {
-                const count = SUB_RUBRICS_13.filter(r => r.categoryId === cat.id).length;
-                return `
-                  <button onclick="selectSector('${cat.id}')"
-                    class="w-full text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                      <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
-                        <i class="fa-solid ${cat.icon}"></i>
-                      </div>
-                      <div>
-                        <div class="text-sm font-bold text-zinc-950">${cat.title}</div>
-                        <p class="text-xs text-zinc-500 mt-0.5">${cat.description}</p>
-                      </div>
+              ${PRACTICE_CATEGORIES.map(cat => `
+                <button onclick="selectSector('${cat.id}')"
+                  class="w-full text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
+                      <i class="fa-solid ${cat.icon}"></i>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                      <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-50 text-golf-900 border border-golf-200">${count}</span>
-                      <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+                    <div>
+                      <div class="text-sm font-bold text-zinc-950">${cat.title}</div>
+                      <p class="text-xs text-zinc-500 mt-0.5">${cat.description}</p>
                     </div>
-                  </button>
-                `;
-              }).join('')}
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-zinc-400 text-xs shrink-0"></i>
+                </button>
+              `).join('')}
             </div>
           </div>
         `;
