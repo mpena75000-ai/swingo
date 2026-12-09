@@ -1745,7 +1745,7 @@
     }
 
     // =========================================================================
-    // 9. VUE PARCOURS & RÈGLES (ERGONOMIE OPTIMISÉE, SANS AJOUT PERSO)
+    // 9. VUE PARCOURS & RÈGLES (ERGONOMIE OPTIMISÉE, SANS DOUBLON)
     // =========================================================================
     function setParcoursSubTab(tab) {
       state.parcoursSubTab = tab;
@@ -1871,7 +1871,7 @@
 
       return `
         <!-- Sélecteur compact du parcours actif -->
-        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
           <div class="flex items-center justify-between gap-2 px-0.5">
             <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
               Parcours actif
@@ -1891,18 +1891,6 @@
               `).join('')}
             </select>
             <i class="fa-solid fa-chevron-down text-slate-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          </div>
-
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-            ${COURSES_DATA.map(c => {
-              const active = c.id === currentCourse.id;
-              return `
-                <button onclick="selectCourseItem('${c.id}')"
-                  class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                  ${c.shortName}
-                </button>
-              `;
-            }).join('')}
           </div>
         </div>
 
