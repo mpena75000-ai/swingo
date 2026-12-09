@@ -469,7 +469,7 @@
       {
         id: 'chantilly',
         name: 'Golf de la Forêt de Chantilly',
-        shortName: 'Forêt de Chantilly',
+        shortName: 'Chantilly',
         formatBadge: '18 trous • Par 72',
         location: '4 Route d’Apremont, 60500 Vineuil-Saint-Firmin (Oise)',
         architect: 'Conçu par T. Huau et R. Nelson (inauguré en 1991 ; également attribué à Michel Gayon en 1988)',
@@ -549,7 +549,7 @@
       {
         id: 'rueil',
         name: 'Golf Bluegreen Rueil-Malmaison',
-        shortName: 'Rueil-Malmaison',
+        shortName: 'Rueil',
         formatBadge: '9 trous • Par 32 / 64',
         location: 'Boulevard Marcel Pourtout, 92500 Rueil-Malmaison (Hauts-de-Seine, 92) — à 10 min de Paris',
         architect: 'Dessiné par l’architecte Robert Berthet',
@@ -611,7 +611,7 @@
       {
         id: 'sqy-rouge',
         name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Rouge',
-        shortName: 'SQY — Parcours Rouge',
+        shortName: 'SQY Rouge',
         formatBadge: '18 trous • Par 72',
         location: 'Base de loisirs de SQY, RD 912, Rond-Point Éric Tabarly, 78190 Trappes (Yvelines) — 40 min de Paris, 25 min de Versailles',
         architect: 'Créé en 1981 par Hubert Chesneau et Olivier Dongradi, réaménagé en 2006 (buttes paysagères, 3 nouveaux trous, départs repositionnés)',
@@ -690,7 +690,7 @@
       {
         id: 'sqy-bleu',
         name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Bleu',
-        shortName: 'SQY — Parcours Bleu',
+        shortName: 'SQY Bleu',
         formatBadge: '18 trous • Par 72',
         location: 'Base de loisirs de SQY, RD 912, Rond-Point Éric Tabarly, 78190 Trappes (Yvelines) — 40 min de Paris, 25 min de Versailles',
         architect: 'Dessiné par Hubert Chesneau et Olivier Dongradi (inauguré en 1981/1987, remodelé en 2006)',
@@ -767,7 +767,7 @@
       {
         id: 'bordeaux-etangs',
         name: 'Golf de Bordeaux-Lac — Les Nouveaux Étangs',
-        shortName: 'Bordeaux-Lac • Étangs',
+        shortName: 'Bdx Étangs',
         formatBadge: '18 trous • Par 72',
         location: 'Avenue de Pernon, 33300 Bordeaux (Gironde, Nouvelle-Aquitaine)',
         architect: 'Dessiné par l’architecte Jean Bourret en 1990 (réseau Bluegreen)',
@@ -841,7 +841,7 @@
       {
         id: 'bordeaux-jalle',
         name: 'Golf de Bordeaux-Lac — Parcours La Jalle',
-        shortName: 'Bordeaux-Lac • La Jalle',
+        shortName: 'Bdx Jalle',
         formatBadge: '18 trous • Par 72',
         location: 'Avenue de Pernon, 33300 Bordeaux (Gironde, Nouvelle-Aquitaine)',
         architect: 'Dessiné par l’architecte Jean Bourret en 1978 (12 ans avant Les Étangs ; réseau Bluegreen)',
@@ -1086,12 +1086,8 @@
     ];
 
     // =========================================================================
-    // 4. ÉTAT GLOBAL & PERSISTANCE LOCALSTORAGE (SANS NOTES PERSO)
+    // 4. ÉTAT GLOBAL
     // =========================================================================
-    const STORAGE_KEYS = {
-      customCourses: 'swingo_custom_courses_v1'
-    };
-
     const state = {
       currentTab: 'home',
       practiceStep: 'sectors', // 'sectors' | 'clubs' | 'detail'
@@ -1101,8 +1097,8 @@
       parcoursSubTab: 'courses', // 'courses' | 'rules'
       selectedCourseId: 'chantilly',
       courseDetailTab: 'info', // 'info' | 'scorecard' | 'holes'
+      scoreTeeFilter: 'ALL', // 'ALL' | 'Blanc' | 'Jaune' | 'Bleu' | 'Rouge'
       selectedHoleIndex: 0,
-      customCourses: [],
       rulesSearchQuery: '',
       selectedRuleChapterId: null,
       weather: {
@@ -1117,32 +1113,6 @@
         loading: false
       }
     };
-
-    function readJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function writeJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        console.warn('Erreur écriture localStorage:', e);
-      }
-    }
-
-    function loadSavedState() {
-      state.customCourses = readJSON(STORAGE_KEYS.customCourses, []);
-    }
-
-    function getAllCourses() {
-      const customs = Array.isArray(state.customCourses) ? state.customCourses : [];
-      return [...COURSES_DATA, ...customs];
-    }
 
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1404,7 +1374,7 @@
     function getHomeHTML() {
       const w = state.weather;
       const unifiedCard = buildUnifiedWeatherCard(w);
-      const totalCourses = getAllCourses().length;
+      const totalCourses = COURSES_DATA.length;
       const coursesLabel = `${totalCourses} parcours disponibles`;
 
       return `
@@ -1775,7 +1745,7 @@
     }
 
     // =========================================================================
-    // 9. VUE PARCOURS & RÈGLES (SANS NOTES PERSO + RECHERCHE RÈGLES)
+    // 9. VUE PARCOURS & RÈGLES (ERGONOMIE OPTIMISÉE, SANS AJOUT PERSO)
     // =========================================================================
     function setParcoursSubTab(tab) {
       state.parcoursSubTab = tab;
@@ -1786,6 +1756,7 @@
     function selectCourseItem(courseId) {
       state.selectedCourseId = courseId;
       state.selectedHoleIndex = 0;
+      state.scoreTeeFilter = 'ALL';
       renderView('parcours');
     }
 
@@ -1794,46 +1765,15 @@
       renderView('parcours');
     }
 
-    function selectHoleIndex(idx) {
-      state.selectedHoleIndex = idx;
+    function setScoreTeeFilter(tee) {
+      state.scoreTeeFilter = tee;
       renderView('parcours');
     }
 
-    function addCustomCourseItem() {
-      const input = document.getElementById('new-course-name-input');
-      const tagInput = document.getElementById('new-course-tag-input');
-      if (!input) return;
-      const name = input.value.trim();
-      if (!name) {
-        showToast('Saisissez un nom de parcours');
-        return;
-      }
-      const tag = (tagInput && tagInput.value.trim()) ? tagInput.value.trim() : 'Parcours perso';
-      const newItem = {
-        id: 'custom-' + Date.now(),
-        name,
-        shortName: name,
-        formatBadge: tag,
-        location: 'Parcours ajouté',
-        architect: '',
-        contact: '',
-        access: '',
-        hours: [],
-        facilities: [],
-        localRules: [],
-        ratingsHeaders: [],
-        ratingsRows: [],
-        summaryLine: '',
-        scoreHeaders: [],
-        scoreRows: [],
-        strategies: [],
-        holes: []
-      };
-      state.customCourses.push(newItem);
-      writeJSON(STORAGE_KEYS.customCourses, state.customCourses);
-      state.selectedCourseId = newItem.id;
-      state.courseDetailTab = 'info';
-      showToast(`Parcours ajouté (${getAllCourses().length} au total)`);
+    function selectHoleIndex(idx, totalHoles) {
+      if (!totalHoles || totalHoles <= 0) return;
+      const clamped = Math.max(0, Math.min(totalHoles - 1, idx));
+      state.selectedHoleIndex = clamped;
       renderView('parcours');
     }
 
@@ -1866,27 +1806,25 @@
     }
 
     function getParcoursHTML() {
-      const courses = getAllCourses();
-      const currentCourse = courses.find(c => c.id === state.selectedCourseId) || courses[0];
+      const currentCourse = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
 
       return `
-        <div class="view-fade space-y-4">
+        <div class="view-fade space-y-3.5">
           <div class="flex items-end justify-between gap-2">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">Parcours & Règles</h2>
               <p class="text-xs text-slate-500">Tracés, cartes de score, stratégie & règles</p>
             </div>
             <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-golf-50 text-golf-800 border border-golf-200 shrink-0">
-              ${courses.length} parcours
+              ${COURSES_DATA.length} parcours
             </span>
           </div>
 
-          <!-- Sélecteur principal : Mes Parcours / Règles & Étiquette -->
           <div class="grid grid-cols-2 gap-2 bg-slate-200/70 p-1 rounded-2xl">
             <button onclick="setParcoursSubTab('courses')"
               class="py-2 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'courses' ? 'bg-golf-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white/60'}">
               <i class="fa-solid fa-flag text-[11px]"></i>
-              <span>Mes Parcours (${courses.length})</span>
+              <span>Mes Parcours (${COURSES_DATA.length})</span>
             </button>
             <button onclick="setParcoursSubTab('rules')"
               class="py-2 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'rules' ? 'bg-golf-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white/60'}">
@@ -1895,76 +1833,102 @@
             </button>
           </div>
 
-          ${state.parcoursSubTab === 'courses' ? getCoursesSubTabHTML(courses, currentCourse) : getRulesSubTabHTML()}
+          ${state.parcoursSubTab === 'courses' ? getCoursesSubTabHTML(currentCourse) : getRulesSubTabHTML()}
         </div>
       `;
     }
 
-    function getCoursesSubTabHTML(courses, currentCourse) {
+    function getCoursesSubTabHTML(currentCourse) {
       const hasRatings = Array.isArray(currentCourse.ratingsRows) && currentCourse.ratingsRows.length > 0;
       const hasScore = Array.isArray(currentCourse.scoreRows) && currentCourse.scoreRows.length > 0;
       const hasHoles = Array.isArray(currentCourse.holes) && currentCourse.holes.length > 0;
       const safeHoleIdx = hasHoles ? Math.min(state.selectedHoleIndex, currentCourse.holes.length - 1) : 0;
       const currentHole = hasHoles ? currentCourse.holes[safeHoleIdx] : null;
 
+      // Filtrage des colonnes de carte de score selon le repère choisi
+      const teeOptions = ['ALL', 'Blanc', 'Jaune', 'Bleu', 'Rouge'].filter(tee => {
+        if (tee === 'ALL') return true;
+        return currentCourse.scoreHeaders.some(h => normalizeText(h).includes(normalizeText(tee)));
+      });
+
+      let filteredHeaders = currentCourse.scoreHeaders;
+      let filteredRows = currentCourse.scoreRows;
+      if (hasScore && state.scoreTeeFilter !== 'ALL') {
+        const targetNorm = normalizeText(state.scoreTeeFilter);
+        const keepIndices = [];
+        currentCourse.scoreHeaders.forEach((h, idx) => {
+          const hNorm = normalizeText(h);
+          const isTeeCol = hNorm.includes('blanc') || hNorm.includes('jaune') || hNorm.includes('bleu') || hNorm.includes('rouge');
+          if (!isTeeCol || hNorm.includes(targetNorm)) {
+            keepIndices.push(idx);
+          }
+        });
+        if (keepIndices.length > 0) {
+          filteredHeaders = keepIndices.map(i => currentCourse.scoreHeaders[i]);
+          filteredRows = currentCourse.scoreRows.map(r => keepIndices.map(i => r[i]));
+        }
+      }
+
       return `
-        <!-- Liste des parcours -->
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
-          <div class="text-xs font-extrabold text-slate-900">Choisir un parcours (${courses.length})</div>
-          <div class="grid grid-cols-1 gap-1.5">
-            ${courses.map(c => {
+        <!-- Sélecteur compact du parcours actif -->
+        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              Parcours actif
+            </label>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-golf-50 text-golf-800 border border-golf-200">
+              ${currentCourse.formatBadge}
+            </span>
+          </div>
+
+          <div class="relative">
+            <select id="course-select-dropdown" onchange="selectCourseItem(this.value)"
+              class="w-full appearance-none rounded-2xl bg-slate-50 border border-slate-200 pl-3.5 pr-9 py-2.5 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">
+              ${COURSES_DATA.map(c => `
+                <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
+                  ${c.name} (${c.formatBadge})
+                </option>
+              `).join('')}
+            </select>
+            <i class="fa-solid fa-chevron-down text-slate-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+            ${COURSES_DATA.map(c => {
               const active = c.id === currentCourse.id;
               return `
                 <button onclick="selectCourseItem('${c.id}')"
-                  class="w-full text-left px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-xs' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}">
-                  <span class="text-xs font-extrabold truncate">${c.name}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 ${active ? 'bg-white/15 text-emerald-200' : 'bg-white text-slate-600 border border-slate-200'}">${c.formatBadge}</span>
+                  class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                  ${c.shortName}
                 </button>
               `;
             }).join('')}
-          </div>
-
-          <div class="pt-2 border-t border-slate-100 space-y-1.5">
-            <div class="text-[11px] font-bold text-slate-500">Ajouter un parcours supplémentaire</div>
-            <div class="flex gap-2">
-              <input id="new-course-name-input" type="text" placeholder="Nom du golf..."
-                class="flex-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600" />
-              <input id="new-course-tag-input" type="text" placeholder="18T • Par 72"
-                class="w-28 rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600" />
-              <button onclick="addCustomCourseItem()"
-                class="px-3.5 py-2 rounded-xl bg-golf-700 hover:bg-golf-800 text-white text-xs font-extrabold shrink-0">
-                +
-              </button>
-            </div>
           </div>
         </div>
 
         <!-- Fiche du parcours sélectionné -->
         <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-          <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${currentCourse.formatBadge}</div>
-              <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${currentCourse.name}</h3>
-              ${currentCourse.location ? `<p class="text-[11px] text-slate-500 mt-0.5">${currentCourse.location}</p>` : ''}
-            </div>
+          <div class="pb-2.5 border-b border-slate-100">
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${currentCourse.name}</h3>
+            ${currentCourse.location ? `<p class="text-[11px] text-slate-500 mt-0.5">${currentCourse.location}</p>` : ''}
           </div>
 
           <!-- Sous-onglets du parcours -->
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div class="grid grid-cols-3 gap-1.5">
             <button onclick="setCourseDetailTab('info')"
-              class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${state.courseDetailTab === 'info' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+              class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'info' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
               Infos & Stratégie
             </button>
             ${hasScore ? `
               <button onclick="setCourseDetailTab('scorecard')"
-                class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${state.courseDetailTab === 'scorecard' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'scorecard' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
                 Carte de score
               </button>
             ` : ''}
             ${hasHoles ? `
               <button onclick="setCourseDetailTab('holes')"
-                class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${state.courseDetailTab === 'holes' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                Trou par trou (${currentCourse.holes.length})
+                class="py-2 px-2 rounded-xl text-[11px] font-extrabold border text-center transition-all ${state.courseDetailTab === 'holes' ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                Trou par trou
               </button>
             ` : ''}
           </div>
@@ -1976,6 +1940,23 @@
                   ${currentCourse.summaryLine}
                 </div>
               ` : ''}
+
+              <!-- Filtre rapide de couleur de repère -->
+              <div class="space-y-1">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Repère de départ</div>
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  ${teeOptions.map(tee => {
+                    const active = state.scoreTeeFilter === tee;
+                    const label = tee === 'ALL' ? 'Tous repères' : tee;
+                    return `
+                      <button onclick="setScoreTeeFilter('${tee}')"
+                        class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-800 text-white border-golf-800' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                        ${label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
 
               ${hasRatings ? `
                 <div class="space-y-1.5">
@@ -2005,11 +1986,11 @@
                   <table class="w-full text-[11px] text-left border-collapse">
                     <thead class="bg-golf-900 text-white font-extrabold">
                       <tr>
-                        ${currentCourse.scoreHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
+                        ${filteredHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 bg-white">
-                      ${currentCourse.scoreRows.map(row => {
+                      ${filteredRows.map(row => {
                         const isTotal = String(row[0] || '').toUpperCase().includes('TOTAL');
                         return `
                           <tr class="${isTotal ? 'bg-golf-50 font-extrabold text-golf-950' : ''}">
@@ -2024,11 +2005,29 @@
             </div>
           ` : state.courseDetailTab === 'holes' && hasHoles && currentHole ? `
             <div class="space-y-3">
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <!-- Navigation Trou précédent / Trou suivant -->
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="selectHoleIndex(${safeHoleIdx - 1}, ${currentCourse.holes.length})" ${safeHoleIdx === 0 ? 'disabled' : ''}
+                  class="px-3 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === 0 ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-golf-900 border-slate-200 hover:bg-slate-50 active:scale-95'}">
+                  <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                  <span>Préc.</span>
+                </button>
+                <span class="text-xs font-extrabold text-slate-800">
+                  ${safeHoleIdx + 1} / ${currentCourse.holes.length}
+                </span>
+                <button onclick="selectHoleIndex(${safeHoleIdx + 1}, ${currentCourse.holes.length})" ${safeHoleIdx === currentCourse.holes.length - 1 ? 'disabled' : ''}
+                  class="px-3 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${safeHoleIdx === currentCourse.holes.length - 1 ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' : 'bg-white text-golf-900 border-slate-200 hover:bg-slate-50 active:scale-95'}">
+                  <span>Suiv.</span>
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <!-- Barre rapide des trous -->
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${currentCourse.holes.map((h, idx) => {
                   const active = idx === safeHoleIdx;
                   return `
-                    <button onclick="selectHoleIndex(${idx})"
+                    <button onclick="selectHoleIndex(${idx}, ${currentCourse.holes.length})"
                       class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap border transition-all ${active ? 'bg-golf-900 text-white border-golf-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
                       ${h.hole.replace('Trou ', 'T')}
                     </button>
@@ -2036,22 +2035,24 @@
                 }).join('')}
               </div>
 
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-2">
+              <!-- Fiche détaillée du trou courant -->
+              <div class="rounded-2xl bg-golf-50/60 border border-golf-200/80 p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-sm font-extrabold text-golf-950">${currentHole.hole}</span>
-                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-100 text-golf-900">
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-900 text-white">
                     Par ${currentHole.par} • Hcp ${currentHole.hcp}
                   </span>
                 </div>
                 <div class="text-xs font-extrabold text-slate-800">${currentHole.dist}</div>
-                <p class="text-xs text-slate-700 leading-relaxed pt-1 border-t border-slate-200/70">${currentHole.note}</p>
+                <p class="text-xs text-slate-700 leading-relaxed pt-1.5 border-t border-golf-200/70">${currentHole.note}</p>
               </div>
 
+              <!-- Liste complète des trous -->
               <div class="space-y-1.5">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-0.5">Tous les trous</div>
-                <div class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5">
+                <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
                   ${currentCourse.holes.map((h, idx) => `
-                    <button onclick="selectHoleIndex(${idx})"
+                    <button onclick="selectHoleIndex(${idx}, ${currentCourse.holes.length})"
                       class="w-full text-left rounded-xl p-2.5 border transition-all ${idx === safeHoleIdx ? 'bg-golf-50/80 border-golf-300' : 'bg-white border-slate-100 hover:bg-slate-50'}">
                       <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-slate-900">
                         <span>${h.hole} <span class="font-bold text-slate-500">• Par ${h.par} • Hcp ${h.hcp}</span></span>
@@ -2288,7 +2289,6 @@
     }
 
     window.onload = function () {
-      loadSavedState();
       generateAppIcons();
       renderView('home');
       fetchLiveWeather();
