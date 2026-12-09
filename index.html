@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SWINGO — Assistant Golf Personnel</title>
+  <title>SWINGO — Assistant Golf</title>
   <meta name="application-name" content="Swingo" />
   <meta name="apple-mobile-web-app-title" content="Swingo" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -108,10 +108,6 @@
             <p class="text-[11px] text-emerald-200/80 font-medium tracking-wider uppercase mt-0.5">Compagnon Golf Pro</p>
           </div>
         </div>
-        <button onclick="navigateTo('bag')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/20 border border-white/25 text-xs font-extrabold flex items-center gap-1.5 transition-colors">
-          <i class="fa-solid fa-medal text-amber-300 text-[11px]"></i>
-          <span>Index <span id="header-index-val">32.6</span></span>
-        </button>
       </div>
     </header>
 
@@ -124,7 +120,7 @@
       <i class="fa-solid fa-arrow-up text-xs"></i>
     </button>
 
-    <!-- Navigation Inférieure Fixe (4 onglets : Accueil, Practice, Parcours, Mon Sac) -->
+    <!-- Navigation Inférieure Fixe (3 onglets : Accueil, Practice, Parcours) -->
     <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex justify-around items-center z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
       <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-golf-800 bg-golf-50">
         <i class="fa-solid fa-house text-lg mb-1"></i>
@@ -137,10 +133,6 @@
       <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-slate-400 hover:text-slate-600">
         <i class="fa-solid fa-map-location-dot text-lg mb-1"></i>
         <span class="text-[10px] font-semibold">Parcours</span>
-      </button>
-      <button onclick="navigateTo('bag')" id="nav-bag" class="nav-btn flex flex-col items-center justify-center flex-1 py-1.5 rounded-2xl transition-all active:scale-95 text-slate-400 hover:text-slate-600">
-        <i class="fa-solid fa-bag-shopping text-lg mb-1"></i>
-        <span class="text-[10px] font-semibold">Mon Sac</span>
       </button>
     </nav>
 
@@ -157,12 +149,10 @@
     // 1. CLÉS LOCALSTORAGE & DONNÉES DE RÉFÉRENCE SWINGO
     // =========================================================================
     const STORAGE_KEYS = {
-      index: 'swingo_index_v1',
       practiceNotes: 'swingo_practice_notes_v1',
       courseNotes: 'swingo_course_notes_v1',
       customCourses: 'swingo_custom_courses_v1',
-      rulesNote: 'swingo_rules_note_v1',
-      bagDistances: 'swingo_bag_distances_v1'
+      rulesNote: 'swingo_rules_note_v1'
     };
 
     // Catégories & sous-catégories Practice (11 thèmes techniques + 2 rubriques Parcours = 13)
@@ -200,7 +190,7 @@
       { id: 'bunkers', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Bunkers', club: 'Green & Fairway' },
       { id: 'lies-difficiles', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Lies Difficiles', club: 'Pentes & rough épais' },
       { id: 'mes-parcours', categoryId: null, group: 'Parcours', label: 'Les Parcours que je joue', club: 'Carnets & stratégies' },
-      { id: 'regles-etiquette', categoryId: null, group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel WHS' }
+      { id: 'regles-etiquette', categoryId: null, group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel' }
     ];
 
     // Contenu structuré et catégorisé pour la partie Practice
@@ -576,34 +566,15 @@
       { id: 'chantilly', name: 'UGOLF Forêt de Chantilly', tag: '18 trous' }
     ];
 
-    // Sac droitier (13 clubs)
-    const DEFAULT_BAG = [
-      { id: 'driver', name: 'Driver', spec: 'Callaway (Droitier)' },
-      { id: 'b5', name: 'Bois 5', spec: 'Callaway Elyte X Denali 60 Regular' },
-      { id: 'h4', name: 'Hybride 4', spec: 'Cleveland Halo Launcher' },
-      { id: 'f5', name: 'Fer 5', spec: 'TaylorMade Stealth 2 Acier Regular' },
-      { id: 'f6', name: 'Fer 6', spec: 'TaylorMade Stealth 2 Acier Regular' },
-      { id: 'f7', name: 'Fer 7', spec: 'TaylorMade Stealth 2 Acier Regular' },
-      { id: 'f8', name: 'Fer 8', spec: 'TaylorMade Stealth 2 Acier Regular' },
-      { id: 'f9', name: 'Fer 9', spec: 'TaylorMade Stealth 2 Acier Regular' },
-      { id: 'pw', name: 'Pitching Wedge (PW)', spec: 'TaylorMade Stealth 2' },
-      { id: 'gw', name: 'Gap Wedge (GW)', spec: 'Wedge' },
-      { id: 'sw', name: 'Sand Wedge (SW)', spec: 'Wedge' },
-      { id: 'lw', name: 'Lob Wedge (LW)', spec: 'Wedge' },
-      { id: 'putter', name: 'Putter', spec: 'Cobra King Vintage Cuda 34" Maillet' }
-    ];
-
     // =========================================================================
     // 2. ÉTAT GLOBAL & PERSISTANCE LOCALSTORAGE
     // =========================================================================
     const state = {
       currentTab: 'home',
-      index: '32.6',
       practiceNotes: {},
       courseNotes: {},
       customCourses: [],
       rulesNote: '',
-      bagDistances: {},
       activeRubricId: 'driver',
       practiceRubricSelected: false,
       selectedCourseId: 'rueil',
@@ -639,15 +610,10 @@
 
     function loadSavedState() {
       try {
-        const savedIdx = localStorage.getItem(STORAGE_KEYS.index);
-        if (savedIdx && savedIdx.trim()) {
-          state.index = savedIdx.trim();
-        }
         state.practiceNotes = readJSON(STORAGE_KEYS.practiceNotes, {});
         state.courseNotes = readJSON(STORAGE_KEYS.courseNotes, {});
         state.customCourses = readJSON(STORAGE_KEYS.customCourses, []);
         state.rulesNote = localStorage.getItem(STORAGE_KEYS.rulesNote) || '';
-        state.bagDistances = readJSON(STORAGE_KEYS.bagDistances, {});
       } catch (e) {
         console.warn('Erreur chargement localStorage:', e);
       }
@@ -660,11 +626,6 @@
 
     function getTotalCoursesCount() {
       return getAllCourses().length;
-    }
-
-    function updateHeaderIndexBadge() {
-      const el = document.getElementById('header-index-val');
-      if (el) el.textContent = state.index;
     }
 
     function showToast(message) {
@@ -735,8 +696,8 @@
           pillColor: 'bg-indigo-100 text-indigo-800',
           quick: [
             { tag: 'Club', text: '+2 clubs (perte -15 à -20 m, roule quasi nulle)' },
-            { tag: 'Swing', text: '3/4 swing fluide • Grip -1 cm • Hybride 4 / Bois 5' },
-            { tag: 'Sac', text: 'Balles au chaud en poche • Rotation de gants secs' }
+            { tag: 'Swing', text: '3/4 swing fluide • Grip -1 cm • Hybride / Bois de parcours' },
+            { tag: 'Équipement', text: 'Balles au chaud en poche • Rotation de gants secs' }
           ],
           details: [
             'L’air froid et humide réduit la portée aérienne et durcit la balle, tandis que l’herbe mouillée freine la roule au sol.',
@@ -754,7 +715,7 @@
           quick: [
             { tag: 'Club', text: '+1 club (portée freinée par l’humidité & l’herbe)' },
             { tag: 'Swing', text: 'Essuyer face & grip avant chaque coup • Rythme fluide' },
-            { tag: 'Green & Sac', text: 'Chip roulé / putt • Hydratation régulière' }
+            { tag: 'Green', text: 'Chip roulé / putt • Hydratation régulière' }
           ],
           details: [
             'Malgré la chaleur, l’humidité sur la face de club et le sol mouillé limitent le spin et la roule : visez l’entrée de green.'
@@ -771,7 +732,7 @@
           quick: [
             { tag: 'Club', text: '+1 club (perte portée & roule freinée)' },
             { tag: 'Swing', text: 'Grip -1 cm • Rythme fluide • Essuyer face & grip' },
-            { tag: 'Green & Sac', text: 'Chip roulé / putt • 2-3 gants au sec' }
+            { tag: 'Green', text: 'Chip roulé / putt • 2-3 gants au sec' }
           ],
           details: [
             'Sur fairway humide, la balle pitche davantage et roule moins : jouez plus centré sur le green et adaptez votre dosage au putting.'
@@ -788,7 +749,7 @@
           pillColor: 'bg-cyan-100 text-cyan-800',
           quick: [
             { tag: 'Club', text: '+1 à +2 clubs (perte -10 à -15 m au froid)' },
-            { tag: 'Swing', text: '3/4 swing fluide • Bois 5 / Hybride 4 sur sol dur' },
+            { tag: 'Swing', text: '3/4 swing fluide • Hybride / Bois de parcours sur sol dur' },
             { tag: 'Balle', text: '2 balles au chaud en poche • Rebonds vifs au sol' }
           ],
           details: [
@@ -807,7 +768,7 @@
           quick: [
             { tag: 'Club', text: '-1 club (gain +5 à +10 m + forte roule)' },
             { tag: 'Stratégie', text: "Viser l'entrée de green en carry" },
-            { tag: 'Green & Sac', text: 'Chip roulé Fer 9 / PW • Hydratation régulière' }
+            { tag: 'Green', text: 'Chip roulé Fer 9 / PW • Hydratation régulière' }
           ],
           details: [
             'À partir de 23 °C, l’air plus léger favorise la portée aérienne et les fairways secs amplifient la roule. Jouez court du drapeau et soignez votre hydratation.'
@@ -923,7 +884,6 @@
     function renderView(tabName) {
       const container = document.getElementById('main-content');
       if (!container) return;
-      updateHeaderIndexBadge();
 
       if (tabName === 'home') {
         container.innerHTML = getHomeHTML();
@@ -931,8 +891,6 @@
         container.innerHTML = getPracticeHTML();
       } else if (tabName === 'parcours') {
         container.innerHTML = getParcoursHTML();
-      } else if (tabName === 'bag') {
-        container.innerHTML = getBagHTML();
       } else {
         container.innerHTML = getHomeHTML();
       }
@@ -1050,19 +1008,6 @@
                   <div>
                     <div class="text-sm font-extrabold text-slate-900">Parcours & Règles</div>
                     <p class="text-xs text-slate-500">${coursesLabel} • Règles & étiquette</p>
-                  </div>
-                </div>
-                <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
-              </button>
-
-              <button onclick="navigateTo('bag')" class="w-full text-left bg-white hover:bg-slate-50/80 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center text-base shrink-0">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-extrabold text-slate-900">Mon Sac & Index (${state.index})</div>
-                    <p class="text-xs text-slate-500">13 clubs droitier • Étalonnage des distances</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
@@ -1319,11 +1264,11 @@
               </div>
             </div>
             <textarea id="rules-note-textarea" rows="3"
-              placeholder="Mes notes personnelles sur les règles et l'étiquette..."
+              placeholder="Notes sur les règles et l'étiquette..."
               class="w-full rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">${state.rulesNote}</textarea>
             <button onclick="saveRulesNoteItem()"
               class="w-full py-2.5 rounded-2xl bg-golf-900 hover:bg-golf-800 text-white text-xs font-extrabold transition-all active:scale-[0.99]">
-              Enregistrer mes notes Règles
+              Enregistrer les notes Règles
             </button>
           </div>
         </div>
@@ -1331,76 +1276,7 @@
     }
 
     // =========================================================================
-    // 8. VUE MON SAC (DROITIER — 13 CLUBS + INDEX 32.6)
-    // =========================================================================
-    function savePlayerIndex() {
-      const input = document.getElementById('bag-index-input');
-      if (!input) return;
-      const val = input.value.trim();
-      if (!val) return;
-      state.index = val;
-      try {
-        localStorage.setItem(STORAGE_KEYS.index, state.index);
-      } catch (e) {}
-      updateHeaderIndexBadge();
-      showToast(`Index mis à jour : ${state.index}`);
-    }
-
-    function updateClubDistance(clubId, value) {
-      state.bagDistances[clubId] = value.trim();
-      writeJSON(STORAGE_KEYS.bagDistances, state.bagDistances);
-    }
-
-    function getBagHTML() {
-      return `
-        <div class="view-fade space-y-4">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Mon Sac (Droitier)</h2>
-            <p class="text-xs text-slate-500">Index actuel et étalonnage des distances en mètres</p>
-          </div>
-
-          <!-- Carte Index -->
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold text-slate-900">Index officiel</div>
-              <div class="text-[11px] text-slate-500">Sauvegardé automatiquement</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="bag-index-input" type="number" step="0.1" value="${state.index}"
-                class="w-20 rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-center text-sm font-extrabold text-golf-900 focus:outline-none focus:ring-2 focus:ring-golf-600" />
-              <button onclick="savePlayerIndex()"
-                class="px-3.5 py-2 rounded-xl bg-golf-900 hover:bg-golf-800 text-white text-xs font-extrabold">
-                OK
-              </button>
-            </div>
-          </div>
-
-          <!-- Liste des 13 clubs -->
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 divide-y divide-slate-100">
-            ${DEFAULT_BAG.map(club => {
-              const dist = state.bagDistances[club.id] || '';
-              return `
-                <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-slate-900">${club.name}</div>
-                    <div class="text-[11px] text-slate-500 truncate">${club.spec}</div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <input type="number" placeholder="--" value="${dist}"
-                      onchange="updateClubDistance('${club.id}', this.value)"
-                      class="w-16 rounded-xl bg-slate-50 border border-slate-200 px-2 py-1.5 text-center text-xs font-extrabold text-golf-900 focus:outline-none focus:ring-2 focus:ring-golf-600" />
-                    <span class="text-[11px] font-bold text-slate-400">m</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 9. ICÔNES PWA & INITIALISATION
+    // 8. ICÔNES PWA & INITIALISATION
     // =========================================================================
     function generateAppIcons() {
       try {
@@ -1447,7 +1323,6 @@
 
     window.onload = function () {
       loadSavedState();
-      updateHeaderIndexBadge();
       generateAppIcons();
       renderView('home');
       fetchLiveWeather();
