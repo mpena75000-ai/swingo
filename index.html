@@ -605,6 +605,7 @@
       rulesNote: '',
       bagDistances: {},
       activeRubricId: 'driver',
+      practiceRubricSelected: false,
       selectedCourseId: 'rueil',
       weather: {
         city: 'Rueil-Malmaison',
@@ -889,6 +890,9 @@
     // =========================================================================
     function navigateTo(tabName) {
       state.currentTab = tabName;
+      if (tabName === 'practice') {
+        state.practiceRubricSelected = false;
+      }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.id === `nav-${tabName}`;
         btn.classList.toggle('text-golf-800', isActive);
@@ -1070,54 +1074,74 @@
     }
 
     // =========================================================================
-    // 6. VUE PRACTICE (CATÉGORIES & SOUS-CATÉGORIES NEUTRES, SANS NOTES PERSO)
+    // 6. VUE PRACTICE (MASQUAGE DU MENU DU HAUT DÈS QU'UN CLUB/THÈME EST CHOISI)
     // =========================================================================
     function selectRubric(rubricId) {
       state.activeRubricId = rubricId;
+      state.practiceRubricSelected = true;
       renderView('practice');
+      scrollToTop();
+    }
+
+    function openRubricSelector() {
+      state.practiceRubricSelected = false;
+      renderView('practice');
+      scrollToTop();
     }
 
     function getPracticeHTML() {
       const practiceRubrics = SUB_RUBRICS_13.filter(r => r.categoryId !== null);
       const current = practiceRubrics.find(r => r.id === state.activeRubricId) || practiceRubrics[0];
       const contentBlock = PRACTICE_CONTENT[current.id];
+      const showSelector = !state.practiceRubricSelected;
 
       return `
         <div class="view-fade space-y-4">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Practice & Technique</h2>
-            <p class="text-xs text-slate-500">Grand jeu, petit jeu, situations & exercices</p>
-          </div>
+          ${showSelector ? `
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Practice & Technique</h2>
+              <p class="text-xs text-slate-500">Choisissez un club ou un thème à travailler</p>
+            </div>
 
-          <!-- Catégories et sous-catégories -->
-          <div class="space-y-3">
-            ${PRACTICE_CATEGORIES.map(cat => {
-              const items = practiceRubrics.filter(r => r.categoryId === cat.id);
-              return `
-                <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 px-0.5">
-                    <div>
-                      <div class="text-xs font-extrabold text-golf-900">${cat.title}</div>
-                      <div class="text-[10px] font-semibold text-slate-500">${cat.description}</div>
+            <!-- Catégories et sous-catégories -->
+            <div class="space-y-3">
+              ${PRACTICE_CATEGORIES.map(cat => {
+                const items = practiceRubrics.filter(r => r.categoryId === cat.id);
+                return `
+                  <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 px-0.5">
+                      <div>
+                        <div class="text-xs font-extrabold text-golf-900">${cat.title}</div>
+                        <div class="text-[10px] font-semibold text-slate-500">${cat.description}</div>
+                      </div>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${items.length}</span>
                     </div>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${items.length}</span>
+                    <div class="grid grid-cols-2 gap-2">
+                      ${items.map(r => {
+                        const active = r.id === current.id;
+                        return `
+                          <button onclick="selectRubric('${r.id}')"
+                            class="text-left p-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50/90 text-slate-800 border-slate-200 hover:bg-slate-100'}">
+                            <div class="text-xs font-extrabold leading-tight">${r.label}</div>
+                            <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${r.club}</div>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
                   </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    ${items.map(r => {
-                      const active = r.id === current.id;
-                      return `
-                        <button onclick="selectRubric('${r.id}')"
-                          class="text-left p-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50/90 text-slate-800 border-slate-200 hover:bg-slate-100'}">
-                          <div class="text-xs font-extrabold leading-tight">${r.label}</div>
-                          <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${r.club}</div>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="openRubricSelector()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-golf-900 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span>Changer de club / thème</span>
+              </button>
+              <span class="text-[11px] font-bold text-slate-500">${current.group}</span>
+            </div>
+          `}
 
           <!-- Fiche technique catégorisée -->
           <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
