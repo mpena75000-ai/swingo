@@ -165,27 +165,48 @@
       bagDistances: 'swingo_bag_distances_v1'
     };
 
-    // 13 sous-rubriques Practice & Parcours
+    // Catégories & sous-catégories Practice (11 thèmes techniques + 2 rubriques Parcours = 13)
+    const PRACTICE_CATEGORIES = [
+      {
+        id: 'grand-jeu',
+        title: 'Grand Jeu',
+        description: 'Mises en jeu & longs coups',
+        rubricIds: ['driver', 'bois-hybrides', 'fers-longs', 'fers-moyens']
+      },
+      {
+        id: 'petit-jeu',
+        title: 'Petit Jeu',
+        description: 'Approches, wedges & putting',
+        rubricIds: ['wedges', 'approches', 'putting']
+      },
+      {
+        id: 'situations-corrections',
+        title: 'Situations & Corrections',
+        description: 'Trajectoires, contacts, bunkers & pentes',
+        rubricIds: ['slice', 'grattes-tops', 'bunkers', 'lies-difficiles']
+      }
+    ];
+
     const SUB_RUBRICS_13 = [
-      { id: 'driver', group: 'Practice • Grand Jeu', label: 'Driver', club: 'Driver Callaway' },
-      { id: 'bois-hybrides', group: 'Practice • Grand Jeu', label: 'Bois et Hybrides', club: 'Bois 5 Elyte X / Hybride 4 Cleveland' },
-      { id: 'fers-longs', group: 'Practice • Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 & 5 • Stealth 2' },
-      { id: 'fers-moyens', group: 'Practice • Grand Jeu', label: 'Fers Moyens', club: 'Fers 6, 7, 8 & 9 • Stealth 2' },
-      { id: 'wedges', group: 'Practice • Petit Jeu', label: 'Wedges', club: 'PW, GW, SW, LW' },
-      { id: 'approches', group: 'Practice • Petit Jeu', label: 'Approches', club: 'PW / GW / SW / LW' },
-      { id: 'putting', group: 'Practice • Petit Jeu', label: 'Putting', club: 'Cobra King Vintage Cuda 34"' },
-      { id: 'slice', group: 'Practice • Situations', label: 'Slice', club: 'Correction trajectoire' },
-      { id: 'grattes-tops', group: 'Practice • Situations', label: 'Grattes et Tops', club: 'Qualité de contact' },
-      { id: 'bunkers', group: 'Practice • Situations', label: 'Bunkers', club: 'Green & Fairway • SW / LW' },
-      { id: 'lies-difficiles', group: 'Practice • Situations', label: 'Lies Difficiles', club: 'Pentes & rough épais' },
-      { id: 'mes-parcours', group: 'Parcours', label: 'Les Parcours que je joue', club: 'Carnets & stratégies' },
-      { id: 'regles-etiquette', group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel WHS' }
+      { id: 'driver', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Driver', club: 'Mise sur tee' },
+      { id: 'bois-hybrides', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Bois et Hybrides', club: 'Bois & Rescues' },
+      { id: 'fers-longs', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 et 5' },
+      { id: 'fers-moyens', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Moyens', club: 'Fers 6, 7, 8 et 9' },
+      { id: 'wedges', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Wedges', club: 'PW, GW, SW, LW' },
+      { id: 'approches', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Approches', club: 'Jeu court & dosage' },
+      { id: 'putting', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Putting', club: 'Green & dosage' },
+      { id: 'slice', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Slice', club: 'Trajectoire' },
+      { id: 'grattes-tops', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Grattes et Tops', club: 'Point bas (Low Point)' },
+      { id: 'bunkers', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Bunkers', club: 'Green & Fairway' },
+      { id: 'lies-difficiles', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Lies Difficiles', club: 'Pentes & rough épais' },
+      { id: 'mes-parcours', categoryId: null, group: 'Parcours', label: 'Les Parcours que je joue', club: 'Carnets & stratégies' },
+      { id: 'regles-etiquette', categoryId: null, group: 'Parcours', label: 'Règles et étiquette', club: 'Référentiel WHS' }
     ];
 
     // Contenu structuré et catégorisé pour la partie Practice
     const PRACTICE_CONTENT = {
       'driver': {
-        subtitle: 'Mise en jeu, posture, dynamique d’impact et drill des deux baguettes',
+        subtitle: 'Set-up, dynamique d’impact et drill des deux baguettes',
         sections: [
           {
             category: '1. Organisation et posture à l\'adresse (Set-up)',
@@ -380,7 +401,7 @@
             ]
           },
           {
-            category: '3. Exercices pratiques pour travailler l\'impact',
+            category: '3. Exercice pratique pour travailler l\'impact',
             items: [
               'Le drill de la serviette sous les aisselles (connexion & demi-swing) : Placer une serviette sous les deux bras/aisselles et effectuer des demi-swings en veillant à ce que la serviette reste bien plaquée sous les bras.',
               'Drill complémentaire des 3 amplitudes : Avec le même wedge et à rythme égal, jouez des coups à 3 amplitudes d\'élan (mains à hauteur de hanches, 3/4 de swing, swing complet) pour enregistrer précisément vos 3 distances de portée repères.'
@@ -1011,7 +1032,7 @@
                   </div>
                   <div>
                     <div class="text-sm font-extrabold text-slate-900">Practice & Technique</div>
-                    <p class="text-xs text-slate-500">Grand jeu, petit jeu, situations & notes</p>
+                    <p class="text-xs text-slate-500">Grand jeu, petit jeu & situations</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
@@ -1049,43 +1070,51 @@
     }
 
     // =========================================================================
-    // 6. VUE PRACTICE (11 RUBRIQUES TECHNIQUES + FICHES CATÉGORISÉES + NOTES)
+    // 6. VUE PRACTICE (CATÉGORIES & SOUS-CATÉGORIES NEUTRES, SANS NOTES PERSO)
     // =========================================================================
     function selectRubric(rubricId) {
       state.activeRubricId = rubricId;
       renderView('practice');
     }
 
-    function saveRubricNote(rubricId) {
-      const textarea = document.getElementById('rubric-note-textarea');
-      if (!textarea) return;
-      state.practiceNotes[rubricId] = textarea.value;
-      writeJSON(STORAGE_KEYS.practiceNotes, state.practiceNotes);
-      showToast('Note Practice enregistrée');
-    }
-
     function getPracticeHTML() {
-      const practiceRubrics = SUB_RUBRICS_13.filter(r => r.group.startsWith('Practice'));
+      const practiceRubrics = SUB_RUBRICS_13.filter(r => r.categoryId !== null);
       const current = practiceRubrics.find(r => r.id === state.activeRubricId) || practiceRubrics[0];
-      const savedNote = state.practiceNotes[current.id] || '';
       const contentBlock = PRACTICE_CONTENT[current.id];
 
       return `
         <div class="view-fade space-y-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Practice & Carnet Technique</h2>
-            <p class="text-xs text-slate-500">11 thèmes d'entraînement • Fiches catégorisées & notes</p>
+            <h2 class="text-lg font-extrabold text-slate-900">Practice & Technique</h2>
+            <p class="text-xs text-slate-500">Grand jeu, petit jeu, situations & exercices</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            ${practiceRubrics.map(r => {
-              const active = r.id === current.id;
+          <!-- Catégories et sous-catégories -->
+          <div class="space-y-3">
+            ${PRACTICE_CATEGORIES.map(cat => {
+              const items = practiceRubrics.filter(r => r.categoryId === cat.id);
               return `
-                <button onclick="selectRubric('${r.id}')"
-                  class="text-left p-3 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'}">
-                  <div class="text-xs font-extrabold leading-tight">${r.label}</div>
-                  <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${r.club}</div>
-                </button>
+                <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-slate-200/80 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 px-0.5">
+                    <div>
+                      <div class="text-xs font-extrabold text-golf-900">${cat.title}</div>
+                      <div class="text-[10px] font-semibold text-slate-500">${cat.description}</div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${items.length}</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${items.map(r => {
+                      const active = r.id === current.id;
+                      return `
+                        <button onclick="selectRubric('${r.id}')"
+                          class="text-left p-2.5 rounded-2xl border transition-all ${active ? 'bg-golf-900 text-white border-golf-900 shadow-sm' : 'bg-slate-50/90 text-slate-800 border-slate-200 hover:bg-slate-100'}">
+                          <div class="text-xs font-extrabold leading-tight">${r.label}</div>
+                          <div class="text-[10px] mt-0.5 ${active ? 'text-emerald-200' : 'text-slate-500'}">${r.club}</div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
               `;
             }).join('')}
           </div>
@@ -1131,19 +1160,6 @@
                 `).join('')}
               </div>
             ` : ''}
-
-            <!-- Bloc Notes Personnelles -->
-            <div class="pt-2 border-t border-slate-100 space-y-2.5">
-              <div class="text-xs font-extrabold text-slate-900">Mes notes personnelles — ${current.label}</div>
-              <textarea id="rubric-note-textarea" rows="4"
-                placeholder="Ajoutez vos clés de swing, sensations ou exercices pour ${current.label}..."
-                class="w-full rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">${savedNote}</textarea>
-
-              <button onclick="saveRubricNote('${current.id}')"
-                class="w-full py-2.5 rounded-2xl bg-golf-900 hover:bg-golf-800 text-white text-xs font-extrabold shadow-xs transition-all active:scale-[0.99]">
-                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Enregistrer la note
-              </button>
-            </div>
           </div>
         </div>
       `;
