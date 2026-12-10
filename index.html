@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SWINGO — Assistant Golf</title>
+  <title>SWINGO — Ton partenaire de jeu</title>
   <meta name="application-name" content="Swingo" />
   <meta name="apple-mobile-web-app-title" content="Swingo" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#064e3b" />
+  <meta name="theme-color" content="#042f24" />
   <link id="app-icon" rel="icon" type="image/png" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="app-manifest" rel="manifest" />
@@ -98,15 +98,75 @@
   <div id="app-shell" class="w-full max-w-md bg-stone-100 h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-zinc-800 flex flex-col relative overflow-hidden">
 
     <!-- En-tête Global Sportif -->
-    <header class="bg-gradient-to-r from-zinc-950 via-golf-950 to-golf-800 text-white px-5 pt-5 pb-4 shrink-0 border-b border-emerald-400/20 z-10">
+    <header class="bg-gradient-to-r from-zinc-950 via-[#07261a] to-golf-900 text-white px-5 pt-4 pb-3.5 shrink-0 border-b border-lime-400/25 z-10 shadow-md">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3 cursor-pointer active:opacity-80 transition-opacity" onclick="navigateTo('home')">
-          <div class="w-10 h-10 rounded-2xl bg-lime-400 text-zinc-950 flex items-center justify-center shadow-sm">
-            <i class="fa-solid fa-flag text-base"></i>
+        <div class="flex items-center gap-3.5 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
+          <!-- Badge Mascotte Le Renard du Green (44x44px) -->
+          <div class="w-11 h-11 rounded-2xl bg-[#0b3322] border border-lime-400/75 shadow-[0_0_18px_rgba(163,230,53,0.28)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
+              <defs>
+                <linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#fb923c" />
+                  <stop offset="55%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+                <linearGradient id="capLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#bef264" />
+                  <stop offset="55%" stop-color="#84cc16" />
+                  <stop offset="100%" stop-color="#65a30d" />
+                </linearGradient>
+              </defs>
+              <!-- Contour sticker blanc extérieur -->
+              <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
+                    fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+              <!-- Contour intérieur vert forêt très sombre (#0b3322) -->
+              <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
+                    fill="#0b3322" />
+              <!-- Oreille gauche -->
+              <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
+              <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e4e4e7" />
+              <path d="M31 34 L36 41 L32 49 Z" fill="#9ca3af" />
+              <!-- Oreille droite -->
+              <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
+              <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e4e4e7" />
+              <path d="M89 34 L84 41 L88 49 Z" fill="#9ca3af" />
+              <!-- Tête pelage orange -->
+              <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurMain)" />
+              <!-- Touffes latérales vert forêt -->
+              <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0b3322" />
+              <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0b3322" />
+              <!-- Bouton supérieur et calotte de casquette golf lime -->
+              <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0b3322" stroke-width="2" />
+              <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capLimeGrad)" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0b3322" stroke-width="2" stroke-linecap="round" />
+              <!-- Visière courbée vers la droite -->
+              <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+              <!-- Museau et joues blanches -->
+              <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
+              <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#d4d4d8" />
+              <!-- Sourcils et yeux verts expressifs -->
+              <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+              <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+              <circle cx="44" cy="67" r="2.7" fill="#65a30d" />
+              <circle cx="76" cy="67" r="2.7" fill="#65a30d" />
+              <circle cx="44" cy="67" r="1.4" fill="#0b3322" />
+              <circle cx="76" cy="67" r="1.4" fill="#0b3322" />
+              <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
+              <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
+              <!-- Truffe sombre et sourire -->
+              <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0b3322" />
+              <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
+              <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0b3322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
           <div>
-            <h1 class="text-xl font-bold tracking-tight leading-none">SWINGO</h1>
-            <p class="text-[11px] text-emerald-200/80 font-medium tracking-wide mt-0.5">Performance & Parcours</p>
+            <div class="flex items-center gap-2">
+              <h1 class="text-[22px] font-extrabold tracking-[0.03em] leading-none text-white">SWINGO</h1>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-lime-400/15 text-lime-300 border border-lime-400/35">GOLF</span>
+            </div>
+            <p class="text-[10px] text-[#a3e635] font-extrabold tracking-[0.15em] uppercase mt-1.5">TON PARTENAIRE DE JEU</p>
           </div>
         </div>
       </div>
@@ -2217,43 +2277,102 @@
     // =========================================================================
     function generateAppIcons() {
       try {
-        const size = 512;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
+        const renderIconDataUrl = (size, img) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
 
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#09090b');
-        grad.addColorStop(1, '#064e3b');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
+          // Fond vert forêt profond (#0b3322) assorti au badge de l'application
+          ctx.fillStyle = '#0b3322';
+          ctx.fillRect(0, 0, size, size);
 
-        ctx.fillStyle = '#a3e635';
-        ctx.font = '700 190px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('S', size / 2, size / 2);
-
-        const iconUrl = canvas.toDataURL('image/png');
-        const fav = document.getElementById('app-icon');
-        const apple = document.getElementById('apple-touch-icon');
-        if (fav) fav.href = iconUrl;
-        if (apple) apple.href = iconUrl;
-
-        const manifest = {
-          name: 'SWINGO',
-          short_name: 'SWINGO',
-          start_url: window.location.href,
-          display: 'standalone',
-          background_color: '#09090b',
-          theme_color: '#064e3b',
-          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+          if (img) {
+            const pad = Math.round(size * 0.07);
+            const inner = size - pad * 2;
+            ctx.drawImage(img, pad, pad, inner, inner);
+          }
+          return canvas.toDataURL('image/png');
         };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        const manifestLink = document.getElementById('app-manifest');
-        if (manifestLink) manifestLink.href = manifestUrl;
+
+        // Rendu haute résolution de la mascotte Renard du Green pour l'écran d'accueil smartphone
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+          <defs>
+            <linearGradient id="foxFurIcon" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fb923c" />
+              <stop offset="55%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </linearGradient>
+            <linearGradient id="capLimeIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bef264" />
+              <stop offset="55%" stop-color="#84cc16" />
+              <stop offset="100%" stop-color="#65a30d" />
+            </linearGradient>
+          </defs>
+          <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
+                fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
+                fill="#0b3322" />
+          <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
+          <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e4e4e7" />
+          <path d="M31 34 L36 41 L32 49 Z" fill="#9ca3af" />
+          <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
+          <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e4e4e7" />
+          <path d="M89 34 L84 41 L88 49 Z" fill="#9ca3af" />
+          <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurIcon)" />
+          <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0b3322" />
+          <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0b3322" />
+          <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0b3322" stroke-width="2" />
+          <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capLimeIcon)" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0b3322" stroke-width="2" stroke-linecap="round" />
+          <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
+          <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#d4d4d8" />
+          <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+          <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+          <circle cx="44" cy="67" r="2.7" fill="#65a30d" />
+          <circle cx="76" cy="67" r="2.7" fill="#65a30d" />
+          <circle cx="44" cy="67" r="1.4" fill="#0b3322" />
+          <circle cx="76" cy="67" r="1.4" fill="#0b3322" />
+          <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
+          <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
+          <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0b3322" />
+          <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
+          <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0b3322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>`;
+
+        const applyIcons = (img) => {
+          const icon512 = renderIconDataUrl(512, img);
+          const icon192 = renderIconDataUrl(192, img);
+          const fav = document.getElementById('app-icon');
+          const apple = document.getElementById('apple-touch-icon');
+          if (fav) fav.href = icon192;
+          if (apple) apple.href = icon512;
+
+          const manifest = {
+            name: 'SWINGO — Ton partenaire de jeu',
+            short_name: 'SWINGO',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#0b3322',
+            theme_color: '#0b3322',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          const manifestLink = document.getElementById('app-manifest');
+          if (manifestLink) manifestLink.href = manifestUrl;
+        };
+
+        const img = new Image();
+        img.onload = () => applyIcons(img);
+        img.onerror = () => applyIcons(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
       } catch (e) {
         // Ignoré si le contexte ne permet pas la génération d'icône/manifest
       }
