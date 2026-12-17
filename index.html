@@ -79,7 +79,6 @@
   <header class="sticky top-0 z-40 bg-[#0b3322]/95 backdrop-blur-md border-b border-lime-400/20 px-4 py-4 shadow-lg">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-4">
       <button onclick="navigateTo('home')" class="flex items-center gap-4 text-left focus:outline-none group">
-        <!-- Badge Mascotte Le Renard du Green -->
         <div class="w-16 h-16 rounded-2xl bg-[#0b3322] border-2 border-[#a3e635] fox-badge-glow flex items-center justify-center shrink-0 overflow-hidden transition-transform group-active:scale-95">
           <svg viewBox="0 0 120 120" class="w-14 h-14" aria-label="Le Renard du Green">
             <defs>
@@ -132,9 +131,7 @@
   </header>
 
   <!-- CONTENEUR PRINCIPAL -->
-  <main id="app-container" class="max-w-lg mx-auto px-4 pt-4 pb-20 space-y-4">
-    <!-- Rendu dynamique injecté par JavaScript -->
-  </main>
+  <main id="app-container" class="max-w-lg mx-auto px-4 pt-4 pb-20 space-y-4"></main>
 
   <!-- BOUTON FLOTTANT REMONTER EN HAUT -->
   <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
@@ -165,134 +162,6 @@
   </nav>
 
   <script>
-    /* ==========================================================================
-       1. GÉNÉRATION D'ICÔNES PWA & REPLI AUTOMATIQUE SUR LOGO CODÉ
-       ========================================================================== */
-    function generateFallbackFoxDataURL(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const s = size / 120;
-
-      ctx.fillStyle = '#0b3322';
-      const r = 26 * s;
-      ctx.beginPath();
-      ctx.moveTo(r, 0);
-      ctx.lineTo(size - r, 0);
-      ctx.quadraticCurveTo(size, 0, size, r);
-      ctx.lineTo(size, size - r);
-      ctx.quadraticCurveTo(size, size, size - r, size);
-      ctx.lineTo(r, size);
-      ctx.quadraticCurveTo(0, size, 0, size - r);
-      ctx.lineTo(0, r);
-      ctx.quadraticCurveTo(0, 0, r, 0);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = '#a3e635';
-      ctx.lineWidth = 4 * s;
-      ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(26 * s, 22 * s);
-      ctx.lineTo(43 * s, 34 * s);
-      ctx.lineTo(77 * s, 34 * s);
-      ctx.lineTo(94 * s, 22 * s);
-      ctx.lineTo(91 * s, 53 * s);
-      ctx.lineTo(99 * s, 63 * s);
-      ctx.lineTo(90 * s, 73 * s);
-      ctx.lineTo(60 * s, 100 * s);
-      ctx.lineTo(30 * s, 73 * s);
-      ctx.lineTo(21 * s, 63 * s);
-      ctx.lineTo(29 * s, 53 * s);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.moveTo(31 * s, 29 * s);
-      ctx.lineTo(44 * s, 38 * s);
-      ctx.lineTo(76 * s, 38 * s);
-      ctx.lineTo(89 * s, 29 * s);
-      ctx.lineTo(86 * s, 54 * s);
-      ctx.lineTo(93 * s, 63 * s);
-      ctx.lineTo(84 * s, 71 * s);
-      ctx.lineTo(60 * s, 94 * s);
-      ctx.lineTo(36 * s, 71 * s);
-      ctx.lineTo(27 * s, 63 * s);
-      ctx.lineTo(34 * s, 54 * s);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(29 * s, 63 * s);
-      ctx.lineTo(52 * s, 77 * s);
-      ctx.lineTo(60 * s, 73 * s);
-      ctx.lineTo(68 * s, 77 * s);
-      ctx.lineTo(91 * s, 63 * s);
-      ctx.lineTo(84 * s, 71 * s);
-      ctx.lineTo(60 * s, 94 * s);
-      ctx.lineTo(36 * s, 71 * s);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#a3e635';
-      ctx.beginPath();
-      ctx.ellipse(60 * s, 38 * s, 19 * s, 11 * s, 0, Math.PI, 0);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(68 * s, 43 * s, 24 * s, 4.5 * s, 0.14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#0b3322';
-      ctx.beginPath();
-      ctx.arc(47 * s, 56 * s, 3.5 * s, 0, Math.PI * 2);
-      ctx.arc(73 * s, 56 * s, 3.5 * s, 0, Math.PI * 2);
-      ctx.arc(60 * s, 76 * s, 4 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function initAppIconsAndManifest() {
-      const fallback192 = generateFallbackFoxDataURL(192);
-      const fallback512 = generateFallbackFoxDataURL(512);
-
-      const testImg = new Image();
-      testImg.onload = function () {
-        applyManifest('./icon-512.png', './icon-512.png');
-      };
-      testImg.onerror = function () {
-        document.getElementById('app-favicon').href = fallback192;
-        document.getElementById('app-apple-icon').href = fallback512;
-        applyManifest(fallback192, fallback512);
-      };
-      testImg.src = './icon-512.png';
-    }
-
-    function applyManifest(icon192, icon512) {
-      const manifest = {
-        name: 'SWINGO — Ton partenaire de jeu',
-        short_name: 'SWINGO',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#071f15',
-        theme_color: '#0b3322',
-        icons: [
-          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('app-manifest').href = URL.createObjectURL(blob);
-    }
-
-    /* ==========================================================================
-       2. DONNÉES GOLF STRUCTURÉES (ARBORESCENCE COMPLÈTE)
-       ========================================================================== */
     const STORAGE_KEY = 'swingo_app_state_v2';
 
     const DEFAULT_DATA = {
@@ -393,7 +262,7 @@
           items: {
             slice: {
               title: 'Slice',
-              goal: 'Neutraliser l’effet gauche-droite excessif (pour droitier) et retrouver un chemin en ligne.',
+              goal: 'Neutraliser l’effet gauche-droite excessif et retrouver un chemin en ligne.',
               keyPoints: [
                 'Vérifier que les pieds sont bien alignés parallèlement à la ligne de jeu (et non orientés à gauche).',
                 'Marquer une courte pause au sommet du swing.',
@@ -525,9 +394,6 @@
       }
     };
 
-    /* ==========================================================================
-       3. LES 4 SÉANCES TYPES DE PRACTICE (TEXTE UTILISATEUR OPTIMISÉ MOBILE)
-       ========================================================================== */
     const PRACTICE_ROUTINES = [
       {
         id: 'seance-depart',
@@ -670,9 +536,6 @@
       }
     ];
 
-    /* ==========================================================================
-       4. ÉTAT & NAVIGATION (AVEC FIL D'ARIANE, MENU BAS ET SAUVEGARDE LOCALE)
-       ========================================================================== */
     let appState = {
       route: { view: 'home', section: null, item: null },
       weather: {
@@ -737,9 +600,6 @@
       });
     }
 
-    /* ==========================================================================
-       5. MODULE MÉTÉO + GÉOCODAGE INVERSÉ (NOM DE LA VILLE EXACTE)
-       ========================================================================== */
     function classifyWeather(temp, wind, code) {
       const isStorm = [95, 96, 99].includes(code);
       const isRain = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code);
@@ -913,9 +773,6 @@
       }
     }
 
-    /* ==========================================================================
-       6. COMPOSANTS DE NAVIGATION (FIL D'ARIANE & SOMMAIRE D'ANCRES)
-       ========================================================================== */
     function renderBreadcrumb() {
       const { view, section, item } = appState.route;
       if (view === 'home') return '';
@@ -973,9 +830,6 @@
       `;
     }
 
-    /* ==========================================================================
-       7. RENDU DES VUES (HOME, PRACTICE, PARCOURS)
-       ========================================================================== */
     function renderHome() {
       return `
         ${buildUnifiedWeatherCard(appState.weather)}
@@ -1039,7 +893,6 @@
     function renderPractice() {
       const { section, item } = appState.route;
 
-      // Niveau 3 : Fiche détaillée d'un compartiment
       if (section && item && DEFAULT_DATA.practice[section] && DEFAULT_DATA.practice[section].items[item]) {
         const cat = DEFAULT_DATA.practice[section];
         const detail = cat.items[item];
@@ -1099,7 +952,6 @@
         `;
       }
 
-      // Niveau 2 : Liste des sous-rubriques d'une catégorie Practice
       if (section && DEFAULT_DATA.practice[section]) {
         const cat = DEFAULT_DATA.practice[section];
         return `
@@ -1126,7 +978,6 @@
         `;
       }
 
-      // Niveau 1 : Accueil Practice (3 pôles + 4 séances types, SANS check-list pré-coup)
       const anchors = [
         { id: 'practice-poles', label: 'Compartiments' },
         ...PRACTICE_ROUTINES.map(r => ({ id: r.id, label: r.shortLabel }))
