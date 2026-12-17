@@ -181,24 +181,24 @@
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- Navigation Inférieure Fixe Compacte (4 onglets : Accueil, Practice, Parcours, Et règles) -->
-    <nav class="absolute bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
+    <!-- Navigation Inférieure Fixe Compacte (4 onglets : Accueil, Practice, Parcours, Règles et Etiquette) -->
+    <nav class="absolute bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
       <div class="max-w-lg mx-auto h-14 grid grid-cols-4 items-center gap-1">
-        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-1 rounded-xl transition-all active:scale-95 text-lime-400 bg-zinc-900 border border-lime-400/25">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-lime-400 bg-zinc-900 border border-lime-400/25">
           <i class="fa-solid fa-house text-sm leading-none mb-1"></i>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
+          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
         </button>
-        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-1 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
           <i class="fa-solid fa-bullseye text-sm leading-none mb-1"></i>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
+          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
         </button>
-        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-1 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
           <i class="fa-solid fa-map-location-dot text-sm leading-none mb-1"></i>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
+          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
         </button>
-        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-1 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
           <i class="fa-solid fa-book-open text-sm leading-none mb-1"></i>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Et règles</span>
+          <span class="text-[9px] font-bold leading-tight whitespace-nowrap truncate">Règles et Etiquette</span>
         </button>
       </div>
     </nav>
@@ -987,7 +987,7 @@
           { hole: 'Trou 2', par: 3, hcp: '4', dist: '184 m (B) / 173 m (J) • Green 26 m', note: 'Par 3 long exigeant un fer long ou hybride précis.' },
           { hole: 'Trou 3', par: 4, hcp: '6', dist: '368 m (B) / 357 m (J) • Green 21 m', note: 'Par 4 intermédiaire ; drive placé pour attaquer un green peu profond (21 m).' },
           { hole: 'Trou 4', par: 3, hcp: '14', dist: '129 m (B) / 123 m (J) • Green 24 m', note: 'Par 3 court demandant un coup de wedge bien dosé.' },
-          { hole: 'Trou 5', par: 4, hcp: '8', dist: '302 m (B) / 293 m (J) • Green 22 m', note: 'Par 4 court offrant une chance de birdie si la balle reste sur le fairway.' },
+          { hole: 'Trou 5', par: 4, hcp: '8', dist: '302 m (B) / 293 m (J) • Green 22 m', note: 'Par 4 court offrant une chance de birdie vers un green de 22 m.' },
           { hole: 'Trou 6', par: 4, hcp: '2', dist: '369 m (B) / 357 m (J) • Green 29 m', note: 'Trou le plus difficile de l’aller (Hcp 2) vers un green de 29 m.' },
           { hole: 'Trou 7', par: 5, hcp: '16', dist: '486 m (B) / 472 m (J) • Green 26 m', note: 'Premier Par 5 ; attention au trou n°16 partiellement hors limites à droite.' },
           { hole: 'Trou 8', par: 4, hcp: '12', dist: '341 m (B) / 326 m (J) • Green 28 m', note: 'Par 4 équilibré demandant un fer moyen en second coup.' },
@@ -1738,8 +1738,21 @@
                     <i class="fa-solid fa-map-location-dot"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-zinc-950">Parcours & Règles</div>
-                    <p class="text-xs text-zinc-500">${coursesLabel} • Règles & étiquette</p>
+                    <div class="text-sm font-bold text-zinc-950">Mes Parcours</div>
+                    <p class="text-xs text-zinc-500">${coursesLabel} • Cartes & stratégie</p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+              </button>
+
+              <button onclick="navigateTo('rules')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-zinc-900 text-lime-300 flex items-center justify-center text-base shrink-0">
+                    <i class="fa-solid fa-book-open"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-zinc-950">Règles et Etiquette</div>
+                    <p class="text-xs text-zinc-500">Situations terrain & 6 chapitres officiels</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
@@ -2058,23 +2071,8 @@
     }
 
     // =========================================================================
-    // 9. VUE PARCOURS & RÈGLES
+    // 9. VUE PARCOURS & RÈGLES ET ETIQUETTE (DEUX BLOCS DISTINCTS)
     // =========================================================================
-    function setParcoursSubTab(tab) {
-      state.parcoursSubTab = tab;
-      const activeNavId = tab === 'rules' ? 'nav-rules' : 'nav-parcours';
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.id === activeNavId;
-        btn.classList.toggle('text-lime-400', isActive);
-        btn.classList.toggle('bg-zinc-900', isActive);
-        btn.classList.toggle('border-lime-400/25', isActive);
-        btn.classList.toggle('text-zinc-400', !isActive);
-        btn.classList.toggle('border-transparent', !isActive);
-      });
-      renderView('parcours');
-      scrollToTop();
-    }
-
     function selectCourseItem(courseId) {
       state.selectedCourseId = courseId;
       state.selectedHoleIndex = 0;
@@ -2120,6 +2118,12 @@
       renderView('parcours');
     }
 
+    function openRuleChapterFromChip(chapterId) {
+      state.selectedRuleChapterId = chapterId;
+      renderView('parcours');
+      setTimeout(() => scrollToSection(`rule-chap-${chapterId}`), 30);
+    }
+
     function normalizeText(str) {
       return (str || '')
         .toLowerCase()
@@ -2128,20 +2132,21 @@
     }
 
     function getParcoursHTML() {
+      const isRulesView = state.parcoursSubTab === 'rules';
       const currentCourse = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
       const activeChapter = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || null;
       const breadcrumbItems = [
-        { label: 'SWINGO', action: "navigateTo('home')" },
-        { label: 'Parcours', action: "setParcoursSubTab('courses')" }
+        { label: 'SWINGO', action: "navigateTo('home')" }
       ];
-      if (state.parcoursSubTab === 'courses') {
+      if (!isRulesView) {
+        breadcrumbItems.push({ label: 'Parcours', action: "navigateTo('parcours')" });
         breadcrumbItems.push({ label: currentCourse.shortName });
       } else {
         if (activeChapter) {
-          breadcrumbItems.push({ label: 'Règles', action: "toggleRuleChapter('" + activeChapter.id + "')" });
+          breadcrumbItems.push({ label: 'Règles et Etiquette', action: "toggleRuleChapter('" + activeChapter.id + "')" });
           breadcrumbItems.push({ label: `Ch. ${activeChapter.number}` });
         } else {
-          breadcrumbItems.push({ label: 'Règles & Étiquette' });
+          breadcrumbItems.push({ label: 'Règles et Etiquette' });
         }
       }
 
@@ -2149,30 +2154,29 @@
         <div class="view-fade space-y-3.5">
           ${renderBreadcrumbHTML(breadcrumbItems)}
 
-          <div class="flex items-end justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold text-zinc-950">Parcours & Règles</h2>
-              <p class="text-xs text-zinc-500">Tracés, cartes de score, stratégie & règles</p>
+          ${!isRulesView ? `
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-zinc-950">Mes Parcours</h2>
+                <p class="text-xs text-zinc-500">Tracés, cartes de score & stratégie</p>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
+                ${COURSES_DATA.length} parcours
+              </span>
             </div>
-            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
-              ${COURSES_DATA.length} parcours
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 bg-zinc-200/80 p-1 rounded-2xl">
-            <button onclick="setParcoursSubTab('courses')"
-              class="min-h-[42px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'courses' ? 'bg-zinc-950 text-lime-300 shadow-xs' : 'text-zinc-700 hover:bg-white/60'}">
-              <i class="fa-solid fa-flag text-[11px]"></i>
-              <span>Mes Parcours (${COURSES_DATA.length})</span>
-            </button>
-            <button onclick="setParcoursSubTab('rules')"
-              class="min-h-[42px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${state.parcoursSubTab === 'rules' ? 'bg-zinc-950 text-lime-300 shadow-xs' : 'text-zinc-700 hover:bg-white/60'}">
-              <i class="fa-solid fa-book-open text-[11px]"></i>
-              <span>Règles & Étiquette</span>
-            </button>
-          </div>
-
-          ${state.parcoursSubTab === 'courses' ? getCoursesSubTabHTML(currentCourse) : getRulesSubTabHTML()}
+            ${getCoursesSubTabHTML(currentCourse)}
+          ` : `
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-zinc-950">Règles et Etiquette</h2>
+                <p class="text-xs text-zinc-500">Réflexes terrain & 6 chapitres officiels</p>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
+                6 chapitres
+              </span>
+            </div>
+            ${getRulesSubTabHTML()}
+          `}
         </div>
       `;
     }
@@ -2428,6 +2432,38 @@
     `;
   }
 
+    function renderRulesSearchBarHTML(qRaw) {
+      return `
+        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+              <i class="fa-solid fa-magnifying-glass mr-1 text-golf-700"></i>Recherche instantanée
+            </span>
+            ${qRaw ? `
+              <button onclick="clearRulesSearch()" class="text-[10px] font-extrabold text-golf-800 hover:underline">
+                Réinitialiser
+              </button>
+            ` : `
+              <span class="text-[10px] font-bold text-zinc-400">Mot-clé ou règle</span>
+            `}
+          </div>
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
+            <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
+              oninput="handleRulesSearchInput(this.value)"
+              placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
+              class="w-full min-h-[44px] rounded-2xl bg-stone-50 border border-zinc-200 pl-9 ${qRaw ? 'pr-9' : 'pr-4'} py-2.5 text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
+            ${qRaw ? `
+              <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
+                class="absolute right-2.5 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-800 flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
     function getRulesSubTabHTML() {
       const qRaw = (state.rulesSearchQuery || '').trim();
       const qNorm = normalizeText(qRaw);
@@ -2449,45 +2485,37 @@
         });
 
         return `
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
-            <div class="relative flex items-center">
-              <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
-              <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
-                oninput="handleRulesSearchInput(this.value)"
-                placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-                class="w-full rounded-2xl bg-stone-50 border border-zinc-200 pl-9 pr-9 py-2.5 text-xs font-semibold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
-              <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-                class="absolute right-2.5 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-800 flex items-center justify-center text-[10px]">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
+          <div class="space-y-3">
+            ${renderRulesSearchBarHTML(qRaw)}
 
-            <div class="flex items-center justify-between px-0.5">
-              <span class="text-[11px] font-bold text-zinc-500">
-                ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
-              </span>
-              <button onclick="clearRulesSearch()" class="text-[11px] font-extrabold text-golf-800 hover:underline">
-                Voir les 6 thèmes
-              </button>
-            </div>
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100">
+                <span class="text-xs font-extrabold text-zinc-900">
+                  ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
+                </span>
+                <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-zinc-200 text-[11px] font-extrabold text-zinc-800">
+                  Voir les 6 thèmes
+                </button>
+              </div>
 
-            ${matches.length > 0 ? `
-              <div class="space-y-2">
-                ${matches.map(m => `
-                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">
-                      ${m.chapterNumber}. ${m.chapterTitle}
-                    </div>
-                    <div class="text-xs font-bold text-zinc-950">${m.topic}</div>
-                    <p class="text-xs text-zinc-700 leading-relaxed">${m.text}</p>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `
-              <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-4 text-center text-xs font-semibold text-zinc-500">
-                Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
-              </div>
-            `}
+              ${matches.length > 0 ? `
+                <div class="space-y-2.5">
+                  ${matches.map(m => `
+                    <article class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3.5 space-y-1.5">
+                      <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-golf-50 text-golf-900 border border-golf-200/80">
+                        ${m.chapterNumber}. ${m.chapterTitle}
+                      </div>
+                      <h4 class="text-xs font-extrabold text-zinc-950 leading-snug">${m.topic}</h4>
+                      <p class="text-xs text-zinc-700 leading-[1.6] select-text">${m.text}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-4 text-center text-xs font-semibold text-zinc-500 leading-relaxed">
+                  Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
+                </div>
+              `}
+            </div>
           </div>
         `;
       }
@@ -2496,16 +2524,44 @@
       const rulesAnchors = [
         { id: 'sec-rules-situations', label: 'Situations terrain' },
         { id: 'sec-rules-chapitres', label: '6 chapitres officiels' },
-        ...RULES_CHAPTERS.map(c => ({ id: `rule-chap-${c.id}`, label: `${c.number}. ${c.title.split(',')[0]}` }))
+        ...RULES_CHAPTERS.map(c => ({ id: `rule-chap-${c.id}`, label: `Ch. ${c.number}` }))
       ];
 
       return `
         <div class="space-y-3.5">
+          ${renderRulesSearchBarHTML('')}
+
           ${renderQuickAnchorsHTML(rulesAnchors)}
 
+          <!-- Accès rapide visuel aux 6 chapitres officiels -->
+          <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+                Accès direct par chapitre
+              </span>
+              ${activeChapter ? `
+                <button onclick="toggleRuleChapter('${activeChapter.id}')" class="text-[10px] font-extrabold text-zinc-500 hover:text-zinc-900">
+                  Replier Ch. ${activeChapter.number}
+                </button>
+              ` : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${RULES_CHAPTERS.map(c => {
+                const isSelected = activeChapter && activeChapter.id === c.id;
+                return `
+                  <button onclick="openRuleChapterFromChip('${c.id}')"
+                    class="min-h-[42px] px-2 py-1.5 rounded-xl border text-left transition-all active:scale-95 ${isSelected ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 hover:bg-golf-50/70 text-zinc-800 border-zinc-200/90'}">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wide ${isSelected ? 'text-lime-300' : 'text-golf-800'}">Chapitre ${c.number}</div>
+                    <div class="text-[10px] font-bold truncate ${isSelected ? 'text-white' : 'text-zinc-700'}">${c.title.split('&')[0].trim()}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
           <!-- Mémo Terrain Express : Cas fréquents en partie -->
-          <div id="sec-rules-situations" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-2.5 scroll-mt-3">
-            <div class="flex items-center justify-between gap-2">
+          <section id="sec-rules-situations" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-2.5 scroll-mt-3">
+            <div class="flex items-center justify-between gap-2 pb-1">
               <div>
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">Format terrain ultra-court</div>
                 <h3 class="text-sm font-bold text-zinc-950">Règles essentielles en situation réelle</h3>
@@ -2515,60 +2571,57 @@
 
             <div class="space-y-2">
               ${REAL_SITUATION_RULES.map(sit => `
-                <details class="group rounded-2xl bg-stone-50 border border-zinc-200/90 p-3">
-                  <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[28px]">
+                <details class="group rounded-2xl bg-stone-50 hover:bg-stone-100/80 border border-zinc-200/90 p-3 transition-colors">
+                  <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[32px]">
                     <div class="flex items-center gap-2 min-w-0">
                       <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-golf-900 text-lime-300 shrink-0">${sit.badge}</span>
-                      <span class="text-xs font-bold text-zinc-950 truncate">${sit.title}</span>
+                      <span class="text-xs font-bold text-zinc-950 leading-snug">${sit.title}</span>
                     </div>
-                    <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-zinc-500 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
                   </summary>
-                  <p class="mt-2 pt-2 border-t border-zinc-200/80 text-xs text-zinc-700 leading-relaxed">${sit.summary}</p>
+                  <p class="mt-2.5 pt-2.5 border-t border-zinc-200/80 text-xs text-zinc-700 leading-[1.6] select-text">${sit.summary}</p>
                 </details>
               `).join('')}
             </div>
-          </div>
+          </section>
 
-          <!-- Recherche & 6 chapitres officiels -->
-          <div id="sec-rules-chapitres" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5 scroll-mt-3">
-            <div class="relative flex items-center">
-              <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
-              <input id="rules-search-input" type="text" value=""
-                oninput="handleRulesSearchInput(this.value)"
-                placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-                class="w-full min-h-[44px] rounded-2xl bg-stone-50 border border-zinc-200 pl-9 pr-4 py-2.5 text-xs font-semibold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
+          <!-- 6 chapitres officiels -->
+          <section id="sec-rules-chapitres" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3 scroll-mt-3">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+                6 chapitres — Règles et Etiquette
+              </div>
+              <span class="text-[10px] font-bold text-zinc-500">Appuyez pour lire</span>
             </div>
 
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">
-              6 chapitres — Règles & Étiquette
-            </div>
-
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               ${RULES_CHAPTERS.map(chap => {
                 const isOpen = activeChapter && activeChapter.id === chap.id;
                 return `
-                  <div id="rule-chap-${chap.id}" class="rounded-2xl border transition-all scroll-mt-3 ${isOpen ? 'bg-golf-50/50 border-golf-300' : 'bg-stone-50 border-zinc-200/90'}">
+                  <div id="rule-chap-${chap.id}" class="rounded-2xl border transition-all scroll-mt-3 ${isOpen ? 'bg-golf-50/45 border-golf-300 shadow-2xs' : 'bg-stone-50 border-zinc-200/90'}">
                     <button onclick="toggleRuleChapter('${chap.id}')"
-                      class="w-full min-h-[48px] text-left p-3 flex items-center justify-between gap-2.5">
-                      <div class="flex items-start gap-2.5 min-w-0">
-                        <span class="w-6 h-6 rounded-lg bg-zinc-950 text-lime-300 text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                      class="w-full min-h-[54px] text-left p-3.5 flex items-center justify-between gap-2.5">
+                      <div class="flex items-start gap-3 min-w-0">
+                        <span class="w-7 h-7 rounded-xl ${isOpen ? 'bg-golf-900 text-lime-300' : 'bg-zinc-950 text-lime-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                           ${chap.number}
                         </span>
                         <div class="min-w-0">
-                          <div class="text-xs font-bold text-zinc-950 leading-snug">${chap.title}</div>
-                          <div class="text-[10px] font-medium text-zinc-500 mt-0.5 leading-snug">${chap.subtitle}</div>
+                          <div class="text-xs font-extrabold text-zinc-950 leading-snug">${chap.title}</div>
+                          <div class="text-[11px] font-medium text-zinc-500 mt-0.5 leading-snug">${chap.subtitle}</div>
                         </div>
                       </div>
-                      <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-zinc-400'} text-xs shrink-0"></i>
+                      <span class="w-7 h-7 rounded-full bg-white/80 border border-zinc-200/80 flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-zinc-500'} text-[11px]"></i>
+                      </span>
                     </button>
 
                     ${isOpen ? `
-                      <div class="px-3 pb-3 pt-1 space-y-2 border-t border-golf-200/70">
+                      <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-golf-200/70">
                         ${chap.entries.map(entry => `
-                          <div class="rounded-xl bg-white p-2.5 border border-zinc-200/80 space-y-0.5">
-                            <div class="text-xs font-bold text-golf-950">${entry.topic}</div>
-                            <p class="text-xs text-zinc-700 leading-relaxed">${entry.text}</p>
-                          </div>
+                          <article class="rounded-xl bg-white p-3 border border-zinc-200/80 space-y-1">
+                            <h4 class="text-xs font-extrabold text-golf-950 leading-snug">${entry.topic}</h4>
+                            <p class="text-xs text-zinc-700 leading-[1.6] select-text">${entry.text}</p>
+                          </article>
                         `).join('')}
                       </div>
                     ` : ''}
@@ -2576,7 +2629,7 @@
                 `;
               }).join('')}
             </div>
-          </div>
+          </section>
         </div>
       `;
     }
