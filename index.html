@@ -213,7 +213,7 @@
 
   <script>
     // =========================================================================
-    // 1. DONNÉES PRACTICE (SECTEURS, CLUBS, APPROCHES & DRILLS DÉTAILLÉS)
+    // 1. DONNÉES PRACTICE (SECTEURS, CLUBS, APPROCHES, DRILLS & SÉANCES)
     // =========================================================================
     const PRACTICE_CATEGORIES = [
       {
@@ -239,77 +239,57 @@
       }
     ];
 
-    // Contenus golf universels (Check-list pré-coup & Gammes structurées 15/30/45 min)
-    const UNIVERSAL_PRE_SHOT_CHECKLIST = [
-      {
-        tag: '1. Cible',
-        title: 'Zone de sécurité',
-        text: 'Choisir une zone large (entrée ou centre de green, côté ouvert du fairway) plutôt que de viser directement un drapeau protégé.'
-      },
-      {
-        tag: '2. Alignement',
-        title: 'Face puis corps',
-        text: 'Orienter d’abord la face de club vers le repère intermédiaire à 1 m devant la balle, puis aligner pieds, hanches et épaules parallèles à gauche de cette ligne.'
-      },
-      {
-        tag: '3. Posture',
-        title: 'Équilibre & Grip',
-        text: 'Appuis stables sur la plante des pieds, buste incliné depuis les hanches et pression de grip relâchée (4–5/10) pour libérer la tête de club.'
-      },
-      {
-        tag: '4. Rythme',
-        title: 'Routine constante',
-        text: 'Un seul coup d’essai lié à la sensation recherchée, regard vers la cible, puis déclenchement fluide sans blocage au-dessus de la balle.'
-      }
-    ];
-
     const UNIVERSAL_PRACTICE_ROUTINES = [
       {
-        duration: '15 min',
-        title: 'Séance 1 — Mise en route & Contact centré',
-        objective: 'Échauffement express pré-départ pour réveiller le corps et valider le contact balle-terre.',
-        focus: 'Centrage de balle & tempo fluide',
+        duration: '25–30 min',
+        title: '1. Séance avant un départ pour un parcours',
+        objective: 'Réveiller la rotation, caler le rythme du jour et partir sur le tee n°1 en confiance sans surcharge technique.',
+        focus: 'Rotation centrée, tempo & mise en condition',
         steps: [
-          '3 min — Mobilité épaules/hanches à vide et demi-swings au wedge en rythme lent.',
-          '6 min — Petits coups contrôlés (50–70 m) en cherchant un contact balle-terre net après la balle.',
-          '4 min — Fers moyens à 80 % d’engagement : privilégier la qualité du contact et l’équilibre au finish.',
-          '2 min — 6 putts courts (1 m à 1,5 m) pour valider l’orientation de la face.'
+          'Échauffement corporel (5 min) : serviette devant vous (paumes vers l’avant), rotations centrées du haut et du bas du corps autour de la colonne sans déplacement latéral, puis swings à vide avec grip relâché (4–5/10) et finish complet tenu 2 s.',
+          'Mise en rythme aux fers (5–10 min) : fer moyen, pieds presque joints en demi-swings pour installer équilibre et tempo sans forcer des bras, puis stance normal avec quelques balles à 80 % de vitesse.',
+          'Calibrage du driver (5 min) : balles sur tee (balle face au talon avant) à 80 % de vitesse en visant uniquement un contact centré et un finish équilibré face à la cible.',
+          'Simulation de mise en jeu (3–5 min) : changer de club à chaque balle (ex. driver puis fer moyen) pour se mettre en condition de parcours.',
+          'Putting green (5–10 min) : dosage (3 balles au même rythme avec 3 amplitudes : courte, moyenne, longue) puis précision (5 balles à 3–4 longueurs du trou dans une zone d’1 longueur autour du trou).'
         ]
       },
       {
-        duration: '30 min',
-        title: 'Séance 2 — Régularité & Alignement',
-        objective: 'Stabiliser le couloir de dispersion et ancrer la routine pré-coup sur chaque balle.',
-        focus: 'Alignement & couloir cible',
+        duration: '1h15–1h30',
+        title: '2. Séance complète',
+        objective: 'Travailler l’ensemble des compartiments du jeu de manière progressive, du tempo jusqu’au putting.',
+        focus: 'Progression globale & enchaînements',
         steps: [
-          '5 min — Échauffement progressif avec baguette d’alignement au sol (pieds et ligne de jeu).',
-          '10 min — Fers moyens et longs : alterner les clubs tous les 3 coups comme sur le parcours.',
-          '10 min — Mises en jeu (bois / hybride / driver) : viser un couloir défini avec routine pré-coup complète.',
-          '5 min — 5 balles de validation consécutives sur une cible précise sans précipitation.'
+          'Bloc 1 — Échauffement et tempo (15 min) : 5 min de rotation centrée avec serviette + swings grip léger (4–5/10) et finish tenu 2 s ; 10 min de fers moyens pieds joints en demi-swings pour stabiliser la rotation.',
+          'Bloc 2 — Fers et compression balle-terre (20 min) : 10 min point bas au fer 8 avec couvre-club 2–3 longueurs derrière la balle à éviter ou tee quelques cm devant à brosser ; 10 min contrôle sur 3 balles alignées (jouer celle du milieu, lire le divot au niveau ou juste après).',
+          'Bloc 3 — Bois de parcours et Driver (20 min) : 10 min bois (balle légèrement en avant du centre / 1er tiers gauche, SW sous le talon droit, swing à 80 % en gardant le talon posé le plus longtemps possible) ; 10 min driver (tee face au talon avant, séries de 10 balles à 80 %, centre ou haut de face ; si slice : pause au sommet puis pression vers le pied avant).',
+          'Bloc 4 — Petit jeu et Bunker (20 min) : approches (analyser environnement, zone de réception et ratio vol/roule pour choisir le club ; alterner roulées pieds serrés et longs chips pieds/épaules ouverts à gauche, balle pied droit, sternum en avant) ; bunker de green (face ouverte, corps à gauche, balle légèrement à droite du sternum, pieds enfoncés, élan poignets/épaules et accélération franche à la traversée).',
+          'Bloc 5 — Putting et clôture (15 min) : 10 min en alternant les 3 amplitudes au même rythme et le cercle de tees (1 longueur de club, 5 balles à 3–4 longueurs ; réduire d’1 grip à chaque réussite et changer de trou/pente) ; 5 min au practice en changeant de club à chaque balle.'
         ]
       },
       {
-        duration: '45 min',
-        title: 'Séance 3 — Séance complète & Parcours virtuel',
-        objective: 'Enchaîner grand jeu, petit jeu et putting en conditions proches d’une vraie partie.',
-        focus: 'Alternance & prise de décision',
+        duration: '45–60 min',
+        title: '3. Séance spéciale Long Jeu',
+        objective: 'Optimiser la qualité d’impact, le point bas du swing et la régularité directionnelle du fer moyen au driver.',
+        focus: 'Point bas, anti-slice & mise en jeu',
         steps: [
-          '8 min — Mise en route progressive (mobilité, wedges puis fers moyens).',
-          '15 min — Parcours virtuel : simuler 5 trous complets (mise en jeu + attaque de green + approche si nécessaire).',
-          '12 min — Zone d’approches autour du green : alterner approches roulées et levées vers différents drapeaux.',
-          '10 min — Putting : 5 min de dosage long (8–12 m dans un cercle de 1 m) + 5 min de putts courts décisifs.'
+          'Mise en route (10 min) : rotation centrée avec serviette, puis fers moyens pieds joints en demi-swings pour verrouiller rythme et relâchement du grip (4–5/10).',
+          'Compression et maîtrise du point bas aux fers (15 min) : couvre-club derrière ou tee devant pour un contact balle-terre ; 4 hauteurs enchaînées (tee haut sans toucher, tee bas sans toucher, sol avec divot minimal, coup standard) ; niveau avancé : sensation « frappe à 7h » pour un divot net après la balle.',
+          'Correction de trajectoire / Anti-slice (10 min) : vérifier l’alignement parallèle des pieds (pas orientés à gauche), puis pause au sommet en amorçant la descente par pression vers le pied avant et chute du club par gravité plutôt que de partir des épaules.',
+          'Bois de parcours et Driver (15 min) : bois à 80 % avec SW sous le talon droit ; driver par séries à 80 % (balle talon avant), avec option station aux deux baguettes (baguette surélevée 30 cm avant sous laquelle passer, baguette au sol 10 cm après à éviter) pour l’angle remontant.',
+          'Simulation parcours (5 min) : changer de club à chaque balle (driver, bois/hybride, fer long, fer moyen) avec finish tenu 2 s.'
         ]
       },
       {
-        duration: '30 min',
-        title: 'Séance 4 — Spécial Petit Jeu & Scoring',
-        objective: 'Gagner des points autour et sur les greens en travaillant wedges, approches variées et putting.',
-        focus: 'Scoring sous 100 m & dosage',
+        duration: '45–60 min',
+        title: '4. Séance spéciale Petit Jeu',
+        objective: 'Baisser vos scores autour du green en travaillant la prise de décision, la qualité de contact et le dosage.',
+        focus: 'Lecture du lie, approches, bunker & putting',
         steps: [
-          '10 min — Wedges : 3 amplitudes identiques (hanches, 3/4, plein) à rythme constant pour calibrer ses repères de distance.',
-          '10 min — Approches variées : 5 balles roulées, 5 balles levées et 5 sorties de bunker (ou lie difficile).',
-          '5 min — Putting long (8–12 m) : privilégier la vitesse pour éliminer les 3 putts.',
-          '5 min — Putting court (1–2 m) : valider l’alignement de la face et la tête immobile après l’impact.'
+          'Règle d’or de la séance : ne jamais frapper mécaniquement ; analyser d’abord lie, zone de réception et ratio vol/roule pour choisir le bon club (putter, SW, fer moyen, hybride).',
+          'Bloc 1 — Approches roulées et Longs chips (15 min) : roulées pieds très serrés en variant les clubs (fer moyen vs wedge) pour observer la roule ; longs chips avec pieds/épaules légèrement ouverts à gauche, balle sur le pied droit et sternum nettement en avant pour un contact descendant sans gratte.',
+          'Bloc 2 — Contrôle de la hauteur de passage (10 min) : sur l’herbe, alterner balle prise proprement avec divot minuscule et coup standard pour calibrer l’interaction avec le sol.',
+          'Bloc 3 — Sorties de bunker de green (10–15 min) : vérifier les 3 clés (face ouverte, corps orienté à gauche avec balle légèrement à droite du sternum, pieds enfoncés dans le sable) et soigner l’élan poignets/épaules avec accélération franche à la traversée.',
+          'Bloc 4 — Putting : Dosage et Précision (15–20 min) : dosage (10 min : 3 balles au même rythme avec 3 amplitudes, puis rejouer depuis chaque balle vers le départ) ; précision sous pression (10 min : cercle d’1 longueur de club en tees, 5 balles à 3–4 longueurs, réduire d’1 grip dès les 5 balles dedans, en changeant de trou et de pente).'
         ]
       }
     ];
@@ -1820,49 +1800,17 @@
       scrollToTop();
     }
 
-    function renderPreShotChecklistCardHTML(cardId = 'sec-checklist') {
-      return `
-        <details id="${cardId}" class="group bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90">
-          <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[36px]">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-zinc-950 text-lime-400 flex items-center justify-center text-xs shrink-0">
-                <i class="fa-solid fa-clipboard-check"></i>
-              </div>
-              <div>
-                <div class="text-xs font-extrabold text-zinc-950">Check-list pré-coup universelle</div>
-                <div class="text-[10px] font-medium text-zinc-500">Cible • Alignement • Posture • Rythme</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 group-open:rotate-180"></i>
-          </summary>
-          <div class="mt-3 pt-3 border-t border-zinc-100 space-y-2">
-            ${UNIVERSAL_PRE_SHOT_CHECKLIST.map(item => `
-              <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-2.5 flex items-start gap-2.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
-                  ${item.tag}
-                </span>
-                <div>
-                  <div class="text-xs font-bold text-zinc-950">${item.title}</div>
-                  <p class="text-xs text-zinc-700 leading-relaxed mt-0.5">${item.text}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </details>
-      `;
-    }
-
     function renderPracticeRoutinesCardHTML() {
       return `
-        <details id="sec-gammes" class="group bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90">
+        <details id="sec-gammes" open class="group bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90">
           <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[36px]">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-golf-900 text-lime-300 flex items-center justify-center text-xs shrink-0">
                 <i class="fa-solid fa-stopwatch"></i>
               </div>
               <div>
-                <div class="text-xs font-extrabold text-zinc-950">4 séances types de practice</div>
-                <div class="text-[10px] font-medium text-zinc-500">Formats universels : 15 min • 30 min • 45 min • Scoring</div>
+                <div class="text-xs font-extrabold text-zinc-950">Séances d'entraînement</div>
+                <div class="text-[10px] font-medium text-zinc-500">Avant parcours • Complète • Long Jeu • Petit Jeu</div>
               </div>
             </div>
             <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 group-open:rotate-180"></i>
@@ -1871,11 +1819,11 @@
             ${UNIVERSAL_PRACTICE_ROUTINES.map(r => `
               <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-zinc-950">${r.title || r.objective}</span>
+                  <span class="text-xs font-extrabold text-zinc-950">${r.title}</span>
                   <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-950 text-lime-300 shrink-0">${r.duration}</span>
                 </div>
-                ${r.title ? `<p class="text-[11px] text-zinc-600 leading-snug">${r.objective}</p>` : ''}
-                <div class="text-[11px] font-bold text-golf-800">Intention : ${r.focus}</div>
+                <p class="text-[11px] text-zinc-700 leading-snug"><span class="font-bold text-zinc-950">Objectif :</span> ${r.objective}</p>
+                <div class="text-[11px] font-bold text-golf-800">Axe : ${r.focus}</div>
                 <ul class="space-y-1 pt-1 border-t border-zinc-200/70">
                   ${r.steps.map(s => `<li class="text-xs text-zinc-700 leading-relaxed">• ${s}</li>`).join('')}
                 </ul>
@@ -1897,7 +1845,7 @@
 
             <div>
               <h2 class="text-lg font-bold text-zinc-950">Practice & Technique</h2>
-              <p class="text-xs text-zinc-500">Choisissez un secteur de jeu ou une gamme structurée</p>
+              <p class="text-xs text-zinc-500">Choisissez un secteur de jeu ou une séance d'entraînement</p>
             </div>
 
             <div class="space-y-2.5">
@@ -1918,7 +1866,6 @@
               `).join('')}
             </div>
 
-            ${renderPreShotChecklistCardHTML('sec-practice-checklist')}
             ${renderPracticeRoutinesCardHTML()}
           </div>
         `;
@@ -1977,12 +1924,10 @@
           ? [
               { id: 'sec-app-types', label: '6 types' },
               { id: 'sec-app-essentiel', label: "L'essentiel" },
-              { id: 'sec-app-drill', label: 'Exercice / Drill' },
-              { id: 'sec-app-checklist', label: 'Check-list' }
+              { id: 'sec-app-drill', label: 'Exercice / Drill' }
             ]
           : [
-              { id: 'sec-app-types', label: '6 types d’approche' },
-              { id: 'sec-app-checklist', label: 'Check-list pré-coup' }
+              { id: 'sec-app-types', label: '6 types d’approche' }
             ];
 
         return `
@@ -2050,8 +1995,6 @@
                 </div>
               `}
             </div>
-
-            ${renderPreShotChecklistCardHTML('sec-app-checklist')}
           </div>
         `;
       }
@@ -2061,8 +2004,7 @@
       const drills = contentBlock ? contentBlock.drills : [];
       const detailAnchors = [
         { id: 'sec-detail-essentiel', label: "L'essentiel" },
-        { id: 'sec-detail-drills', label: `Drills (${drills.length})` },
-        { id: 'sec-detail-checklist', label: 'Check-list pré-coup' }
+        { id: 'sec-detail-drills', label: `Drills (${drills.length})` }
       ];
 
       return `
@@ -2111,8 +2053,6 @@
               `).join('')}
             </div>
           </div>
-
-          ${renderPreShotChecklistCardHTML('sec-detail-checklist')}
         </div>
       `;
     }
