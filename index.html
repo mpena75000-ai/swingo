@@ -1507,7 +1507,7 @@
         }
       } catch (e) {}
 
-      return `Secteur (${lat.toFixed(2)}°,${lon.toFixed(2)}°)`;
+      return `Secteur (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`;
     }
 
     async function fetchLiveWeather(notifyUser = false) {
@@ -1650,7 +1650,60 @@
 
       const activeNavId = (state.currentTab === 'parcours' && state.parcoursSubTab === 'rules')
         ? 'nav-rules'
-        : `nav-${state.currentTab}`;  document.querySelectorAll('.nav-btn').forEach(btn => { const isActive = btn.id === activeNavId; btn.classList.toggle('text-lime-400', isActive); btn.classList.toggle('bg-zinc-900', isActive); btn.classList.toggle('border-lime-400/25', isActive); btn.classList.toggle('text-zinc-400', !isActive); btn.classList.toggle('border-transparent', !isActive); }); renderView(state.currentTab); scrollToTop(); }  function handleMainScroll(el) { const btn = document.getElementById('scroll-top-btn'); if (!btn) return; if (el.scrollTop > 180) { btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2'); btn.classList.add('opacity-100', 'translate-y-0'); } else { btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2'); btn.classList.remove('opacity-100', 'translate-y-0'); } }  function scrollToTop() { const mainEl = document.getElementById('main-content'); if (mainEl) mainEl.scrollTop = 0; }  function renderView(tabName) { const container = document.getElementById('main-content'); if (!container) return;  if (tabName === 'home') { container.innerHTML = getHomeHTML(); } else if (tabName === 'practice') { container.innerHTML = getPracticeHTML(); } else if (tabName === 'parcours') { container.innerHTML = getParcoursHTML(); } else { container.innerHTML = getHomeHTML(); } }  // ========================================================================= // 7. VUE ACCUEIL // ========================================================================= function getHomeHTML() { const w = state.weather; const unifiedCard = buildUnifiedWeatherCard(w); const totalCourses = COURSES_DATA.length; const coursesLabel = `${totalCourses} parcours disponibles`;
+        : `nav-${state.currentTab}`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.id === activeNavId;
+        btn.classList.toggle('text-lime-400', isActive);
+        btn.classList.toggle('bg-zinc-900', isActive);
+        btn.classList.toggle('border-lime-400/25', isActive);
+        btn.classList.toggle('text-zinc-400', !isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+      });
+      renderView(state.currentTab);
+      scrollToTop();
+    }
+
+    function handleMainScroll(el) {
+      const btn = document.getElementById('scroll-top-btn');
+      if (!btn) return;
+      if (el.scrollTop > 180) {
+        btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        btn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        btn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }
+
+    function scrollToTop() {
+      const mainEl = document.getElementById('main-content');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    function renderView(tabName) {
+      const container = document.getElementById('main-content');
+      if (!container) return;
+
+      if (tabName === 'home') {
+        container.innerHTML = getHomeHTML();
+      } else if (tabName === 'practice') {
+        container.innerHTML = getPracticeHTML();
+      } else if (tabName === 'parcours') {
+        container.innerHTML = getParcoursHTML();
+      } else {
+        container.innerHTML = getHomeHTML();
+      }
+    }
+
+    // =========================================================================
+    // 7. VUE ACCUEIL
+    // =========================================================================
+    function getHomeHTML() {
+      const w = state.weather;
+      const unifiedCard = buildUnifiedWeatherCard(w);
+      const totalCourses = COURSES_DATA.length;
+      const coursesLabel = `${totalCourses} parcours disponibles`;
 
       return `
         <div class="view-fade space-y-3.5">
@@ -1966,11 +2019,730 @@
 
         return `
           <div class="view-fade space-y-3.5">
-            ${renderBreadcrumbHTML(breadcrumbItems)}${renderQuickAnchorsHTML(anchors)}
+            ${renderBreadcrumbHTML(breadcrumbItems)}
+            ${renderQuickAnchorsHTML(anchors)}
 
             <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
               <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
                 <div>
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
                   <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
-                  <p class="
+                  <p class="text-[11px] font-medium text-zinc-500 mt-0.5">
+                    ${selectedApproach ? selectedApproach.subtitle : 'Choisissez un type d’approche pour voir le détail'}
+                  </p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
+              </div>
+
+              <div id="sec-app-types" class="space-y-1.5 scroll-mt-3">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Type d'approche</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${APPROCHES_TYPES.map(t => {
+                    const active = state.approchesSelectedTypeId === t.id;
+                    return `
+                      <button onclick="selectApprocheType('${t.id}')"
+                        class="min-h-[54px] text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm' : 'bg-stone-50 text-zinc-800 border-zinc-200 hover:bg-zinc-100'}">
+                        <div class="text-xs font-bold leading-snug ${active ? 'text-lime-300' : 'text-zinc-900'}">${t.label}</div>
+                        <div class="text-[10px] mt-0.5 ${active ? 'text-zinc-300' : 'text-zinc-500'}">${t.badgeShort}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${selectedApproach ? `
+                <div id="sec-app-essentiel" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
+                  <div class="flex items-center justify-between px-0.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">L'essentiel — ${selectedApproach.label}</span>
+                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-zinc-500 hover:text-zinc-900">Changer</button>
+                  </div>
+                  ${selectedApproach.essentials.map(item => `
+                    <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
+                        ${item.badge}
+                      </span>
+                      <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div id="sec-app-drill" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
+                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
+                    <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
+                      <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                      <span>${selectedApproach.drill.title}</span>
+                    </div>
+                    <p class="text-xs text-zinc-700 leading-relaxed">${selectedApproach.drill.description}</p>
+                  </div>
+                </div>
+              ` : `
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-3.5 text-center text-xs font-semibold text-zinc-500">
+                  Sélectionnez l’un des 6 types d’approche ci-dessus pour afficher ses repères et son exercice détaillé.
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      const contentBlock = PRACTICE_CONTENT[current.id];
+      const essentials = contentBlock ? contentBlock.essentials : [];
+      const drills = contentBlock ? contentBlock.drills : [];
+      const detailAnchors = [
+        { id: 'sec-detail-essentiel', label: "L'essentiel" },
+        { id: 'sec-detail-drills', label: `Drills (${drills.length})` }
+      ];
+
+      return `
+        <div class="view-fade space-y-3.5">
+          ${renderBreadcrumbHTML([
+            { label: 'SWINGO', action: "navigateTo('home')" },
+            { label: 'Practice', action: 'backToSectors()' },
+            { label: current.group, action: 'backToClubs()' },
+            { label: current.label }
+          ])}
+
+          ${renderQuickAnchorsHTML(detailAnchors)}
+
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
+                <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
+                ${contentBlock ? `<p class="text-[11px] font-medium text-zinc-500 mt-0.5">${contentBlock.subtitle}</p>` : ''}
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
+            </div>
+
+            <div id="sec-detail-essentiel" class="space-y-2 scroll-mt-3">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">L'essentiel</div>
+              ${essentials.map(item => `
+                <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
+                    ${item.badge}
+                  </span>
+                  <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div id="sec-detail-drills" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
+              ${drills.map(drill => `
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
+                  <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
+                    <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                    <span>${drill.title}</span>
+                  </div>
+                  <p class="text-xs text-zinc-700 leading-relaxed">${drill.description}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. VUE PARCOURS (4 ONGLETS : INFOS, STRATÉGIE, SCORE, CADDY) & RÈGLES ÉPURÉES
+    // =========================================================================
+    function selectCourseItem(courseId) {
+      state.selectedCourseId = courseId;
+      state.scoreTeeFilter = 'ALL';
+      renderView('parcours');
+    }
+
+    function setCourseDetailTab(tab) {
+      state.courseDetailTab = tab;
+      renderView('parcours');
+    }
+
+    function setScoreTeeFilter(tee) {
+      state.scoreTeeFilter = tee;
+      renderView('parcours');
+    }
+
+    function setRulesSubTab(subTab) {
+      state.rulesSubTab = subTab;
+      renderView('parcours');
+    }
+
+    function handleRulesSearchInput(val) {
+      state.rulesSearchQuery = val;
+      renderView('parcours');
+      const inputEl = document.getElementById('rules-search-input');
+      if (inputEl) {
+        inputEl.focus();
+        const len = inputEl.value.length;
+        inputEl.setSelectionRange(len, len);
+      }
+    }
+
+    function clearRulesSearch() {
+      state.rulesSearchQuery = '';
+      renderView('parcours');
+    }
+
+    function toggleRuleChapter(chapterId) {
+      state.selectedRuleChapterId = state.selectedRuleChapterId === chapterId ? null : chapterId;
+      renderView('parcours');
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function getParcoursHTML() {
+      const isRulesView = state.parcoursSubTab === 'rules';
+      const currentCourse = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
+      const breadcrumbItems = [
+        { label: 'SWINGO', action: "navigateTo('home')" }
+      ];
+      if (!isRulesView) {
+        breadcrumbItems.push({ label: 'Parcours', action: "navigateTo('parcours')" });
+        breadcrumbItems.push({ label: currentCourse.shortName });
+      } else {
+        breadcrumbItems.push({ label: 'Règles et Etiquette' });
+      }
+
+      return `
+        <div class="view-fade space-y-3.5">
+          ${renderBreadcrumbHTML(breadcrumbItems)}
+
+          ${!isRulesView ? `
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-zinc-950">Mes Parcours</h2>
+                <p class="text-xs text-zinc-500">Infos, stratégie, carte de score & caddy</p>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
+                ${COURSES_DATA.length} parcours
+              </span>
+            </div>
+            ${getCoursesSubTabHTML(currentCourse)}
+          ` : `
+            <div>
+              <h2 class="text-lg font-bold text-zinc-950">Règles et Etiquette</h2>
+              <p class="text-xs text-zinc-500">Réflexes terrain & guide officiel simplifié</p>
+            </div>
+            ${getRulesSubTabHTML()}
+          `}
+        </div>
+      `;
+    }
+
+    function getCoursesSubTabHTML(currentCourse) {
+      const hasRatings = Array.isArray(currentCourse.ratingsRows) && currentCourse.ratingsRows.length > 0;
+      const hasScore = Array.isArray(currentCourse.scoreRows) && currentCourse.scoreRows.length > 0;
+      const hasStrategies = Array.isArray(currentCourse.strategies) && currentCourse.strategies.length > 0;
+      const hasLocalRules = Array.isArray(currentCourse.localRules) && currentCourse.localRules.length > 0;
+      const hasHoles = Array.isArray(currentCourse.holes) && currentCourse.holes.length > 0;
+
+      const teeOptions = ['ALL', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange'].filter(tee => {
+        if (tee === 'ALL') return true;
+        return currentCourse.scoreHeaders.some(h => normalizeText(h).includes(normalizeText(tee)));
+      });
+
+      let filteredHeaders = currentCourse.scoreHeaders;
+      let filteredRows = currentCourse.scoreRows;
+      if (hasScore && state.scoreTeeFilter !== 'ALL') {
+        const targetNorm = normalizeText(state.scoreTeeFilter);
+        const keepIndices = [];
+        currentCourse.scoreHeaders.forEach((h, idx) => {
+          const hNorm = normalizeText(h);
+          const isTeeCol = hNorm.includes('blanc') || hNorm.includes('jaune') || hNorm.includes('bleu') || hNorm.includes('rouge') || hNorm.includes('violet') || hNorm.includes('orange');
+          if (!isTeeCol || hNorm.includes(targetNorm)) {
+            keepIndices.push(idx);
+          }
+        });
+        if (keepIndices.length > 0) {
+          filteredHeaders = keepIndices.map(i => currentCourse.scoreHeaders[i]);
+          filteredRows = currentCourse.scoreRows.map(r => keepIndices.map(i => r[i]));
+        }
+      }
+
+      const tabs = [
+        { id: 'infos', label: 'Infos' },
+        { id: 'strategie', label: 'Stratégie' },
+        { id: 'score', label: 'Score' },
+        { id: 'caddy', label: 'Caddy' }
+      ];
+
+      let tabContentHTML = '';
+
+      if (state.courseDetailTab === 'infos') {
+        tabContentHTML = `
+          <div class="space-y-3">
+            ${currentCourse.summaryLine ? `
+              <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-3 text-xs font-bold text-golf-950">
+                ${currentCourse.summaryLine}
+              </div>
+            ` : ''}
+
+            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3.5 space-y-2 text-xs text-zinc-700">
+              ${currentCourse.architect ? `<div><span class="font-extrabold text-zinc-950">Conception :</span> ${currentCourse.architect}</div>` : ''}
+              ${currentCourse.contact ? `<div><span class="font-extrabold text-zinc-950">Contact :</span> ${currentCourse.contact}</div>` : ''}
+              ${currentCourse.access ? `<div><span class="font-extrabold text-zinc-950">Accès & Horaires :</span> ${currentCourse.access}</div>` : ''}
+              ${Array.isArray(currentCourse.hours) && currentCourse.hours.length > 0 ? `
+                <div class="pt-1.5 border-t border-zinc-200/80 space-y-1">
+                  <div class="font-extrabold text-zinc-950">Horaires :</div>
+                  ${currentCourse.hours.map(h => `<div class="text-zinc-700 leading-relaxed">• ${h}</div>`).join('')}
+                </div>
+              ` : ''}
+              ${Array.isArray(currentCourse.facilities) && currentCourse.facilities.length > 0 ? `
+                <div class="pt-1.5 border-t border-zinc-200/80 space-y-1">
+                  <div class="font-extrabold text-zinc-950">Équipements & Services :</div>
+                  ${currentCourse.facilities.map(f => `<div class="text-zinc-700 leading-relaxed">• ${f}</div>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      } else if (state.courseDetailTab === 'strategie') {
+        tabContentHTML = `
+          <div class="space-y-3">
+            ${hasStrategies ? `
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">Clés stratégiques</div>
+                <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3.5 space-y-2 text-xs text-zinc-800">
+                  ${currentCourse.strategies.map(s => `<div class="leading-relaxed">• ${s}</div>`).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+                Aucune stratégie renseignée pour ce parcours pour le moment.
+              </div>
+            `}
+
+            ${hasLocalRules ? `
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-0.5">Règles locales particulières</div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-200/90 p-3.5 space-y-2 text-xs text-zinc-800">
+                  ${currentCourse.localRules.map(rule => `<div class="leading-relaxed">• ${rule}</div>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.courseDetailTab === 'score') {
+        if (!hasScore) {
+          tabContentHTML = `
+            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+              Carte de score non renseignée pour ce parcours pour le moment.
+            </div>
+          `;
+        } else {
+          tabContentHTML = `
+            <div class="space-y-3">
+              ${currentCourse.summaryLine ? `
+                <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-2.5 text-[11px] font-bold text-golf-950">
+                  ${currentCourse.summaryLine}
+                </div>
+              ` : ''}
+
+              <div class="space-y-1">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Repère de départ</div>
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  ${teeOptions.map(tee => {
+                    const active = state.scoreTeeFilter === tee;
+                    const label = tee === 'ALL' ? 'Tous repères' : tee;
+                    return `
+                      <button onclick="setScoreTeeFilter('${tee}')"
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-golf-800 text-white border-golf-800' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
+                        ${label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${hasRatings ? `
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Étalonnages (Slope & SSS)</div>
+                  <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
+                    <table class="w-full text-[11px] text-left border-collapse">
+                      <thead class="bg-zinc-100 text-zinc-800 font-extrabold">
+                        <tr>
+                          ${currentCourse.ratingsHeaders.map(h => `<th class="px-2.5 py-2 whitespace-nowrap">${h}</th>`).join('')}
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-zinc-100 bg-white">
+                        ${currentCourse.ratingsRows.map(row => `
+                          <tr>
+                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'font-semibold text-zinc-700'}">${cell}</td>`).join('')}
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Carte de score intégrale</div>
+                <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
+                  <table class="w-full text-[11px] text-left border-collapse">
+                    <thead class="bg-zinc-950 text-lime-300 font-bold">
+                      <tr>
+                        ${filteredHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100 bg-white">
+                      ${filteredRows.map(row => {
+                        const rowLabel = String(row[0] || '').toUpperCase();
+                        const isTotal = rowLabel.includes('TOTAL') || rowLabel === 'ALLER' || rowLabel === 'RETOUR';
+                        return `
+                          <tr class="${isTotal ? 'bg-golf-50 font-extrabold text-golf-950' : ''}">
+                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'text-zinc-700'}">${cell}</td>`).join('')}
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        if (!hasHoles) {
+          tabContentHTML = `
+            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+              Conseils du caddy trou par trou non renseignés pour ce parcours pour le moment.
+            </div>
+          `;
+        } else {
+          tabContentHTML = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-0.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Carnet de caddy (${currentCourse.holes.length} trous)</span>
+                <span class="text-[10px] font-bold text-zinc-500">Toucher pour ouvrir</span>
+              </div>
+              ${currentCourse.holes.map(h => `
+                <details class="group rounded-2xl bg-stone-50 hover:bg-stone-100/80 border border-zinc-200/90 p-3 transition-colors">
+                  <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[36px]">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-extrabold text-zinc-950">${h.hole}</span>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-zinc-950 text-lime-300">
+                          Par ${h.par} • Hcp ${h.hcp}
+                        </span>
+                      </div>
+                      <div class="text-[11px] font-bold text-golf-900 mt-0.5">${h.dist}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-zinc-500 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                  </summary>
+                  <p class="mt-2.5 pt-2.5 border-t border-zinc-200/80 text-xs text-zinc-800 leading-relaxed select-text">${h.note}</p>
+                </details>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+              Parcours actif (${COURSES_DATA.length})
+            </label>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-50 text-golf-900 border border-golf-200">
+              ${currentCourse.formatBadge}
+            </span>
+          </div>
+
+          <div class="relative">
+            <select id="course-select-dropdown" onchange="selectCourseItem(this.value)"
+              class="w-full min-h-[44px] appearance-none rounded-2xl bg-stone-50 border border-zinc-200 pl-3.5 pr-9 py-2.5 text-xs font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">
+              ${COURSES_DATA.map(c => `
+                <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
+                  ${c.name} (${c.formatBadge})
+                </option>
+              `).join('')}
+            </select>
+            <i class="fa-solid fa-chevron-down text-zinc-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
+          <div class="pb-2.5 border-b border-zinc-100">
+            <h3 class="text-sm font-bold text-zinc-950 leading-snug">${currentCourse.name}</h3>
+            ${currentCourse.location ? `<p class="text-[11px] text-zinc-500 mt-0.5">${currentCourse.location}</p>` : ''}
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            ${tabs.map(t => {
+              const active = state.courseDetailTab === t.id;
+              return `
+                <button onclick="setCourseDetailTab('${t.id}')"
+                  class="min-h-[44px] py-2 px-1.5 rounded-xl text-[11px] font-bold border text-center transition-all active:scale-95 ${active ? 'bg-zinc-950 text-lime-300 border-zinc-950 shadow-sm' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
+                  ${t.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${tabContentHTML}
+        </div>
+      `;
+    }
+
+    function renderRulesSearchBarHTML(qRaw) {
+      return `
+        <div class="relative flex items-center">
+          <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
+          <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
+            oninput="handleRulesSearchInput(this.value)"
+            placeholder="Rechercher une règle (drop, bunker, 3 min, 14 clubs...)"
+            class="w-full min-h-[44px] rounded-2xl bg-white border border-zinc-200/90 shadow-2xs pl-9 ${qRaw ? 'pr-9' : 'pr-4'} py-2.5 text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-golf-600" />
+          ${qRaw ? `
+            <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
+              class="absolute right-2.5 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-800 flex items-center justify-center text-[10px]">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function getRulesSubTabHTML() {
+      const qRaw = (state.rulesSearchQuery || '').trim();
+      const qNorm = normalizeText(qRaw);
+
+      if (qNorm.length > 0) {
+        const matches = [];
+        RULES_CHAPTERS.forEach(chap => {
+          chap.entries.forEach(entry => {
+            const haystack = normalizeText(`${chap.title} ${entry.topic} ${entry.text} ${entry.keywords}`);
+            if (haystack.includes(qNorm)) {
+              matches.push({
+                chapterNumber: chap.number,
+                chapterTitle: chap.title,
+                topic: entry.topic,
+                text: entry.text
+              });
+            }
+          });
+        });
+
+        return `
+          <div class="space-y-3">
+            ${renderRulesSearchBarHTML(qRaw)}
+
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100">
+                <span class="text-xs font-extrabold text-zinc-900">
+                  ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
+                </span>
+                <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-zinc-200 text-[11px] font-extrabold text-zinc-800">
+                  Effacer
+                </button>
+              </div>
+
+              ${matches.length > 0 ? `
+                <div class="space-y-2.5">
+                  ${matches.map(m => `
+                    <article class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3.5 space-y-1.5">
+                      <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-golf-50 text-golf-900 border border-golf-200/80">
+                        ${m.chapterNumber}. ${m.chapterTitle}
+                      </div>
+                      <h4 class="text-xs font-extrabold text-zinc-950 leading-snug">${m.topic}</h4>
+                      <p class="text-xs text-zinc-700 leading-[1.6] select-text">${m.text}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-4 text-center text-xs font-semibold text-zinc-500 leading-relaxed">
+                  Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      const isSituations = state.rulesSubTab === 'situations';
+      const activeChapter = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || null;
+
+      return `
+        <div class="space-y-3">
+          ${renderRulesSearchBarHTML('')}
+
+          <!-- Navigation unique et épurée (2 onglets) -->
+          <div class="grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-zinc-200/90 shadow-2xs">
+            <button onclick="setRulesSubTab('situations')"
+              class="min-h-[44px] rounded-xl text-xs font-bold transition-all active:scale-95 ${isSituations ? 'bg-zinc-950 text-lime-300 shadow-sm' : 'text-zinc-600 hover:bg-stone-100'}">
+              Situations clés (6)
+            </button>
+            <button onclick="setRulesSubTab('chapitres')"
+              class="min-h-[44px] rounded-xl text-xs font-bold transition-all active:scale-95 ${!isSituations ? 'bg-zinc-950 text-lime-300 shadow-sm' : 'text-zinc-600 hover:bg-stone-100'}">
+              6 chapitres
+            </button>
+          </div>
+
+          ${isSituations ? `
+            <div class="space-y-2">
+              ${REAL_SITUATION_RULES.map(sit => `
+                <details class="group bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-3.5 transition-colors">
+                  <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[32px]">
+                    <div class="space-y-1 min-w-0">
+                      <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-golf-900 text-lime-300">${sit.badge}</span>
+                      <div class="text-xs font-bold text-zinc-950 leading-snug">${sit.title}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-xs text-zinc-400 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                  </summary>
+                  <p class="mt-2.5 pt-2.5 border-t border-zinc-100 text-xs text-zinc-700 leading-[1.6] select-text">${sit.summary}</p>
+                </details>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${RULES_CHAPTERS.map(chap => {
+                const isOpen = activeChapter && activeChapter.id === chap.id;
+                return `
+                  <div class="bg-white rounded-2xl border transition-all shadow-2xs ${isOpen ? 'border-golf-400' : 'border-zinc-200/90'}">
+                    <button onclick="toggleRuleChapter('${chap.id}')"
+                      class="w-full min-h-[56px] text-left p-3.5 flex items-center justify-between gap-2.5">
+                      <div class="flex items-start gap-3 min-w-0">
+                        <span class="w-7 h-7 rounded-xl ${isOpen ? 'bg-golf-900 text-lime-300' : 'bg-zinc-950 text-lime-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                          ${chap.number}
+                        </span>
+                        <div class="min-w-0">
+                          <div class="text-xs font-extrabold text-zinc-950 leading-snug">${chap.title}</div>
+                          <div class="text-[11px] font-medium text-zinc-500 mt-0.5 leading-snug">${chap.subtitle}</div>
+                        </div>
+                      </div>
+                      <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-zinc-400'} text-xs shrink-0"></i>
+                    </button>
+
+                    ${isOpen ? `
+                      <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-zinc-100">
+                        ${chap.entries.map(entry => `
+                          <article class="rounded-xl bg-stone-50 p-3 border border-zinc-200/70 space-y-1">
+                            <h4 class="text-xs font-extrabold text-golf-950 leading-snug">${entry.topic}</h4>
+                            <p class="text-xs text-zinc-700 leading-[1.6] select-text">${entry.text}</p>
+                          </article>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. ICÔNES PWA & INITIALISATION
+    // =========================================================================
+    function generateAppIcons() {
+      try {
+        const renderIconDataUrl = (size, img) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0b3322';
+          ctx.fillRect(0, 0, size, size);
+          if (img) {
+            const pad = Math.round(size * 0.07);
+            const inner = size - pad * 2;
+            ctx.drawImage(img, pad, pad, inner, inner);
+          }
+          return canvas.toDataURL('image/png');
+        };
+
+        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+          <defs>
+            <linearGradient id="foxFurIcon" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fb923c" />
+              <stop offset="55%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#ea580c" />
+            </linearGradient>
+            <linearGradient id="capLimeIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bef264" />
+              <stop offset="55%" stop-color="#84cc16" />
+              <stop offset="100%" stop-color="#65a30d" />
+            </linearGradient>
+          </defs>
+          <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
+                fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
+                fill="#0b3322" />
+          <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
+          <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e4e4e7" />
+          <path d="M31 34 L36 41 L32 49 Z" fill="#9ca3af" />
+          <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
+          <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e4e4e7" />
+          <path d="M89 34 L84 41 L88 49 Z" fill="#9ca3af" />
+          <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurIcon)" />
+          <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0b3322" />
+          <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0b3322" />
+          <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0b3322" stroke-width="2" />
+          <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capLimeIcon)" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0b3322" stroke-width="2" stroke-linecap="round" />
+          <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
+          <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#d4d4d8" />
+          <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+          <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
+          <circle cx="44" cy="67" r="2.7" fill="#65a30d" />
+          <circle cx="76" cy="67" r="2.7" fill="#65a30d" />
+          <circle cx="44" cy="67" r="1.4" fill="#0b3322" />
+          <circle cx="76" cy="67" r="1.4" fill="#0b3322" />
+          <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
+          <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
+          <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0b3322" />
+          <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
+          <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0b3322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>`;
+
+        const applyIcons = (img) => {
+          const icon512 = renderIconDataUrl(512, img);
+          const icon192 = renderIconDataUrl(192, img);
+          const fav = document.getElementById('app-icon');
+          const apple = document.getElementById('apple-touch-icon');
+          if (fav) fav.href = icon192;
+          if (apple) apple.href = icon512;
+
+          const manifest = {
+            name: 'SWINGO — Ton partenaire de jeu',
+            short_name: 'SWINGO',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#0b3322',
+            theme_color: '#0b3322',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          const manifestLink = document.getElementById('app-manifest');
+          if (manifestLink) manifestLink.href = manifestUrl;
+        };
+
+        const img = new Image();
+        img.onload = () => applyIcons(img);
+        img.onerror = () => applyIcons(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      } catch (e) {}
+    }
+
+    (function initSwingo() {
+      generateAppIcons();
+      renderView('home');
+      fetchLiveWeather(false);
+    })();
+  </script>
+</body>
+</html>
