@@ -112,13 +112,13 @@
   <!-- Conteneur Principal Mobile-First -->
   <div id="app-shell" class="w-full max-w-md bg-[#faf5ee] h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-[#3d2922] flex flex-col relative overflow-hidden">
 
-    <!-- En-tête Global Chaleureux (Expresso -> Terracotta) -->
-    <header class="bg-gradient-to-r from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white px-4 py-4 shrink-0 border-b border-amber-400/35 z-10 shadow-md">
+    <!-- En-tête Global Chaleureux Compact (Expresso -> Terracotta) -->
+    <header class="bg-gradient-to-r from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white px-4 py-2.5 shrink-0 border-b border-amber-400/35 z-10 shadow-md">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-4 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
-          <!-- Badge Mascotte Le Renard du Green (64x64px) -->
-          <div class="w-16 h-16 rounded-2xl bg-[#3d241b] border-2 border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.35)] flex items-center justify-center shrink-0 overflow-hidden p-1.5 transition-transform duration-200 group-hover:scale-105">
-            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
+        <div class="flex items-center gap-3 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
+          <!-- Badge Mascotte Le Renard du Green (compact 48x48px) -->
+          <div class="w-12 h-12 rounded-2xl bg-[#3d241b] border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.3)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
+            <svg id="swingo-logo-svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
               <defs>
                 <linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
                   <stop offset="0%" stop-color="#fb923c" />
@@ -167,17 +167,17 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-2xl font-black tracking-tight leading-none text-white">SWINGO</h1>
+              <h1 class="text-xl font-black tracking-tight leading-none text-white">SWINGO</h1>
               <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/40">🦊 GOLF</span>
             </div>
-            <p class="text-xs text-amber-300 font-extrabold tracking-wider uppercase mt-1.5">TON PARTENAIRE DE JEU</p>
+            <p class="text-[10px] text-amber-300 font-extrabold tracking-wider uppercase mt-1">TON PARTENAIRE DE JEU</p>
           </div>
         </div>
       </div>
     </header>
 
     <!-- Zone de Contenu Dynamique -->
-    <main id="main-content" onscroll="handleMainScroll(this)" class="flex-1 overflow-y-auto px-4 pt-4 pb-20 space-y-4 scroll-smooth"></main>
+    <main id="main-content" onscroll="handleMainScroll(this)" class="flex-1 overflow-y-auto px-4 pt-3.5 pb-20 space-y-4 scroll-smooth"></main>
 
     <!-- Bouton Flottant Retour en Haut -->
     <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Retour en haut"
@@ -185,24 +185,24 @@
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- Navigation Inférieure Fixe Compacte (UNIQUE point d'accès : Accueil, Practice, Parcours, Règles et Etiquette) -->
+    <!-- Navigation Inférieure Fixe Compacte (Accueil, Practice, Parcours, Règles) -->
     <nav class="absolute bottom-0 inset-x-0 bg-[#2c1d18]/95 backdrop-blur-lg border-t border-[#4a291e] px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(44,29,24,0.28)]">
       <div class="max-w-lg mx-auto h-14 grid grid-cols-4 items-center gap-1">
         <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-amber-300 bg-[#4a291e] border border-amber-400/35">
           <i class="fa-solid fa-house text-sm leading-none mb-1"></i>
-          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
         </button>
         <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-bullseye text-sm leading-none mb-1"></i>
-          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
         </button>
         <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-map-location-dot text-sm leading-none mb-1"></i>
-          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
         </button>
         <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-book-open text-sm leading-none mb-1"></i>
-          <span class="text-[9px] font-bold leading-tight whitespace-nowrap truncate">Règles et Etiquette</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Règles</span>
         </button>
       </div>
     </nav>
@@ -634,11 +634,12 @@
     };
 
     // =========================================================================
-    // 2. LES 8 PARCOURS COMPLETS (DONNÉES INTÉGRALES FOURNIES)
+    // 2. LES 8 PARCOURS COMPLETS (GROUPÉS PAR RÉGION)
     // =========================================================================
     const COURSES_DATA = [
       {
         id: 'chantilly',
+        region: 'Île-de-France / Oise',
         name: 'Golf de la Forêt de Chantilly (UGOLF / Garden Golf)',
         shortName: 'Chantilly',
         formatBadge: '18 trous • Par 72',
@@ -712,6 +713,7 @@
       },
       {
         id: 'rueil',
+        region: 'Île-de-France / Oise',
         name: 'Golf Bluegreen Rueil-Malmaison',
         shortName: 'Rueil',
         formatBadge: '9 trous • Par 32 / 64',
@@ -763,6 +765,7 @@
       },
       {
         id: 'sqy-rouge',
+        region: 'Île-de-France / Oise',
         name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Rouge',
         shortName: 'SQY Rouge',
         formatBadge: '18 trous • Par 72',
@@ -837,6 +840,7 @@
       },
       {
         id: 'sqy-bleu',
+        region: 'Île-de-France / Oise',
         name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Bleu',
         shortName: 'SQY Bleu',
         formatBadge: '18 trous • Par 72',
@@ -906,6 +910,7 @@
       },
       {
         id: 'bordeaux-etangs',
+        region: 'Bordeaux & Gironde',
         name: 'Golf de Bordeaux-Lac — Les Nouveaux Étangs',
         shortName: 'Bdx Étangs',
         formatBadge: '18 trous • Par 72',
@@ -979,6 +984,7 @@
       },
       {
         id: 'bordeaux-jalle',
+        region: 'Bordeaux & Gironde',
         name: 'Golf de Bordeaux-Lac — Parcours La Jalle',
         shortName: 'Bdx Jalle',
         formatBadge: '18 trous • Par 72',
@@ -1051,6 +1057,7 @@
       },
       {
         id: 'pessac-18',
+        region: 'Bordeaux & Gironde',
         name: 'Golf Bluegreen Bordeaux-Pessac — Parcours 18 trous (Blanc-Bleu)',
         shortName: 'Pessac 18T',
         formatBadge: '18 trous • Par 72',
@@ -1126,6 +1133,7 @@
       },
       {
         id: 'pessac-9',
+        region: 'Bordeaux & Gironde',
         name: 'Golf Bluegreen Bordeaux-Pessac — Parcours 9 trous (Le Rouge)',
         shortName: 'Pessac 9T',
         formatBadge: '9 trous • Par 36',
@@ -1349,8 +1357,53 @@
     ];
 
     // =========================================================================
-    // 4. ÉTAT GLOBAL
+    // 4. PERSISTANCE LOCALSTORAGE & ÉTAT GLOBAL
     // =========================================================================
+    const STORAGE_KEYS = {
+      courseId: 'swingo_course_id',
+      courseTab: 'swingo_course_tab',
+      teeFilter: 'swingo_tee_filter',
+      lastWeather: 'swingo_last_weather'
+    };
+
+    function savePref(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+
+    function loadPref(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v !== null ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function loadCachedWeather() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.lastWeather);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.temp === 'number' && parsed.city) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function formatTimeLabel(timestamp) {
+      const d = timestamp ? new Date(timestamp) : new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}h${mm}`;
+    }
+
+    const cachedWeather = loadCachedWeather();
+    const initialCourseId = loadPref(STORAGE_KEYS.courseId, 'chantilly');
+    const validInitialCourseId = COURSES_DATA.some(c => c.id === initialCourseId) ? initialCourseId : 'chantilly';
+    const initialCourseTab = loadPref(STORAGE_KEYS.courseTab, 'infos');
+    const validInitialCourseTab = ['infos', 'strategie', 'score', 'caddy'].includes(initialCourseTab) ? initialCourseTab : 'infos';
+
     const state = {
       currentTab: 'home',
       practiceStep: 'sectors',
@@ -1358,12 +1411,18 @@
       activeRubricId: 'driver',
       approchesSelectedTypeId: null,
       parcoursSubTab: 'courses',
-      selectedCourseId: 'chantilly',
-      courseDetailTab: 'infos', // 'infos' | 'strategie' | 'score' | 'caddy'
-      scoreTeeFilter: 'ALL',
+      selectedCourseId: validInitialCourseId,
+      courseDetailTab: validInitialCourseTab, // 'infos' | 'strategie' | 'score' | 'caddy'
+      scoreTeeFilter: loadPref(STORAGE_KEYS.teeFilter, 'ALL'),
       rulesSearchQuery: '',
       selectedRuleChapterId: null,
-      weather: {
+      allRuleChaptersExpanded: false,
+      allCaddyHolesExpanded: false,
+      weather: cachedWeather ? {
+        ...cachedWeather,
+        loading: false,
+        errorMsg: cachedWeather.updatedAt ? `Cache • ${cachedWeather.updatedAt}` : ''
+      } : {
         city: 'Rueil-Malmaison',
         region: 'Île-de-France',
         temp: 16,
@@ -1374,6 +1433,7 @@
         wind: 8,
         weatherCode: 1,
         isFallback: true,
+        updatedAt: '',
         errorMsg: '',
         loading: false
       }
@@ -1645,7 +1705,7 @@
       let accentPill = 'bg-[#3f6212] text-amber-200';
       let icon = 'fa-cloud-sun';
       let title = 'Conditions tempérées — Plan de jeu';
-      let subtitle = 'Équilibre idéal pour scoré proprement';
+      let subtitle = 'Équilibre idéal pour scorer proprement';
 
       if (isRain && isCold) {
         themeBg = 'bg-sky-50';
@@ -1722,7 +1782,6 @@
 
     async function fetchLiveWeather(notifyUser = false) {
       state.weather.loading = true;
-      state.weather.errorMsg = '';
       if (state.currentTab === 'home') renderView('home');
 
       let lat = 48.8769;
@@ -1748,10 +1807,12 @@
           geoError = 'Géolocalisation non supportée';
         }
       } catch (e) {
-        lat = 48.8769;
-        lon = 2.1893;
-        cityName = 'Rueil-Malmaison';
-        isFallback = true;
+        const prev = loadCachedWeather();
+        if (prev && !prev.isFallback) {
+          lat = 48.8769;
+          lon = 2.1893;
+          cityName = prev.city;
+        }
         geoError = 'Position GPS indisponible (repli actif)';
       }
 
@@ -1767,8 +1828,9 @@
         const wind = typeof cur.wind_speed_10m === 'number' ? Math.round(cur.wind_speed_10m) : 8;
         const code = typeof cur.weather_code === 'number' ? cur.weather_code : 1;
         const mapped = mapWeatherCodeToLabel(code, temp, precipitation);
+        const updatedAt = formatTimeLabel();
 
-        state.weather = {
+        const nextWeather = {
           city: cityName,
           temp,
           condition: mapped.label,
@@ -1778,16 +1840,30 @@
           wind,
           weatherCode: code,
           isFallback,
+          updatedAt,
           errorMsg: geoError,
           loading: false
         };
+
+        state.weather = nextWeather;
+        savePref(STORAGE_KEYS.lastWeather, JSON.stringify(nextWeather));
         if (notifyUser) showToast(`Météo actualisée : ${cityName}`);
       } catch (err) {
-        state.weather.loading = false;
-        state.weather.city = cityName;
-        state.weather.isFallback = isFallback;
-        state.weather.errorMsg = 'Connexion météo indisponible';
-        if (notifyUser) showToast('Météo locale indisponible');
+        const prev = loadCachedWeather();
+        if (prev) {
+          state.weather = {
+            ...prev,
+            loading: false,
+            errorMsg: `Hors ligne • dernière météo à ${prev.updatedAt || 'inconnu'}`
+          };
+          if (notifyUser) showToast(`Hors ligne : météo de ${prev.updatedAt || 'cache'} conservée`);
+        } else {
+          state.weather.loading = false;
+          state.weather.city = cityName;
+          state.weather.isFallback = isFallback;
+          state.weather.errorMsg = 'Connexion météo indisponible';
+          if (notifyUser) showToast('Météo locale indisponible');
+        }
       }
 
       if (state.currentTab === 'home') renderView('home');
@@ -1797,9 +1873,8 @@
     // 6. NAVIGATION, FIL D'ARIANE & ANCRES RAPIDES
     // =========================================================================
     function scrollToSection(sectionId) {
-      const container = document.getElementById('main-content');
       const target = document.getElementById(sectionId);
-      if (!container || !target) return;
+      if (!target) return;
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -1909,11 +1984,14 @@
     }
 
     // =========================================================================
-    // 7. VUE ACCUEIL — 100 % DÉDIÉE À LA MÉTÉO & CONSEILS (ZÉRO ACCÈS RAPIDE)
+    // 7. VUE ACCUEIL — 100 % DÉDIÉE À LA MÉTÉO & CONSEILS
     // =========================================================================
     function getHomeHTML() {
       const w = state.weather;
       const card = buildUnifiedWeatherCard(w);
+      const statusText = w.errorMsg
+        ? w.errorMsg
+        : (w.updatedAt ? `Mis à jour à ${w.updatedAt}` : 'Conditions en direct');
 
       return `
         <div class="view-fade space-y-3.5 pb-2">
@@ -1931,7 +2009,7 @@
                       ${w.isFallback ? 'Défaut' : 'GPS'}
                     </span>
                   </div>
-                  ${w.errorMsg ? `<p class="text-[10px] font-medium text-[#8c6b5a] truncate">${w.errorMsg}</p>` : `<p class="text-[10px] font-semibold text-[#8c6b5a]">Conditions en direct</p>`}
+                  <p class="text-[10px] font-semibold text-[#8c6b5a] truncate">${statusText}</p>
                 </div>
               </div>
               <button onclick="fetchLiveWeather(true)" title="Actualiser la position et la météo" aria-label="Actualiser la position et la météo"
@@ -1944,7 +2022,7 @@
             <div class="relative overflow-hidden bg-gradient-to-br from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-13 h-13 w-[52px] h-[52px] rounded-2xl bg-white/10 border border-amber-300/30 flex items-center justify-center text-amber-300 text-2xl shrink-0">
+                  <div class="w-[52px] h-[52px] rounded-2xl bg-white/10 border border-amber-300/30 flex items-center justify-center text-amber-300 text-2xl shrink-0">
                     <i class="fa-solid ${w.icon}"></i>
                   </div>
                   <div>
@@ -1985,7 +2063,7 @@
             </div>
           </div>
 
-          <!-- Bloc Vent (compact & immédiat sans clic) -->
+          <!-- Bloc Vent -->
           ${card.windLines.length > 0 ? `
             <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
               <div class="flex items-center justify-between px-0.5">
@@ -2052,7 +2130,7 @@
     }
 
     // =========================================================================
-    // 8. VUE PRACTICE
+    // 8. VUE PRACTICE (avec navigation rapide intra-secteur)
     // =========================================================================
     function selectSector(sectorId) {
       state.selectedSectorId = sectorId;
@@ -2099,6 +2177,24 @@
       state.approchesSelectedTypeId = null;
       renderView('practice');
       scrollToTop();
+    }
+
+    function renderSectorSwitcherHTML(currentRubric) {
+      const siblings = SUB_RUBRICS_13.filter(r => r.categoryId === currentRubric.categoryId);
+      if (siblings.length < 2) return '';
+      return `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${siblings.map(s => {
+            const active = s.id === currentRubric.id;
+            return `
+              <button onclick="selectRubric('${s.id}')"
+                class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#2c1d18] text-amber-300 border-[#2c1d18] shadow-2xs' : 'bg-[#fffdf9] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
+                ${s.emoji} ${s.label}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
 
     function renderPracticeRoutinesCardHTML() {
@@ -2237,6 +2333,7 @@
         return `
           <div class="view-fade space-y-3.5">
             ${renderBreadcrumbHTML(breadcrumbItems)}
+            ${renderSectorSwitcherHTML(current)}
             ${renderQuickAnchorsHTML(anchors)}
 
             <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
@@ -2320,6 +2417,7 @@
             { label: current.label }
           ])}
 
+          ${renderSectorSwitcherHTML(current)}
           ${renderQuickAnchorsHTML(detailAnchors)}
 
           <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
@@ -2362,38 +2460,72 @@
     }
 
     // =========================================================================
-    // 9. VUE PARCOURS (4 ONGLETS : INFOS, STRATÉGIE, SCORE, CADDY) & RÈGLES
+    // 9. VUE PARCOURS (GROUPÉE, STICKY SCORE, CADDY RAPIDE) & RÈGLES FLUIDE
     // =========================================================================
     function selectCourseItem(courseId) {
       state.selectedCourseId = courseId;
       state.scoreTeeFilter = 'ALL';
+      state.allCaddyHolesExpanded = false;
+      savePref(STORAGE_KEYS.courseId, courseId);
+      savePref(STORAGE_KEYS.teeFilter, 'ALL');
       renderView('parcours');
     }
 
     function setCourseDetailTab(tab) {
       state.courseDetailTab = tab;
+      savePref(STORAGE_KEYS.courseTab, tab);
       renderView('parcours');
     }
 
     function setScoreTeeFilter(tee) {
       state.scoreTeeFilter = tee;
+      savePref(STORAGE_KEYS.teeFilter, tee);
       renderView('parcours');
+    }
+
+    function jumpToCaddyHole(index) {
+      const el = document.getElementById(`caddy-hole-${index}`);
+      if (!el) return;
+      el.open = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleAllCaddyHoles() {
+      state.allCaddyHolesExpanded = !state.allCaddyHolesExpanded;
+      const items = document.querySelectorAll('.caddy-hole-details');
+      items.forEach(d => { d.open = state.allCaddyHolesExpanded; });
+      const btn = document.getElementById('toggle-all-caddy-btn');
+      if (btn) btn.textContent = state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier';
+    }
+
+    function toggleAllRuleChapters() {
+      state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
+      const items = document.querySelectorAll('.rule-chapter-details');
+      items.forEach(d => { d.open = state.allRuleChaptersExpanded; });
+      const btn = document.getElementById('toggle-all-rules-btn');
+      if (btn) btn.textContent = state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier';
     }
 
     function handleRulesSearchInput(val) {
       state.rulesSearchQuery = val;
-      renderView('parcours');
-      const inputEl = document.getElementById('rules-search-input');
-      if (inputEl) {
-        inputEl.focus();
-        const len = inputEl.value.length;
-        inputEl.setSelectionRange(len, len);
+      const resultsEl = document.getElementById('rules-results');
+      const clearBtn = document.getElementById('rules-clear-btn');
+      const resetLink = document.getElementById('rules-reset-link');
+      if (resultsEl) {
+        resultsEl.innerHTML = renderRulesContentHTML(val);
       }
+      if (clearBtn) clearBtn.classList.toggle('hidden', !val.trim());
+      if (resetLink) resetLink.textContent = val.trim() ? 'Réinitialiser' : 'Mot-clé ou règle';
     }
 
     function clearRulesSearch() {
       state.rulesSearchQuery = '';
-      renderView('parcours');
+      const inputEl = document.getElementById('rules-search-input');
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.focus();
+      }
+      handleRulesSearchInput('');
     }
 
     function toggleRuleChapter(chapterId) {
@@ -2420,10 +2552,10 @@
         breadcrumbItems.push({ label: currentCourse.shortName });
       } else {
         if (activeChapter) {
-          breadcrumbItems.push({ label: 'Règles et Etiquette', action: "toggleRuleChapter('" + activeChapter.id + "')" });
+          breadcrumbItems.push({ label: 'Règles', action: "toggleRuleChapter('" + activeChapter.id + "')" });
           breadcrumbItems.push({ label: `Ch. ${activeChapter.number}` });
         } else {
-          breadcrumbItems.push({ label: 'Règles et Etiquette' });
+          breadcrumbItems.push({ label: 'Règles' });
         }
       }
 
@@ -2445,7 +2577,7 @@
           ` : `
             <div class="flex items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-[#2c1d18]">Règles et Etiquette ⚖️</h2>
+                <h2 class="text-lg font-bold text-[#2c1d18]">Règles et Étiquette ⚖️</h2>
                 <p class="text-xs text-[#8c6b5a]">Réflexes terrain & 6 chapitres officiels</p>
               </div>
               <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">
@@ -2590,13 +2722,13 @@
                     <table class="w-full text-[11px] text-left border-collapse">
                       <thead class="bg-[#f5e6dc] text-[#2c1d18] font-extrabold">
                         <tr>
-                          ${currentCourse.ratingsHeaders.map(h => `<th class="px-2.5 py-2 whitespace-nowrap">${h}</th>`).join('')}
+                          ${currentCourse.ratingsHeaders.map((h, idx) => `<th class="px-2.5 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#f5e6dc]' : ''}">${h}</th>`).join('')}
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
                         ${currentCourse.ratingsRows.map(row => `
                           <tr>
-                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-[#2c1d18]' : 'font-semibold text-[#4a291e]'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#fffdf9] font-extrabold text-[#2c1d18] border-r border-[#f1e7d8]' : 'font-semibold text-[#4a291e]'}">${cell}</td>`).join('')}
                           </tr>
                         `).join('')}
                       </tbody>
@@ -2611,7 +2743,7 @@
                   <table class="w-full text-[11px] text-left border-collapse">
                     <thead class="bg-[#2c1d18] text-amber-300 font-bold">
                       <tr>
-                        ${filteredHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
+                        ${filteredHeaders.map((h, idx) => `<th class="px-2 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#2c1d18]' : ''}">${h}</th>`).join('')}
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
@@ -2620,7 +2752,7 @@
                         const isTotal = rowLabel.includes('TOTAL') || rowLabel === 'ALLER' || rowLabel === 'RETOUR';
                         return `
                           <tr class="${isTotal ? 'bg-amber-50 font-extrabold text-[#7c3f2b]' : ''}">
-                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-[#2c1d18]' : 'text-[#4a291e]'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? `sticky left-0 z-10 font-extrabold text-[#2c1d18] border-r border-[#f1e7d8] ${isTotal ? 'bg-amber-50' : 'bg-[#fffdf9]'}` : 'text-[#4a291e]'}">${cell}</td>`).join('')}
                           </tr>
                         `;
                       }).join('')}
@@ -2632,7 +2764,7 @@
           `;
         }
       } else {
-        // Onglet Caddy : cartes trou par trou en accordéon
+        // Onglet Caddy : sélecteur de trou rapide + Tout déplier/replier + accordéons
         if (!hasHoles) {
           tabContentHTML = `
             <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
@@ -2641,13 +2773,29 @@
           `;
         } else {
           tabContentHTML = `
-            <div class="space-y-2">
+            <div class="space-y-2.5">
+              <!-- Barre de saut rapide par numéro de trou -->
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${currentCourse.holes.map((h, idx) => {
+                  const numLabel = h.hole.replace('Trou ', '').trim();
+                  return `
+                    <button onclick="jumpToCaddyHole(${idx})"
+                      class="min-w-[38px] h-8 px-2 rounded-xl bg-[#faf5ee] hover:bg-[#2c1d18] text-[#2c1d18] hover:text-amber-300 border border-[#e7dccb] text-[11px] font-extrabold whitespace-nowrap transition-colors active:scale-95 shrink-0">
+                      ${numLabel}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
               <div class="flex items-center justify-between px-0.5">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">Carnet de caddy (${currentCourse.holes.length} trous)</span>
-                <span class="text-[10px] font-bold text-[#8c6b5a]">Toucher pour ouvrir</span>
+                <button id="toggle-all-caddy-btn" onclick="toggleAllCaddyHoles()"
+                  class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
+                  ${state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier'}
+                </button>
               </div>
-              ${currentCourse.holes.map(h => `
-                <details class="group rounded-2xl bg-[#faf5ee] hover:bg-[#f5e6dc]/60 border border-[#e7dccb] p-3 transition-colors">
+              ${currentCourse.holes.map((h, idx) => `
+                <details id="caddy-hole-${idx}" ${state.allCaddyHolesExpanded ? 'open' : ''} class="caddy-hole-details group rounded-2xl bg-[#faf5ee] hover:bg-[#f5e6dc]/60 border border-[#e7dccb] p-3 transition-colors scroll-mt-3">
                   <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[36px]">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
@@ -2668,8 +2816,11 @@
         }
       }
 
+      const idfCourses = COURSES_DATA.filter(c => c.region === 'Île-de-France / Oise');
+      const bdxCourses = COURSES_DATA.filter(c => c.region === 'Bordeaux & Gironde');
+
       return `
-        <!-- Sélecteur unique des 8 parcours -->
+        <!-- Sélecteur groupé par région des 8 parcours -->
         <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
           <div class="flex items-center justify-between gap-2 px-0.5">
             <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
@@ -2683,11 +2834,20 @@
           <div class="relative">
             <select id="course-select-dropdown" onchange="selectCourseItem(this.value)"
               class="w-full min-h-[44px] appearance-none rounded-2xl bg-[#faf5ee] border border-[#e7dccb] pl-3.5 pr-9 py-2.5 text-xs font-bold text-[#2c1d18] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
-              ${COURSES_DATA.map(c => `
-                <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
-                  ${c.name} (${c.formatBadge})
-                </option>
-              `).join('')}
+              <optgroup label="Île-de-France / Oise">
+                ${idfCourses.map(c => `
+                  <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
+                    ${c.name} (${c.formatBadge})
+                  </option>
+                `).join('')}
+              </optgroup>
+              <optgroup label="Bordeaux & Gironde">
+                ${bdxCourses.map(c => `
+                  <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
+                    ${c.name} (${c.formatBadge})
+                  </option>
+                `).join('')}
+              </optgroup>
             </select>
             <i class="fa-solid fa-chevron-down text-[#8c6b5a] text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
@@ -2725,33 +2885,27 @@
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
               <i class="fa-solid fa-magnifying-glass mr-1 text-amber-600"></i>Recherche instantanée
             </span>
-            ${qRaw ? `
-              <button onclick="clearRulesSearch()" class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline">
-                Réinitialiser
-              </button>
-            ` : `
-              <span class="text-[10px] font-bold text-[#8c6b5a]">Mot-clé ou règle</span>
-            `}
+            <button id="rules-reset-link" onclick="${qRaw ? 'clearRulesSearch()' : ''}" class="text-[10px] font-extrabold ${qRaw ? 'text-[#7c3f2b] hover:underline' : 'text-[#8c6b5a] cursor-default'}">
+              ${qRaw ? 'Réinitialiser' : 'Mot-clé ou règle'}
+            </button>
           </div>
           <div class="relative flex items-center">
             <i class="fa-solid fa-magnifying-glass text-[#b09483] text-xs absolute left-3.5 pointer-events-none"></i>
             <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
               oninput="handleRulesSearchInput(this.value)"
               placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-              class="w-full min-h-[44px] rounded-2xl bg-[#faf5ee] border border-[#e7dccb] pl-9 ${qRaw ? 'pr-9' : 'pr-4'} py-2.5 text-xs font-semibold text-[#2c1d18] placeholder:text-[#b09483] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white" />
-            ${qRaw ? `
-              <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-                class="absolute right-2.5 w-6 h-6 rounded-full bg-[#e7dccb] hover:bg-[#d6c7b2] text-[#2c1d18] flex items-center justify-center text-[10px]">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            ` : ''}
+              class="w-full min-h-[44px] rounded-2xl bg-[#faf5ee] border border-[#e7dccb] pl-9 pr-9 py-2.5 text-xs font-semibold text-[#2c1d18] placeholder:text-[#b09483] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white" />
+            <button id="rules-clear-btn" onclick="clearRulesSearch()" aria-label="Effacer la recherche"
+              class="${qRaw ? '' : 'hidden'} absolute right-2.5 w-6 h-6 rounded-full bg-[#e7dccb] hover:bg-[#d6c7b2] text-[#2c1d18] flex items-center justify-center text-[10px]">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
         </div>
       `;
     }
 
-    function getRulesSubTabHTML() {
-      const qRaw = (state.rulesSearchQuery || '').trim();
+    function renderRulesContentHTML(rawQuery) {
+      const qRaw = (rawQuery || '').trim();
       const qNorm = normalizeText(qRaw);
 
       if (qNorm.length > 0) {
@@ -2771,211 +2925,180 @@
         });
 
         return `
-          <div class="space-y-3">
-            ${renderRulesSearchBarHTML(qRaw)}
-
-            <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#f1e7d8]">
-                <span class="text-xs font-extrabold text-[#2c1d18]">
-                  ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
-                </span>
-                <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-[#f5e6dc] hover:bg-[#e7dccb] text-[11px] font-extrabold text-[#2c1d18]">
-                  Voir les 6 thèmes
-                </button>
-              </div>
-
-              ${matches.length > 0 ? `
-                <div class="space-y-2.5">
-                  ${matches.map(m => `
-                    <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-1.5">
-                      <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 text-[#7c3f2b] border border-amber-200">
-                        ${m.chapterNumber}. ${m.chapterTitle}
-                      </div>
-                      <h4 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${m.topic}</h4>
-                      <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${m.text}</p>
-                    </article>
-                  `).join('')}
-                </div>
-              ` : `
-                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a] leading-relaxed">
-                  Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
-                </div>
-              `}
+          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#f1e7d8]">
+              <span class="text-xs font-extrabold text-[#2c1d18]">
+                ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
+              </span>
+              <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-[#f5e6dc] hover:bg-[#e7dccb] text-[11px] font-extrabold text-[#2c1d18]">
+                Voir les 6 thèmes
+              </button>
             </div>
+
+            ${matches.length > 0 ? `
+              <div class="space-y-2.5">
+                ${matches.map(m => `
+                  <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-1.5">
+                    <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 text-[#7c3f2b] border border-amber-200">
+                      ${m.chapterNumber}. ${m.chapterTitle}
+                    </div>
+                    <h4 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${m.topic}</h4>
+                    <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${m.text}</p>
+                  </article>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-5 text-center space-y-1.5">
+                <i class="fa-solid fa-circle-question text-[#b09483] text-lg"></i>
+                <p class="text-xs font-bold text-[#2c1d18]">Aucune règle ne correspond à cette recherche.</p>
+                <p class="text-[11px] text-[#8c6b5a]">Essayez : drop, bunker, orage, provisional, Stableford, WHS.</p>
+              </div>
+            `}
           </div>
         `;
       }
 
-      const activeChapter = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || null;
+      return `
+        <details id="sec-situations" class="group bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb]">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[36px]">
+            <div>
+              <h3 class="text-sm font-bold text-[#2c1d18]">En situation réelle ⚡</h3>
+              <p class="text-[11px] text-[#8c6b5a]">Les 6 réflexes terrain les plus fréquents</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-[#7c3f2b] border border-amber-200">
+                6 fiches
+              </span>
+              <i class="fa-solid fa-chevron-down text-xs text-[#b09483] transition-transform duration-200 group-open:rotate-180"></i>
+            </div>
+          </summary>
+
+          <div class="mt-3 pt-3 border-t border-[#f1e7d8] space-y-2.5">
+            ${REAL_SITUATION_RULES.map(sit => {
+              const isFree = sit.badge.toLowerCase().includes('gratuit');
+              const isPenalty = sit.badge.toLowerCase().includes('pénalité');
+              const badgeStyle = isFree
+                ? 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]'
+                : (isPenalty ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-[#f5e6dc] text-[#7c3f2b] border-[#e7dccb]');
+              return `
+                <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${sit.title}</h4>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border shrink-0 ${badgeStyle}">${sit.badge}</span>
+                  </div>
+                  <p class="text-xs text-[#4a291e] leading-[1.58]">${sit.summary}</p>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </details>
+
+        <div id="sec-chapitres" class="space-y-2.5 scroll-mt-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
+              6 Chapitres officiels
+            </h3>
+            <button id="toggle-all-rules-btn" onclick="toggleAllRuleChapters()"
+              class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
+              ${state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier'}
+            </button>
+          </div>
+          ${RULES_CHAPTERS.map(chap => {
+            const isOpen = state.allRuleChaptersExpanded || state.selectedRuleChapterId === chap.id;
+            return `
+              <details ${isOpen ? 'open' : ''} class="rule-chapter-details group bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb]">
+                <summary class="flex items-center justify-between gap-3 cursor-pointer select-none min-h-[44px]">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-[#2c1d18] text-amber-300 flex items-center justify-center font-extrabold text-sm shrink-0">
+                      ${chap.number}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-[#2c1d18] leading-snug">${chap.title}</div>
+                      <p class="text-[11px] text-[#8c6b5a] mt-0.5 line-clamp-2">${chap.subtitle}</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-chevron-down text-xs text-[#b09483] shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="mt-3 pt-3 border-t border-[#f1e7d8] space-y-2.5">
+                  ${chap.entries.map(entry => `
+                    <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-1.5">
+                      <h4 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${entry.topic}</h4>
+                      <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${entry.text}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              </details>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function getRulesSubTabHTML() {
+      const qRaw = state.rulesSearchQuery || '';
+      const qNorm = normalizeText(qRaw.trim());
+      const rulesAnchors = qNorm.length === 0 ? [
+        { id: 'sec-situations', label: 'En situation réelle (6)' },
+        { id: 'sec-chapitres', label: '6 Chapitres officiels' }
+      ] : [];
 
       return `
-        <div class="space-y-3.5">
-          ${renderRulesSearchBarHTML('')}
-
-          <section class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-2.5">
-            <div class="flex items-center justify-between gap-2 pb-1">
-              <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Format terrain ultra-court</div>
-                <h3 class="text-sm font-bold text-[#2c1d18]">Règles essentielles en situation réelle</h3>
-              </div>
-              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">6 cas clés</span>
-            </div>
-
-            <div class="space-y-2">
-              ${REAL_SITUATION_RULES.map(sit => `
-                <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1.5">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#3f6212] text-amber-200 shrink-0">${sit.badge}</span>
-                    <h4 class="text-xs font-bold text-[#2c1d18] leading-snug">${sit.title}</h4>
-                  </div>
-                  <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${sit.summary}</p>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-
-          <section class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
-            <div class="flex items-center justify-between gap-2 px-0.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
-                6 chapitres — Règles et Etiquette
-              </div>
-              <span class="text-[10px] font-bold text-[#8c6b5a]">Appuyez pour lire</span>
-            </div>
-
-            <div class="space-y-2.5">
-              ${RULES_CHAPTERS.map(chap => {
-                const isOpen = activeChapter && activeChapter.id === chap.id;
-                return `
-                  <div id="rule-chap-${chap.id}" class="rounded-2xl border transition-all scroll-mt-3 ${isOpen ? 'bg-amber-50/70 border-amber-300 shadow-2xs' : 'bg-[#faf5ee] border-[#e7dccb]'}">
-                    <button onclick="toggleRuleChapter('${chap.id}')"
-                      class="w-full min-h-[54px] text-left p-3.5 flex items-center justify-between gap-2.5">
-                      <div class="flex items-start gap-3 min-w-0">
-                        <span class="w-7 h-7 rounded-xl ${isOpen ? 'bg-[#3f6212] text-amber-200' : 'bg-[#2c1d18] text-amber-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                          ${chap.number}
-                        </span>
-                        <div class="min-w-0">
-                          <div class="text-xs font-extrabold text-[#2c1d18] leading-snug">${chap.title}</div>
-                          <div class="text-[11px] font-medium text-[#8c6b5a] mt-0.5 leading-snug">${chap.subtitle}</div>
-                        </div>
-                      </div>
-                      <span class="w-7 h-7 rounded-full bg-white/80 border border-[#e7dccb] flex items-center justify-center shrink-0">
-                        <i class="fa-solid ${isOpen ? 'fa-chevron-up text-[#7c3f2b]' : 'fa-chevron-down text-[#8c6b5a]'} text-[11px]"></i>
-                      </span>
-                    </button>
-
-                    ${isOpen ? `
-                      <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-amber-200/70">
-                        ${chap.entries.map(entry => `
-                          <article class="rounded-xl bg-[#fffdf9] p-3 border border-[#e7dccb] space-y-1">
-                            <h4 class="text-xs font-extrabold text-[#7c3f2b] leading-snug">${entry.topic}</h4>
-                            <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${entry.text}</p>
-                          </article>
-                        `).join('')}
-                      </div>
-                    ` : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
+        ${renderRulesSearchBarHTML(qRaw)}
+        ${renderQuickAnchorsHTML(rulesAnchors)}
+        <div id="rules-results" class="space-y-3.5">
+          ${renderRulesContentHTML(qRaw)}
         </div>
       `;
     }
 
     // =========================================================================
-    // 10. ICÔNES PWA & INITIALISATION
+    // 10. INITIALISATION & ICÔNES PWA (SVG UNIQUE DEPUIS LE DOM)
     // =========================================================================
     function generateAppIcons() {
-      try {
-        const renderIconDataUrl = (size, img) => {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#2c1d18';
-          ctx.fillRect(0, 0, size, size);
-          if (img) {
-            const pad = Math.round(size * 0.07);
-            const inner = size - pad * 2;
-            ctx.drawImage(img, pad, pad, inner, inner);
-          }
-          return canvas.toDataURL('image/png');
+      const svgEl = document.getElementById('swingo-logo-svg');
+      if (!svgEl) return;
+      const svgContent = svgEl.outerHTML;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#2c1d18"/>
+        <rect x="24" y="24" width="464" height="464" rx="92" fill="#3d241b" stroke="#fbbf24" stroke-width="18"/>
+        <g transform="translate(56,56) scale(3.333)">
+          ${svgEl.innerHTML}
+        </g>
+      </svg>`;
+
+      const encodedSvg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.onload = function() {
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const fav = document.getElementById('app-icon');
+        const apple = document.getElementById('apple-touch-icon');
+        if (fav) fav.href = pngDataUrl;
+        if (apple) apple.href = pngDataUrl;
+
+        const manifestObj = {
+          name: 'Swingo',
+          short_name: 'Swingo',
+          description: 'Ton partenaire de jeu golf — Météo locale, Practice, 8 Parcours & Règles',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#1f1613',
+          theme_color: '#2c1d18',
+          icons: [
+            { src: pngDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
         };
-
-        const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
-          <defs>
-            <linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stop-color="#fb923c" />
-              <stop offset="55%" stop-color="#f97316" />
-              <stop offset="100%" stop-color="#ea580c" />
-            </linearGradient>
-            <linearGradient id="capAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde68a" />
-              <stop offset="55%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#d97706" />
-            </linearGradient>
-          </defs>
-          <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z" fill="#fffdf9" stroke="#fffdf9" stroke-width="5.5" stroke-linejoin="round" />
-          <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z" fill="#2c1d18" />
-          <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
-          <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#f5e6dc" />
-          <path d="M31 34 L36 41 L32 49 Z" fill="#d6c7b2" />
-          <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
-          <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#f5e6dc" />
-          <path d="M89 34 L84 41 L88 49 Z" fill="#d6c7b2" />
-          <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurMain)" />
-          <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#2c1d18" />
-          <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#2c1d18" />
-          <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#fbbf24" stroke="#2c1d18" stroke-width="2" />
-          <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberGrad)" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
-          <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#2c1d18" stroke-width="2" stroke-linecap="round" />
-          <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#fbbf24" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
-          <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#fffdf9" />
-          <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#e7dccb" />
-          <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
-          <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
-          <circle cx="44" cy="67" r="2.7" fill="#3f6212" />
-          <circle cx="76" cy="67" r="2.7" fill="#3f6212" />
-          <circle cx="44" cy="67" r="1.4" fill="#2c1d18" />
-          <circle cx="76" cy="67" r="1.4" fill="#2c1d18" />
-          <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
-          <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
-          <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#2c1d18" />
-          <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
-          <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#2c1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>`;
-
-        const img = new Image();
-        img.onload = () => {
-          const icon192 = renderIconDataUrl(192, img);
-          const icon512 = renderIconDataUrl(512, img);
-
-          const iconLink = document.getElementById('app-icon');
-          if (iconLink) iconLink.href = icon192;
-
-          const appleLink = document.getElementById('apple-touch-icon');
-          if (appleLink) appleLink.href = icon192;
-
-          const manifest = {
-            name: 'SWINGO — Ton partenaire de jeu',
-            short_name: 'Swingo',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#2c1d18',
-            theme_color: '#2c1d18',
-            icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          const manifestLink = document.getElementById('app-manifest');
-          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-        };
-        img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
-      } catch (e) {}
+        const manifestEl = document.getElementById('app-manifest');
+        if (manifestEl) {
+          manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+      };
+      img.src = encodedSvg;
     }
 
     function initApp() {
