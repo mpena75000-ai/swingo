@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-zinc-950">
+<html lang="fr" class="h-full bg-[#1f1613]">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#042f24" />
+  <meta name="theme-color" content="#2c1d18" />
   <link id="app-icon" rel="icon" type="image/png" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="app-manifest" rel="manifest" />
@@ -40,7 +40,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #a1a1aa;
+      background: #d6c7b2;
       border-radius: 9999px;
     }
     body {
@@ -77,14 +77,29 @@
         extend: {
           colors: {
             golf: {
-              950: '#042f24',
-              900: '#064e3b',
-              800: '#065f46',
-              700: '#047857',
-              600: '#059669',
-              500: '#10b981',
-              100: '#d1fae5',
-              50: '#ecfdf5',
+              950: '#2c1d18',
+              900: '#3f6212',
+              800: '#4d7c0f',
+              700: '#65a30d',
+              600: '#84cc16',
+              500: '#d97706',
+              200: '#fde68a',
+              100: '#fef3c7',
+              50: '#fffbeb',
+            },
+            terra: {
+              950: '#2c1d18',
+              900: '#4a291e',
+              800: '#6b3625',
+              700: '#7c3f2b',
+              600: '#9a4f36',
+              100: '#f5e6dc',
+              50: '#fdf7f2'
+            },
+            lin: {
+              100: '#faf5ee',
+              200: '#f1e7d8',
+              300: '#e7dccb'
             }
           }
         }
@@ -92,70 +107,70 @@
     };
   </script>
 </head>
-<body class="h-full flex justify-center bg-zinc-950 text-zinc-900 select-none sm:py-4">
+<body class="h-full flex justify-center bg-[#1f1613] text-[#2c1d18] select-none sm:py-4">
 
   <!-- Conteneur Principal Mobile-First -->
-  <div id="app-shell" class="w-full max-w-md bg-stone-100 h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-zinc-800 flex flex-col relative overflow-hidden">
+  <div id="app-shell" class="w-full max-w-md bg-[#faf5ee] h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-[#3d2922] flex flex-col relative overflow-hidden">
 
-    <!-- En-tête Global Sportif -->
-    <header class="bg-gradient-to-r from-zinc-950 via-[#07261a] to-golf-900 text-white px-4 py-4 shrink-0 border-b border-lime-400/25 z-10 shadow-md">
+    <!-- En-tête Global Chaleureux (Expresso -> Terracotta) -->
+    <header class="bg-gradient-to-r from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white px-4 py-4 shrink-0 border-b border-amber-400/35 z-10 shadow-md">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-4 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
           <!-- Badge Mascotte Le Renard du Green (64x64px) -->
-          <div class="w-16 h-16 rounded-2xl bg-[#0b3322] border-2 border-[#a3e635] shadow-[0_0_24px_rgba(163,230,53,0.35)] flex items-center justify-center shrink-0 overflow-hidden p-1.5 transition-transform duration-200 group-hover:scale-105">
-            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
+          <div class="w-16 h-16 rounded-2xl bg-[#3d241b] border-2 border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.35)] flex items-center justify-center shrink-0 overflow-hidden p-1.5 transition-transform duration-200 group-hover:scale-105">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
               <defs>
                 <linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
                   <stop offset="0%" stop-color="#fb923c" />
                   <stop offset="55%" stop-color="#f97316" />
                   <stop offset="100%" stop-color="#ea580c" />
                 </linearGradient>
-                <linearGradient id="capLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#bef264" />
-                  <stop offset="55%" stop-color="#84cc16" />
-                  <stop offset="100%" stop-color="#65a30d" />
+                <linearGradient id="capAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="55%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
                 </linearGradient>
               </defs>
               <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
-                    fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+                    fill="#fffdf9" stroke="#fffdf9" stroke-width="5.5" stroke-linejoin="round" />
               <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
-                    fill="#0b3322" />
+                    fill="#2c1d18" />
               <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
-              <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e4e4e7" />
-              <path d="M31 34 L36 41 L32 49 Z" fill="#9ca3af" />
+              <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#f5e6dc" />
+              <path d="M31 34 L36 41 L32 49 Z" fill="#d6c7b2" />
               <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
-              <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e4e4e7" />
-              <path d="M89 34 L84 41 L88 49 Z" fill="#9ca3af" />
+              <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#f5e6dc" />
+              <path d="M89 34 L84 41 L88 49 Z" fill="#d6c7b2" />
               <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurMain)" />
-              <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0b3322" />
-              <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0b3322" />
-              <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0b3322" stroke-width="2" />
-              <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capLimeGrad)" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
-              <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0b3322" stroke-width="2" stroke-linecap="round" />
-              <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
-              <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
-              <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#d4d4d8" />
-              <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
-              <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
-              <circle cx="44" cy="67" r="2.7" fill="#65a30d" />
-              <circle cx="76" cy="67" r="2.7" fill="#65a30d" />
-              <circle cx="44" cy="67" r="1.4" fill="#0b3322" />
-              <circle cx="76" cy="67" r="1.4" fill="#0b3322" />
+              <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#2c1d18" />
+              <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#2c1d18" />
+              <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#fbbf24" stroke="#2c1d18" stroke-width="2" />
+              <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberGrad)" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#2c1d18" stroke-width="2" stroke-linecap="round" />
+              <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#fbbf24" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#fffdf9" />
+              <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#e7dccb" />
+              <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
+              <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
+              <circle cx="44" cy="67" r="2.7" fill="#3f6212" />
+              <circle cx="76" cy="67" r="2.7" fill="#3f6212" />
+              <circle cx="44" cy="67" r="1.4" fill="#2c1d18" />
+              <circle cx="76" cy="67" r="1.4" fill="#2c1d18" />
               <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
               <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
-              <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0b3322" />
+              <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#2c1d18" />
               <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
-              <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0b3322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#2c1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-2xl font-black tracking-tight leading-none text-white">SWINGO</h1>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-lime-400/15 text-lime-300 border border-lime-400/35">GOLF</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/40">🦊 GOLF</span>
             </div>
-            <p class="text-xs text-[#a3e635] font-extrabold tracking-wider uppercase mt-1.5">TON PARTENAIRE DE JEU</p>
+            <p class="text-xs text-amber-300 font-extrabold tracking-wider uppercase mt-1.5">TON PARTENAIRE DE JEU</p>
           </div>
         </div>
       </div>
@@ -166,26 +181,26 @@
 
     <!-- Bouton Flottant Retour en Haut -->
     <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Retour en haut"
-      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-16 right-4 z-30 w-9 h-9 rounded-full bg-zinc-950/90 text-lime-400 border border-lime-400/35 shadow-lg flex items-center justify-center text-xs active:scale-95">
+      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-16 right-4 z-30 w-9 h-9 rounded-full bg-[#2c1d18]/95 text-amber-300 border border-amber-400/40 shadow-lg flex items-center justify-center text-xs active:scale-95">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
     <!-- Navigation Inférieure Fixe Compacte (4 onglets : Accueil, Practice, Parcours, Règles et Etiquette) -->
-    <nav class="absolute bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.25)]">
+    <nav class="absolute bottom-0 inset-x-0 bg-[#2c1d18]/95 backdrop-blur-lg border-t border-[#4a291e] px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(44,29,24,0.28)]">
       <div class="max-w-lg mx-auto h-14 grid grid-cols-4 items-center gap-1">
-        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-lime-400 bg-zinc-900 border border-lime-400/25">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-amber-300 bg-[#4a291e] border border-amber-400/35">
           <i class="fa-solid fa-house text-sm leading-none mb-1"></i>
           <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
         </button>
-        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-bullseye text-sm leading-none mb-1"></i>
           <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
         </button>
-        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-map-location-dot text-sm leading-none mb-1"></i>
           <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
         </button>
-        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-zinc-400 hover:text-zinc-200 border border-transparent">
+        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
           <i class="fa-solid fa-book-open text-sm leading-none mb-1"></i>
           <span class="text-[9px] font-bold leading-tight whitespace-nowrap truncate">Règles et Etiquette</span>
         </button>
@@ -193,8 +208,8 @@
     </nav>
 
     <!-- Toast / Notification non bloquante -->
-    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-zinc-950 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-lime-400/30 flex items-center gap-2 z-50 whitespace-nowrap">
-      <i class="fa-solid fa-circle-check text-lime-400"></i>
+    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-[#2c1d18] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-amber-400/40 flex items-center gap-2 z-50 whitespace-nowrap">
+      <i class="fa-solid fa-circle-check text-amber-400"></i>
       <span id="toast-msg">Action effectuée</span>
     </div>
 
@@ -210,6 +225,7 @@
         title: 'Grand Jeu',
         description: 'Mises en jeu & longs coups',
         icon: 'fa-golf-ball-tee',
+        emoji: '🏌️',
         rubricIds: ['driver', 'bois-hybrides', 'fers-longs', 'fers-moyens']
       },
       {
@@ -217,6 +233,7 @@
         title: 'Petit Jeu',
         description: 'Approches, wedges & putting',
         icon: 'fa-flag-checkered',
+        emoji: '⛳',
         rubricIds: ['wedges', 'approches', 'putting']
       },
       {
@@ -224,6 +241,7 @@
         title: 'Situations & Corrections',
         description: 'Trajectoires, contacts, bunkers & pentes',
         icon: 'fa-sliders',
+        emoji: '🛠️',
         rubricIds: ['slice', 'grattes-tops', 'bunkers', 'lies-difficiles']
       }
     ];
@@ -323,17 +341,17 @@
     ];
 
     const SUB_RUBRICS_13 = [
-      { id: 'driver', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Driver', club: 'Mise sur tee' },
-      { id: 'bois-hybrides', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Bois et Hybrides', club: 'Bois & Rescues' },
-      { id: 'fers-longs', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 et 5' },
-      { id: 'fers-moyens', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Moyens', club: 'Fers 6, 7, 8 et 9' },
-      { id: 'wedges', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Wedges', club: 'PW, GW, SW, LW' },
-      { id: 'approches', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Approches', club: '6 types d’approche' },
-      { id: 'putting', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Putting', club: 'Green & dosage' },
-      { id: 'slice', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Slice', club: 'Trajectoire' },
-      { id: 'grattes-tops', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Grattes et Tops', club: 'Point bas (Low Point)' },
-      { id: 'bunkers', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Bunkers', club: 'Green & Fairway' },
-      { id: 'lies-difficiles', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Lies Difficiles', club: 'Pentes & rough épais' }
+      { id: 'driver', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Driver', club: 'Mise sur tee', emoji: '🚀' },
+      { id: 'bois-hybrides', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Bois et Hybrides', club: 'Bois & Rescues', emoji: '🌲' },
+      { id: 'fers-longs', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 et 5', emoji: '⚡' },
+      { id: 'fers-moyens', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Moyens', club: 'Fers 6, 7, 8 et 9', emoji: '🎯' },
+      { id: 'wedges', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Wedges', club: 'PW, GW, SW, LW', emoji: '📐' },
+      { id: 'approches', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Approches', club: '6 types d’approche', emoji: '⛳' },
+      { id: 'putting', categoryId: 'petit-jeu', group: 'Petit Jeu', label: 'Putting', club: 'Green & dosage', emoji: '🕳️' },
+      { id: 'slice', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Slice', club: 'Trajectoire', emoji: '↪️' },
+      { id: 'grattes-tops', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Grattes et Tops', club: 'Point bas (Low Point)', emoji: '🔨' },
+      { id: 'bunkers', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Bunkers', club: 'Green & Fairway', emoji: '🏖️' },
+      { id: 'lies-difficiles', categoryId: 'situations-corrections', group: 'Situations & Corrections', label: 'Lies Difficiles', club: 'Pentes & rough épais', emoji: '⛰️' }
     ];
 
     const APPROCHES_TYPES = [
@@ -1396,7 +1414,7 @@
 
       if (isThunder) {
         return {
-          title: 'Alerte Orage — Arrêt du jeu immédiat',
+          title: '⛈️ Alerte Orage — Arrêt du jeu immédiat',
           icon: 'fa-bolt',
           color: 'text-rose-950 bg-rose-50 border-rose-300',
           pillColor: 'bg-rose-900 text-white',
@@ -1412,7 +1430,7 @@
 
       if (isRain && isCold) {
         return {
-          title: 'Pluie & Froid (< 10 °C) — Surclassement & grip au sec',
+          title: '🌧️ Pluie & Froid (< 10 °C) — Surclassement & grip au sec',
           icon: 'fa-cloud-rain',
           color: 'text-sky-950 bg-sky-50 border-sky-300',
           pillColor: 'bg-sky-900 text-white',
@@ -1429,7 +1447,7 @@
 
       if (isRain) {
         return {
-          title: 'Pluie & Herbe humide — Carry prioritaire & contrôle',
+          title: '🌦️ Pluie & Herbe humide — Carry prioritaire & contrôle',
           icon: 'fa-cloud-rain',
           color: 'text-sky-950 bg-sky-50 border-sky-300',
           pillColor: 'bg-sky-800 text-white',
@@ -1446,7 +1464,7 @@
 
       if (isCold) {
         return {
-          title: 'Temps Froid (< 10 °C) — Distance réduite & rebonds fermes',
+          title: '❄️ Temps Froid (< 10 °C) — Distance réduite & rebonds fermes',
           icon: 'fa-snowflake',
           color: 'text-indigo-950 bg-indigo-50 border-indigo-300',
           pillColor: 'bg-indigo-900 text-white',
@@ -1463,10 +1481,10 @@
 
       if (isHot) {
         return {
-          title: 'Chaleur & Sol sec (≥ 23 °C) — Roule accrue & hydratation',
+          title: '☀️ Chaleur & Sol sec (≥ 23 °C) — Roule accrue & hydratation',
           icon: 'fa-sun',
           color: 'text-amber-950 bg-amber-50 border-amber-300',
-          pillColor: 'bg-amber-800 text-white',
+          pillColor: 'bg-amber-700 text-white',
           quick: [
             { tag: 'Clubs', text: '-0,5 à -1 club (air chaud + roule importante)' },
             { tag: 'Stratégie', text: 'Faire tomber avant le drapeau • Hydratation' }
@@ -1593,19 +1611,19 @@
     function renderQuickAnchorsHTML(anchors) {
       if (!Array.isArray(anchors) || anchors.length < 2) return '';
       return `
-        <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-2 border border-zinc-200/90 shadow-2xs space-y-1.5">
+        <div class="bg-[#fffdf9]/95 backdrop-blur-xs rounded-2xl p-2 border border-[#e7dccb] shadow-2xs space-y-1.5">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
-              <i class="fa-solid fa-list-ul mr-1 text-golf-700"></i>Sommaire rapide
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
+              <i class="fa-solid fa-list-ul mr-1 text-amber-600"></i>Sommaire rapide
             </span>
-            <button onclick="scrollToTop()" class="text-[10px] font-extrabold text-golf-800 hover:underline px-1.5 py-0.5">
+            <button onclick="scrollToTop()" class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
               Haut ↑
             </button>
           </div>
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${anchors.map(a => `
               <button onclick="scrollToSection('${a.id}')"
-                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-zinc-950 text-zinc-800 hover:text-lime-300 border border-zinc-200/80 text-[11px] font-bold whitespace-nowrap transition-colors active:scale-95">
+                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-[#faf5ee] hover:bg-[#2c1d18] text-[#2c1d18] hover:text-amber-300 border border-[#e7dccb] text-[11px] font-bold whitespace-nowrap transition-colors active:scale-95">
                 ${a.label}
               </button>
             `).join('')}
@@ -1617,14 +1635,14 @@
     function renderBreadcrumbHTML(items) {
       if (!Array.isArray(items) || items.length <= 1) return '';
       return `
-        <nav aria-label="Fil d'Ariane" class="bg-white rounded-2xl px-3 py-2 border border-zinc-200/90 shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <nav aria-label="Fil d'Ariane" class="bg-[#fffdf9] rounded-2xl px-3 py-2 border border-[#e7dccb] shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar">
           ${items.map((item, idx) => {
             const isLast = idx === items.length - 1;
-            const sep = idx > 0 ? `<i class="fa-solid fa-chevron-right text-[9px] text-zinc-400 shrink-0 mx-0.5"></i>` : '';
+            const sep = idx > 0 ? `<i class="fa-solid fa-chevron-right text-[9px] text-[#b09483] shrink-0 mx-0.5"></i>` : '';
             if (isLast || !item.action) {
-              return `${sep}<span class="text-[11px] font-extrabold text-golf-900 bg-golf-50 border border-golf-200/80 px-2.5 py-1 rounded-xl whitespace-nowrap shrink-0">${item.label}</span>`;
+              return `${sep}<span class="text-[11px] font-extrabold text-[#7c3f2b] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-xl whitespace-nowrap shrink-0">${item.label}</span>`;
             }
-            return `${sep}<button onclick="${item.action}" class="min-h-[32px] text-[11px] font-bold text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 px-2 py-1 rounded-xl whitespace-nowrap shrink-0 transition-colors active:scale-95">${item.label}</button>`;
+            return `${sep}<button onclick="${item.action}" class="min-h-[32px] text-[11px] font-bold text-[#6b4d3e] hover:text-[#2c1d18] hover:bg-[#f5e6dc] px-2 py-1 rounded-xl whitespace-nowrap shrink-0 transition-colors active:scale-95">${item.label}</button>`;
           }).join('')}
         </nav>
       `;
@@ -1653,10 +1671,10 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.id === activeNavId;
-        btn.classList.toggle('text-lime-400', isActive);
-        btn.classList.toggle('bg-zinc-900', isActive);
-        btn.classList.toggle('border-lime-400/25', isActive);
-        btn.classList.toggle('text-zinc-400', !isActive);
+        btn.classList.toggle('text-amber-300', isActive);
+        btn.classList.toggle('bg-[#4a291e]', isActive);
+        btn.classList.toggle('border-amber-400/35', isActive);
+        btn.classList.toggle('text-[#e7dccb]/70', !isActive);
         btn.classList.toggle('border-transparent', !isActive);
       });
       renderView(state.currentTab);
@@ -1696,7 +1714,7 @@
     }
 
     // =========================================================================
-    // 7. VUE ACCUEIL
+    // 7. VUE ACCUEIL (AVEC ILLUSTRATION SVG CHALEUREUSE)
     // =========================================================================
     function getHomeHTML() {
       const w = state.weather;
@@ -1706,44 +1724,70 @@
 
       return `
         <div class="view-fade space-y-3.5">
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
+          <!-- Vignette illustrée chaleureuse -->
+          <div class="rounded-3xl overflow-hidden shadow-sm border border-[#e7dccb] bg-gradient-to-br from-[#f5e6dc] via-[#fdf7f2] to-[#fef3c7] relative">
+            <svg viewBox="0 0 400 108" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration Fairway au soleil couchant">
+              <defs>
+                <linearGradient id="skyWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="55%" stop-color="#fdba74" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="108" fill="url(#skyWarm)" />
+              <circle cx="315" cy="36" r="24" fill="#fffbeb" opacity="0.88" />
+              <path d="M0 78 Q90 48 190 72 T400 62 L400 108 L0 108 Z" fill="#65a30d" opacity="0.65" />
+              <path d="M0 86 Q120 62 240 84 T400 72 L400 108 L0 108 Z" fill="#4d7c0f" />
+              <path d="M235 88 Q295 75 340 86 Q315 96 250 96 Z" fill="#a3e635" opacity="0.55" />
+              <line x1="298" y1="84" x2="298" y2="42" stroke="#2c1d18" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="298,42 322,49 298,56" fill="#dc2626" />
+              <circle cx="298" cy="85" r="3" fill="#2c1d18" />
+              <circle cx="255" cy="91" r="2.8" fill="#ffffff" stroke="#d6c7b2" stroke-width="0.8" />
+            </svg>
+            <div class="px-4 py-2.5 flex items-center justify-between bg-[#fffdf9]/90 border-t border-[#e7dccb]">
+              <span class="text-xs font-extrabold text-[#2c1d18]">Belle journée pour golfer ! ⛳</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#7c3f2b] border border-amber-200">🌤️ Ready</span>
+            </div>
+          </div>
+
+          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-7 h-7 rounded-xl ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-golf-50 text-golf-800 border border-golf-200'} flex items-center justify-center shrink-0">
+                <span class="w-7 h-7 rounded-xl ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-location-dot text-xs"></i>
                 </span>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-sm font-extrabold text-zinc-950 truncate">${w.city}</span>
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-lime-100 text-golf-950 border border-lime-300'}">
+                    <span class="text-sm font-extrabold text-[#2c1d18] truncate">${w.city}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
                       ${w.isFallback ? 'Ville par défaut' : 'Géolocalisée'}
                     </span>
                   </div>
-                  ${w.errorMsg ? `<p class="text-[10px] font-medium text-zinc-500 truncate">${w.errorMsg}</p>` : ''}
+                  ${w.errorMsg ? `<p class="text-[10px] font-medium text-[#8c6b5a] truncate">${w.errorMsg}</p>` : ''}
                 </div>
               </div>
               <button onclick="fetchLiveWeather(true)" title="Actualiser la position et la météo" aria-label="Actualiser la position et la météo"
-                class="min-h-[40px] px-3 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-800 hover:text-lime-400 flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95 shrink-0">
-                <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-golf-700' : ''}"></i>
+                class="min-h-[40px] px-3 rounded-xl bg-[#f5e6dc] hover:bg-[#2c1d18] text-[#7c3f2b] hover:text-amber-300 flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95 shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-amber-600' : ''}"></i>
                 <span>Actualiser</span>
               </button>
             </div>
 
-            <div class="flex items-center justify-between bg-gradient-to-r from-zinc-950 to-golf-900 text-white rounded-2xl p-3.5">
+            <div class="flex items-center justify-between bg-gradient-to-r from-[#2c1d18] to-[#7c3f2b] text-white rounded-2xl p-3.5">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-lime-300 text-lg">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-amber-300/25 flex items-center justify-center text-amber-300 text-lg">
                   <i class="fa-solid ${w.icon}"></i>
                 </div>
                 <div>
                   <div class="text-2xl font-bold leading-none font-display">${w.temp}°C</div>
-                  <div class="text-xs font-medium text-emerald-100/85 mt-1">${w.condition}</div>
+                  <div class="text-xs font-medium text-amber-100/90 mt-1">${w.condition}</div>
                 </div>
               </div>
               <div class="text-right space-y-1">
-                <div class="text-xs font-bold text-lime-300">
+                <div class="text-xs font-bold text-amber-200">
                   <i class="fa-solid fa-droplet mr-1 text-sky-300"></i> ${w.precipitation} mm
                 </div>
-                <div class="text-[11px] font-medium text-zinc-300">
+                <div class="text-[11px] font-medium text-[#f5e6dc]/85">
                   Humidité ${w.humidity}%
                 </div>
               </div>
@@ -1761,7 +1805,7 @@
                       <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md shrink-0 ${unifiedCard.pillColor}">
                         ${item.tag}
                       </span>
-                      <span class="font-semibold text-zinc-800 leading-snug">${item.text}</span>
+                      <span class="font-semibold text-[#2c1d18] leading-snug">${item.text}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -1772,14 +1816,14 @@
                   </summary>
                   <div class="mt-1.5 space-y-1.5 pt-1.5 border-t border-black/10">
                     ${unifiedCard.details.map(line => `
-                      <p class="bg-white/85 rounded-xl p-2 text-[11px] leading-relaxed text-zinc-700">${line}</p>
+                      <p class="bg-white/85 rounded-xl p-2 text-[11px] leading-relaxed text-[#4a291e]">${line}</p>
                     `).join('')}
                   </div>
                 </details>
               </div>
             ` : `
-              <div class="rounded-2xl px-3.5 py-2.5 bg-golf-50 border border-golf-200 flex items-center gap-2 text-xs font-bold text-golf-950">
-                <i class="fa-solid fa-circle-check text-golf-600"></i>
+              <div class="rounded-2xl px-3.5 py-2.5 bg-[#f7fee7] border border-[#d9f99d] flex items-center gap-2 text-xs font-bold text-[#3f6212]">
+                <span>✅</span>
                 <span>Conditions tempérées idéales — Distances standard</span>
               </div>
             `}
@@ -1787,48 +1831,48 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Accès rapides</h2>
-              <span class="text-[11px] font-bold text-golf-800">${coursesLabel}</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#8c6b5a]">Accès rapides</h2>
+              <span class="text-[11px] font-bold text-[#3f6212]">${coursesLabel}</span>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
-              <button onclick="navigateTo('practice')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+              <button onclick="navigateTo('practice')" class="w-full text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
-                    <i class="fa-solid fa-bullseye"></i>
+                  <div class="w-11 h-11 rounded-2xl bg-[#2c1d18] text-amber-300 flex items-center justify-center text-lg shrink-0">
+                    🎯
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-zinc-950">Practice & Technique</div>
-                    <p class="text-xs text-zinc-500">Grand jeu, petit jeu & situations</p>
+                    <div class="text-sm font-bold text-[#2c1d18]">Practice & Technique</div>
+                    <p class="text-xs text-[#8c6b5a]">Grand jeu, petit jeu & situations</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+                <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
               </button>
 
-              <button onclick="navigateTo('parcours')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+              <button onclick="navigateTo('parcours')" class="w-full text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-golf-900 text-lime-300 flex items-center justify-center text-base shrink-0">
-                    <i class="fa-solid fa-map-location-dot"></i>
+                  <div class="w-11 h-11 rounded-2xl bg-[#3f6212] text-amber-200 flex items-center justify-center text-lg shrink-0">
+                    🗺️
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-zinc-950">Mes Parcours</div>
-                    <p class="text-xs text-zinc-500">${coursesLabel} • Cartes & stratégie</p>
+                    <div class="text-sm font-bold text-[#2c1d18]">Mes Parcours</div>
+                    <p class="text-xs text-[#8c6b5a]">${coursesLabel} • Cartes & stratégie</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+                <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
               </button>
 
-              <button onclick="navigateTo('rules')" class="w-full text-left bg-white hover:bg-golf-50/50 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+              <button onclick="navigateTo('rules')" class="w-full text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl bg-zinc-900 text-lime-300 flex items-center justify-center text-base shrink-0">
-                    <i class="fa-solid fa-book-open"></i>
+                  <div class="w-11 h-11 rounded-2xl bg-[#7c3f2b] text-amber-200 flex items-center justify-center text-lg shrink-0">
+                    ⚖️
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-zinc-950">Règles et Etiquette</div>
-                    <p class="text-xs text-zinc-500">Situations terrain & 6 chapitres officiels</p>
+                    <div class="text-sm font-bold text-[#2c1d18]">Règles et Etiquette</div>
+                    <p class="text-xs text-[#8c6b5a]">Situations terrain & 6 chapitres officiels</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+                <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
               </button>
             </div>
           </div>
@@ -1888,30 +1932,30 @@
 
     function renderPracticeRoutinesCardHTML() {
       return `
-        <details id="sec-gammes" open class="group bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90">
+        <details id="sec-gammes" open class="group bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb]">
           <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[36px]">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-golf-900 text-lime-300 flex items-center justify-center text-xs shrink-0">
-                <i class="fa-solid fa-stopwatch"></i>
+              <div class="w-9 h-9 rounded-xl bg-[#3f6212] text-amber-200 flex items-center justify-center text-sm shrink-0">
+                📋
               </div>
               <div>
-                <div class="text-xs font-extrabold text-zinc-950">Séances d'entraînement</div>
-                <div class="text-[10px] font-medium text-zinc-500">Avant parcours • Complète • Long Jeu • Petit Jeu</div>
+                <div class="text-xs font-extrabold text-[#2c1d18]">Séances d'entraînement</div>
+                <div class="text-[10px] font-medium text-[#8c6b5a]">Avant parcours • Complète • Long Jeu • Petit Jeu</div>
               </div>
             </div>
-            <i class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 group-open:rotate-180"></i>
+            <i class="fa-solid fa-chevron-down text-xs text-[#b09483] transition-transform duration-200 group-open:rotate-180"></i>
           </summary>
-          <div class="mt-3 pt-3 border-t border-zinc-100 space-y-2.5">
+          <div class="mt-3 pt-3 border-t border-[#f1e7d8] space-y-2.5">
             ${UNIVERSAL_PRACTICE_ROUTINES.map(r => `
-              <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5">
+              <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-zinc-950">${r.title}</span>
-                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-950 text-lime-300 shrink-0">${r.duration}</span>
+                  <span class="text-xs font-extrabold text-[#2c1d18]">${r.title}</span>
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">${r.duration}</span>
                 </div>
-                <p class="text-[11px] text-zinc-700 leading-snug"><span class="font-bold text-zinc-950">Objectif :</span> ${r.objective}</p>
-                <div class="text-[11px] font-bold text-golf-800">Axe : ${r.focus}</div>
-                <ul class="space-y-1 pt-1 border-t border-zinc-200/70">
-                  ${r.steps.map(s => `<li class="text-xs text-zinc-700 leading-relaxed">• ${s}</li>`).join('')}
+                <p class="text-[11px] text-[#4a291e] leading-snug"><span class="font-bold text-[#2c1d18]">Objectif :</span> ${r.objective}</p>
+                <div class="text-[11px] font-bold text-[#3f6212]">Axe : ${r.focus}</div>
+                <ul class="space-y-1 pt-1 border-t border-[#e7dccb]/70">
+                  ${r.steps.map(s => `<li class="text-xs text-[#4a291e] leading-relaxed">• ${s}</li>`).join('')}
                 </ul>
               </div>
             `).join('')}
@@ -1930,24 +1974,24 @@
             ])}
 
             <div>
-              <h2 class="text-lg font-bold text-zinc-950">Practice & Technique</h2>
-              <p class="text-xs text-zinc-500">Choisissez un secteur de jeu ou une séance d'entraînement</p>
+              <h2 class="text-lg font-bold text-[#2c1d18]">Practice & Technique 🏌️</h2>
+              <p class="text-xs text-[#8c6b5a]">Choisissez un secteur de jeu ou une séance d'entraînement</p>
             </div>
 
             <div class="space-y-2.5">
               ${PRACTICE_CATEGORIES.map(cat => `
                 <button onclick="selectSector('${cat.id}')"
-                  class="w-full min-h-[64px] text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
+                  class="w-full min-h-[64px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-lime-400 flex items-center justify-center text-base shrink-0">
-                      <i class="fa-solid ${cat.icon}"></i>
+                    <div class="w-12 h-12 rounded-2xl bg-[#2c1d18] text-amber-300 flex items-center justify-center text-xl shrink-0">
+                      ${cat.emoji}
                     </div>
                     <div>
-                      <div class="text-sm font-bold text-zinc-950">${cat.title}</div>
-                      <p class="text-xs text-zinc-500 mt-0.5">${cat.description}</p>
+                      <div class="text-sm font-bold text-[#2c1d18]">${cat.title}</div>
+                      <p class="text-xs text-[#8c6b5a] mt-0.5">${cat.description}</p>
                     </div>
                   </div>
-                  <i class="fa-solid fa-chevron-right text-zinc-400 text-xs shrink-0"></i>
+                  <i class="fa-solid fa-chevron-right text-[#b09483] text-xs shrink-0"></i>
                 </button>
               `).join('')}
             </div>
@@ -1970,19 +2014,22 @@
             ])}
 
             <div>
-              <h2 class="text-lg font-bold text-zinc-950">${sector.title}</h2>
-              <p class="text-xs text-zinc-500">${sector.description}</p>
+              <h2 class="text-lg font-bold text-[#2c1d18]">${sector.emoji} ${sector.title}</h2>
+              <p class="text-xs text-[#8c6b5a]">${sector.description}</p>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
               ${sectorRubrics.map(r => `
                 <button onclick="selectRubric('${r.id}')"
-                  class="w-full min-h-[56px] text-left bg-white hover:bg-golf-50/60 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-zinc-200/90 flex items-center justify-between gap-3">
-                  <div>
-                    <div class="text-sm font-bold text-zinc-950">${r.label}</div>
-                    <div class="text-[11px] font-semibold text-zinc-500 mt-0.5">${r.club}</div>
+                  class="w-full min-h-[56px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-lg">${r.emoji}</span>
+                    <div>
+                      <div class="text-sm font-bold text-[#2c1d18]">${r.label}</div>
+                      <div class="text-[11px] font-semibold text-[#8c6b5a] mt-0.5">${r.club}</div>
+                    </div>
                   </div>
-                  <i class="fa-solid fa-chevron-right text-zinc-400 text-xs"></i>
+                  <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
                 </button>
               `).join('')}
             </div>
@@ -2021,28 +2068,28 @@
             ${renderBreadcrumbHTML(breadcrumbItems)}
             ${renderQuickAnchorsHTML(anchors)}
 
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
-              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
+            <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
+              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#f1e7d8]">
                 <div>
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
-                  <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
-                  <p class="text-[11px] font-medium text-zinc-500 mt-0.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">${current.group}</div>
+                  <h3 class="text-base font-bold text-[#2c1d18]">${current.emoji} ${current.label}</h3>
+                  <p class="text-[11px] font-medium text-[#8c6b5a] mt-0.5">
                     ${selectedApproach ? selectedApproach.subtitle : 'Choisissez un type d’approche pour voir le détail'}
                   </p>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-amber-50 text-[#7c3f2b] border border-amber-200 shrink-0">${current.club}</span>
               </div>
 
               <div id="sec-app-types" class="space-y-1.5 scroll-mt-3">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Type d'approche</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Type d'approche</div>
                 <div class="grid grid-cols-2 gap-2">
                   ${APPROCHES_TYPES.map(t => {
                     const active = state.approchesSelectedTypeId === t.id;
                     return `
                       <button onclick="selectApprocheType('${t.id}')"
-                        class="min-h-[54px] text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm' : 'bg-stone-50 text-zinc-800 border-zinc-200 hover:bg-zinc-100'}">
-                        <div class="text-xs font-bold leading-snug ${active ? 'text-lime-300' : 'text-zinc-900'}">${t.label}</div>
-                        <div class="text-[10px] mt-0.5 ${active ? 'text-zinc-300' : 'text-zinc-500'}">${t.badgeShort}</div>
+                        class="min-h-[54px] text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-[#2c1d18] text-white border-[#2c1d18] shadow-sm' : 'bg-[#faf5ee] text-[#2c1d18] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
+                        <div class="text-xs font-bold leading-snug ${active ? 'text-amber-300' : 'text-[#2c1d18]'}">${t.label}</div>
+                        <div class="text-[10px] mt-0.5 ${active ? 'text-[#f5e6dc]' : 'text-[#8c6b5a]'}">${t.badgeShort}</div>
                       </button>
                     `;
                   }).join('')}
@@ -2050,33 +2097,33 @@
               </div>
 
               ${selectedApproach ? `
-                <div id="sec-app-essentiel" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
+                <div id="sec-app-essentiel" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
                   <div class="flex items-center justify-between px-0.5">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">L'essentiel — ${selectedApproach.label}</span>
-                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-zinc-500 hover:text-zinc-900">Changer</button>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212]">L'essentiel — ${selectedApproach.label}</span>
+                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-[#8c6b5a] hover:text-[#2c1d18]">Changer</button>
                   </div>
                   ${selectedApproach.essentials.map(item => `
-                    <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
+                    <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 flex items-start gap-2.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#2c1d18] text-amber-300 shrink-0 mt-0.5">
                         ${item.badge}
                       </span>
-                      <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
+                      <p class="text-xs font-semibold text-[#2c1d18] leading-relaxed">${item.text}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <div id="sec-app-drill" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
-                  <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
-                    <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
-                      <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                <div id="sec-app-drill" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Exercice / Drill détaillé</div>
+                  <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1">
+                    <div class="text-xs font-bold text-[#2c1d18] flex items-center gap-1.5">
+                      <i class="fa-solid fa-dumbbell text-[11px] text-amber-600"></i>
                       <span>${selectedApproach.drill.title}</span>
                     </div>
-                    <p class="text-xs text-zinc-700 leading-relaxed">${selectedApproach.drill.description}</p>
+                    <p class="text-xs text-[#4a291e] leading-relaxed">${selectedApproach.drill.description}</p>
                   </div>
                 </div>
               ` : `
-                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-3.5 text-center text-xs font-semibold text-zinc-500">
+                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 text-center text-xs font-semibold text-[#8c6b5a]">
                   Sélectionnez l’un des 6 types d’approche ci-dessus pour afficher ses repères et son exercice détaillé.
                 </div>
               `}
@@ -2104,37 +2151,37 @@
 
           ${renderQuickAnchorsHTML(detailAnchors)}
 
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
-            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-100">
+          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#f1e7d8]">
               <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-700">${current.group}</div>
-                <h3 class="text-base font-bold text-zinc-950">${current.label}</h3>
-                ${contentBlock ? `<p class="text-[11px] font-medium text-zinc-500 mt-0.5">${contentBlock.subtitle}</p>` : ''}
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">${current.group}</div>
+                <h3 class="text-base font-bold text-[#2c1d18]">${current.emoji} ${current.label}</h3>
+                ${contentBlock ? `<p class="text-[11px] font-medium text-[#8c6b5a] mt-0.5">${contentBlock.subtitle}</p>` : ''}
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-golf-50 text-golf-900 border border-golf-200 shrink-0">${current.club}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-amber-50 text-[#7c3f2b] border border-amber-200 shrink-0">${current.club}</span>
             </div>
 
             <div id="sec-detail-essentiel" class="space-y-2 scroll-mt-3">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">L'essentiel</div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] px-0.5">L'essentiel</div>
               ${essentials.map(item => `
-                <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3 flex items-start gap-2.5">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-zinc-950 text-lime-300 shrink-0 mt-0.5">
+                <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 flex items-start gap-2.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#2c1d18] text-amber-300 shrink-0 mt-0.5">
                     ${item.badge}
                   </span>
-                  <p class="text-xs font-semibold text-zinc-800 leading-relaxed">${item.text}</p>
+                  <p class="text-xs font-semibold text-[#2c1d18] leading-relaxed">${item.text}</p>
                 </div>
               `).join('')}
             </div>
 
-            <div id="sec-detail-drills" class="space-y-2 pt-1 border-t border-zinc-100 scroll-mt-3">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 px-0.5">Exercice / Drill détaillé</div>
+            <div id="sec-detail-drills" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Exercice / Drill détaillé</div>
               ${drills.map(drill => `
-                <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1">
-                  <div class="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
-                    <i class="fa-solid fa-dumbbell text-[11px] text-golf-700"></i>
+                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1">
+                  <div class="text-xs font-bold text-[#2c1d18] flex items-center gap-1.5">
+                    <i class="fa-solid fa-dumbbell text-[11px] text-amber-600"></i>
                     <span>${drill.title}</span>
                   </div>
-                  <p class="text-xs text-zinc-700 leading-relaxed">${drill.description}</p>
+                  <p class="text-xs text-[#4a291e] leading-relaxed">${drill.description}</p>
                 </div>
               `).join('')}
             </div>
@@ -2216,10 +2263,10 @@
           ${!isRulesView ? `
             <div class="flex items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-zinc-950">Mes Parcours</h2>
-                <p class="text-xs text-zinc-500">Infos, stratégie, carte de score & caddy</p>
+                <h2 class="text-lg font-bold text-[#2c1d18]">Mes Parcours 🗺️</h2>
+                <p class="text-xs text-[#8c6b5a]">Infos, stratégie, carte de score & caddy</p>
               </div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">
                 ${COURSES_DATA.length} parcours
               </span>
             </div>
@@ -2227,10 +2274,10 @@
           ` : `
             <div class="flex items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-zinc-950">Règles et Etiquette</h2>
-                <p class="text-xs text-zinc-500">Réflexes terrain & 6 chapitres officiels</p>
+                <h2 class="text-lg font-bold text-[#2c1d18]">Règles et Etiquette ⚖️</h2>
+                <p class="text-xs text-[#8c6b5a]">Réflexes terrain & 6 chapitres officiels</p>
               </div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">
                 6 chapitres
               </span>
             </div>
@@ -2283,25 +2330,25 @@
         tabContentHTML = `
           <div class="space-y-3">
             ${currentCourse.summaryLine ? `
-              <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-3 text-xs font-bold text-golf-950">
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-[#7c3f2b]">
                 ${currentCourse.summaryLine}
               </div>
             ` : ''}
 
-            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3.5 space-y-2 text-xs text-zinc-700">
-              ${currentCourse.architect ? `<div><span class="font-extrabold text-zinc-950">Conception :</span> ${currentCourse.architect}</div>` : ''}
-              ${currentCourse.contact ? `<div><span class="font-extrabold text-zinc-950">Contact :</span> ${currentCourse.contact}</div>` : ''}
-              ${currentCourse.access ? `<div><span class="font-extrabold text-zinc-950">Accès & Horaires :</span> ${currentCourse.access}</div>` : ''}
+            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-2 text-xs text-[#4a291e]">
+              ${currentCourse.architect ? `<div><span class="font-extrabold text-[#2c1d18]">Conception :</span> ${currentCourse.architect}</div>` : ''}
+              ${currentCourse.contact ? `<div><span class="font-extrabold text-[#2c1d18]">Contact :</span> ${currentCourse.contact}</div>` : ''}
+              ${currentCourse.access ? `<div><span class="font-extrabold text-[#2c1d18]">Accès & Horaires :</span> ${currentCourse.access}</div>` : ''}
               ${Array.isArray(currentCourse.hours) && currentCourse.hours.length > 0 ? `
-                <div class="pt-1.5 border-t border-zinc-200/80 space-y-1">
-                  <div class="font-extrabold text-zinc-950">Horaires :</div>
-                  ${currentCourse.hours.map(h => `<div class="text-zinc-700 leading-relaxed">• ${h}</div>`).join('')}
+                <div class="pt-1.5 border-t border-[#e7dccb] space-y-1">
+                  <div class="font-extrabold text-[#2c1d18]">Horaires :</div>
+                  ${currentCourse.hours.map(h => `<div class="text-[#4a291e] leading-relaxed">• ${h}</div>`).join('')}
                 </div>
               ` : ''}
               ${Array.isArray(currentCourse.facilities) && currentCourse.facilities.length > 0 ? `
-                <div class="pt-1.5 border-t border-zinc-200/80 space-y-1">
-                  <div class="font-extrabold text-zinc-950">Équipements & Services :</div>
-                  ${currentCourse.facilities.map(f => `<div class="text-zinc-700 leading-relaxed">• ${f}</div>`).join('')}
+                <div class="pt-1.5 border-t border-[#e7dccb] space-y-1">
+                  <div class="font-extrabold text-[#2c1d18]">Équipements & Services :</div>
+                  ${currentCourse.facilities.map(f => `<div class="text-[#4a291e] leading-relaxed">• ${f}</div>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -2312,13 +2359,13 @@
           <div class="space-y-3">
             ${hasStrategies ? `
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800 px-0.5">Clés stratégiques</div>
-                <div class="rounded-2xl bg-golf-50/75 border border-golf-200/80 p-3.5 space-y-2 text-xs text-zinc-800">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] px-0.5">Clés stratégiques</div>
+                <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3.5 space-y-2 text-xs text-[#2c1d18]">
                   ${currentCourse.strategies.map(s => `<div class="leading-relaxed">• ${s}</div>`).join('')}
                 </div>
               </div>
             ` : `
-              <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+              <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
                 Aucune stratégie renseignée pour ce parcours pour le moment.
               </div>
             `}
@@ -2326,7 +2373,7 @@
             ${hasLocalRules ? `
               <div class="space-y-1.5">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-0.5">Règles locales particulières</div>
-                <div class="rounded-2xl bg-amber-50 border border-amber-200/90 p-3.5 space-y-2 text-xs text-zinc-800">
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-2 text-xs text-[#2c1d18]">
                   ${currentCourse.localRules.map(rule => `<div class="leading-relaxed">• ${rule}</div>`).join('')}
                 </div>
               </div>
@@ -2336,7 +2383,7 @@
       } else if (state.courseDetailTab === 'score') {
         if (!hasScore) {
           tabContentHTML = `
-            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
               Carte de score non renseignée pour ce parcours pour le moment.
             </div>
           `;
@@ -2344,20 +2391,20 @@
           tabContentHTML = `
             <div class="space-y-3">
               ${currentCourse.summaryLine ? `
-                <div class="rounded-2xl bg-golf-50 border border-golf-200/80 p-2.5 text-[11px] font-bold text-golf-950">
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] font-bold text-[#7c3f2b]">
                   ${currentCourse.summaryLine}
                 </div>
               ` : ''}
 
               <div class="space-y-1">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Repère de départ</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Repère de départ</div>
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   ${teeOptions.map(tee => {
                     const active = state.scoreTeeFilter === tee;
                     const label = tee === 'ALL' ? 'Tous repères' : tee;
                     return `
                       <button onclick="setScoreTeeFilter('${tee}')"
-                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-golf-800 text-white border-golf-800' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#3f6212] text-white border-[#3f6212]' : 'bg-[#faf5ee] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
                         ${label}
                       </button>
                     `;
@@ -2367,18 +2414,18 @@
 
               ${hasRatings ? `
                 <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Étalonnages (Slope & SSS)</div>
-                  <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Étalonnages (Slope & SSS)</div>
+                  <div class="overflow-x-auto rounded-2xl border border-[#e7dccb]">
                     <table class="w-full text-[11px] text-left border-collapse">
-                      <thead class="bg-zinc-100 text-zinc-800 font-extrabold">
+                      <thead class="bg-[#f5e6dc] text-[#2c1d18] font-extrabold">
                         <tr>
                           ${currentCourse.ratingsHeaders.map(h => `<th class="px-2.5 py-2 whitespace-nowrap">${h}</th>`).join('')}
                         </tr>
                       </thead>
-                      <tbody class="divide-y divide-zinc-100 bg-white">
+                      <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
                         ${currentCourse.ratingsRows.map(row => `
                           <tr>
-                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'font-semibold text-zinc-700'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-[#2c1d18]' : 'font-semibold text-[#4a291e]'}">${cell}</td>`).join('')}
                           </tr>
                         `).join('')}
                       </tbody>
@@ -2388,21 +2435,21 @@
               ` : ''}
 
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 px-0.5">Carte de score intégrale</div>
-                <div class="overflow-x-auto rounded-2xl border border-zinc-200/90">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Carte de score intégrale</div>
+                <div class="overflow-x-auto rounded-2xl border border-[#e7dccb]">
                   <table class="w-full text-[11px] text-left border-collapse">
-                    <thead class="bg-zinc-950 text-lime-300 font-bold">
+                    <thead class="bg-[#2c1d18] text-amber-300 font-bold">
                       <tr>
                         ${filteredHeaders.map(h => `<th class="px-2 py-2 whitespace-nowrap">${h}</th>`).join('')}
                       </tr>
                     </thead>
-                    <tbody class="divide-y divide-zinc-100 bg-white">
+                    <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
                       ${filteredRows.map(row => {
                         const rowLabel = String(row[0] || '').toUpperCase();
                         const isTotal = rowLabel.includes('TOTAL') || rowLabel === 'ALLER' || rowLabel === 'RETOUR';
                         return `
-                          <tr class="${isTotal ? 'bg-golf-50 font-extrabold text-golf-950' : ''}">
-                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-zinc-950' : 'text-zinc-700'}">${cell}</td>`).join('')}
+                          <tr class="${isTotal ? 'bg-amber-50 font-extrabold text-[#7c3f2b]' : ''}">
+                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-extrabold text-[#2c1d18]' : 'text-[#4a291e]'}">${cell}</td>`).join('')}
                           </tr>
                         `;
                       }).join('')}
@@ -2417,7 +2464,7 @@
         // Onglet Caddy : cartes trou par trou en accordéon
         if (!hasHoles) {
           tabContentHTML = `
-            <div class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-4 text-center text-xs font-semibold text-zinc-500">
+            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
               Conseils du caddy trou par trou non renseignés pour ce parcours pour le moment.
             </div>
           `;
@@ -2425,24 +2472,24 @@
           tabContentHTML = `
             <div class="space-y-2">
               <div class="flex items-center justify-between px-0.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Carnet de caddy (${currentCourse.holes.length} trous)</span>
-                <span class="text-[10px] font-bold text-zinc-500">Toucher pour ouvrir</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">Carnet de caddy (${currentCourse.holes.length} trous)</span>
+                <span class="text-[10px] font-bold text-[#8c6b5a]">Toucher pour ouvrir</span>
               </div>
               ${currentCourse.holes.map(h => `
-                <details class="group rounded-2xl bg-stone-50 hover:bg-stone-100/80 border border-zinc-200/90 p-3 transition-colors">
+                <details class="group rounded-2xl bg-[#faf5ee] hover:bg-[#f5e6dc]/60 border border-[#e7dccb] p-3 transition-colors">
                   <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[36px]">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-extrabold text-zinc-950">${h.hole}</span>
-                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-zinc-950 text-lime-300">
+                        <span class="text-xs font-extrabold text-[#2c1d18]">${h.hole}</span>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2c1d18] text-amber-300">
                           Par ${h.par} • Hcp ${h.hcp}
                         </span>
                       </div>
-                      <div class="text-[11px] font-bold text-golf-900 mt-0.5">${h.dist}</div>
+                      <div class="text-[11px] font-bold text-[#3f6212] mt-0.5">${h.dist}</div>
                     </div>
-                    <i class="fa-solid fa-chevron-down text-[10px] text-zinc-500 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-[#8c6b5a] shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
                   </summary>
-                  <p class="mt-2.5 pt-2.5 border-t border-zinc-200/80 text-xs text-zinc-800 leading-relaxed select-text">${h.note}</p>
+                  <p class="mt-2.5 pt-2.5 border-t border-[#e7dccb] text-xs text-[#4a291e] leading-relaxed select-text">${h.note}</p>
                 </details>
               `).join('')}
             </div>
@@ -2452,34 +2499,34 @@
 
       return `
         <!-- Sélecteur unique des 8 parcours -->
-        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
+        <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
           <div class="flex items-center justify-between gap-2 px-0.5">
-            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+            <label for="course-select-dropdown" class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
               Parcours actif (${COURSES_DATA.length})
             </label>
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-golf-50 text-golf-900 border border-golf-200">
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-[#7c3f2b] border border-amber-200">
               ${currentCourse.formatBadge}
             </span>
           </div>
 
           <div class="relative">
             <select id="course-select-dropdown" onchange="selectCourseItem(this.value)"
-              class="w-full min-h-[44px] appearance-none rounded-2xl bg-stone-50 border border-zinc-200 pl-3.5 pr-9 py-2.5 text-xs font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white">
+              class="w-full min-h-[44px] appearance-none rounded-2xl bg-[#faf5ee] border border-[#e7dccb] pl-3.5 pr-9 py-2.5 text-xs font-bold text-[#2c1d18] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
               ${COURSES_DATA.map(c => `
                 <option value="${c.id}" ${c.id === currentCourse.id ? 'selected' : ''}>
                   ${c.name} (${c.formatBadge})
                 </option>
               `).join('')}
             </select>
-            <i class="fa-solid fa-chevron-down text-zinc-500 text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i class="fa-solid fa-chevron-down text-[#8c6b5a] text-xs absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
         </div>
 
         <!-- Fiche du parcours sélectionné -->
-        <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3.5">
-          <div class="pb-2.5 border-b border-zinc-100">
-            <h3 class="text-sm font-bold text-zinc-950 leading-snug">${currentCourse.name}</h3>
-            ${currentCourse.location ? `<p class="text-[11px] text-zinc-500 mt-0.5">${currentCourse.location}</p>` : ''}
+        <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
+          <div class="pb-2.5 border-b border-[#f1e7d8]">
+            <h3 class="text-sm font-bold text-[#2c1d18] leading-snug">${currentCourse.name}</h3>
+            ${currentCourse.location ? `<p class="text-[11px] text-[#8c6b5a] mt-0.5">${currentCourse.location}</p>` : ''}
           </div>
 
           <!-- 4 onglets simples : Infos, Stratégie, Score, Caddy -->
@@ -2488,7 +2535,7 @@
               const active = state.courseDetailTab === t.id;
               return `
                 <button onclick="setCourseDetailTab('${t.id}')"
-                  class="min-h-[44px] py-2 px-1.5 rounded-xl text-[11px] font-bold border text-center transition-all active:scale-95 ${active ? 'bg-zinc-950 text-lime-300 border-zinc-950 shadow-sm' : 'bg-stone-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100'}">
+                  class="min-h-[44px] py-2 px-1.5 rounded-xl text-[11px] font-bold border text-center transition-all active:scale-95 ${active ? 'bg-[#2c1d18] text-amber-300 border-[#2c1d18] shadow-sm' : 'bg-[#faf5ee] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
                   ${t.label}
                 </button>
               `;
@@ -2502,28 +2549,28 @@
 
     function renderRulesSearchBarHTML(qRaw) {
       return `
-        <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
+        <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
           <div class="flex items-center justify-between px-0.5">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
-              <i class="fa-solid fa-magnifying-glass mr-1 text-golf-700"></i>Recherche instantanée
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
+              <i class="fa-solid fa-magnifying-glass mr-1 text-amber-600"></i>Recherche instantanée
             </span>
             ${qRaw ? `
-              <button onclick="clearRulesSearch()" class="text-[10px] font-extrabold text-golf-800 hover:underline">
+              <button onclick="clearRulesSearch()" class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline">
                 Réinitialiser
               </button>
             ` : `
-              <span class="text-[10px] font-bold text-zinc-400">Mot-clé ou règle</span>
+              <span class="text-[10px] font-bold text-[#8c6b5a]">Mot-clé ou règle</span>
             `}
           </div>
           <div class="relative flex items-center">
-            <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 pointer-events-none"></i>
+            <i class="fa-solid fa-magnifying-glass text-[#b09483] text-xs absolute left-3.5 pointer-events-none"></i>
             <input id="rules-search-input" type="text" value="${qRaw.replace(/"/g, '&quot;')}"
               oninput="handleRulesSearchInput(this.value)"
               placeholder="Rechercher : drop, 3 min, bunker, 14 clubs..."
-              class="w-full min-h-[44px] rounded-2xl bg-stone-50 border border-zinc-200 pl-9 ${qRaw ? 'pr-9' : 'pr-4'} py-2.5 text-xs font-semibold text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-golf-600 focus:bg-white" />
+              class="w-full min-h-[44px] rounded-2xl bg-[#faf5ee] border border-[#e7dccb] pl-9 ${qRaw ? 'pr-9' : 'pr-4'} py-2.5 text-xs font-semibold text-[#2c1d18] placeholder:text-[#b09483] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white" />
             ${qRaw ? `
               <button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-                class="absolute right-2.5 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-zinc-800 flex items-center justify-center text-[10px]">
+                class="absolute right-2.5 w-6 h-6 rounded-full bg-[#e7dccb] hover:bg-[#d6c7b2] text-[#2c1d18] flex items-center justify-center text-[10px]">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             ` : ''}
@@ -2556,12 +2603,12 @@
           <div class="space-y-3">
             ${renderRulesSearchBarHTML(qRaw)}
 
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100">
-                <span class="text-xs font-extrabold text-zinc-900">
+            <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#f1e7d8]">
+                <span class="text-xs font-extrabold text-[#2c1d18]">
                   ${matches.length} résultat${matches.length > 1 ? 's' : ''} pour « ${qRaw} »
                 </span>
-                <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-zinc-200 text-[11px] font-extrabold text-zinc-800">
+                <button onclick="clearRulesSearch()" class="min-h-[32px] px-2.5 py-1 rounded-xl bg-[#f5e6dc] hover:bg-[#e7dccb] text-[11px] font-extrabold text-[#2c1d18]">
                   Voir les 6 thèmes
                 </button>
               </div>
@@ -2569,17 +2616,17 @@
               ${matches.length > 0 ? `
                 <div class="space-y-2.5">
                   ${matches.map(m => `
-                    <article class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3.5 space-y-1.5">
-                      <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-golf-50 text-golf-900 border border-golf-200/80">
+                    <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-1.5">
+                      <div class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 text-[#7c3f2b] border border-amber-200">
                         ${m.chapterNumber}. ${m.chapterTitle}
                       </div>
-                      <h4 class="text-xs font-extrabold text-zinc-950 leading-snug">${m.topic}</h4>
-                      <p class="text-xs text-zinc-700 leading-[1.6] select-text">${m.text}</p>
+                      <h4 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${m.topic}</h4>
+                      <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${m.text}</p>
                     </article>
                   `).join('')}
                 </div>
               ` : `
-                <div class="rounded-2xl bg-stone-50 border border-zinc-200/80 p-4 text-center text-xs font-semibold text-zinc-500 leading-relaxed">
+                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a] leading-relaxed">
                   Aucune règle trouvée pour « ${qRaw} ». Essayez un autre mot clé (ex. <em>drop</em>, <em>bunker</em>, <em>provisoire</em>, <em>whs</em>).
                 </div>
               `}
@@ -2594,63 +2641,63 @@
         <div class="space-y-3.5">
           ${renderRulesSearchBarHTML('')}
 
-          <section class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-2.5">
+          <section class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-2.5">
             <div class="flex items-center justify-between gap-2 pb-1">
               <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">Format terrain ultra-court</div>
-                <h3 class="text-sm font-bold text-zinc-950">Règles essentielles en situation réelle</h3>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Format terrain ultra-court</div>
+                <h3 class="text-sm font-bold text-[#2c1d18]">Règles essentielles en situation réelle</h3>
               </div>
-              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-zinc-950 text-lime-300 shrink-0">6 cas clés</span>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">6 cas clés</span>
             </div>
 
             <div class="space-y-2">
               ${REAL_SITUATION_RULES.map(sit => `
-                <article class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5">
+                <article class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1.5">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-golf-900 text-lime-300 shrink-0">${sit.badge}</span>
-                    <h4 class="text-xs font-bold text-zinc-950 leading-snug">${sit.title}</h4>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#3f6212] text-amber-200 shrink-0">${sit.badge}</span>
+                    <h4 class="text-xs font-bold text-[#2c1d18] leading-snug">${sit.title}</h4>
                   </div>
-                  <p class="text-xs text-zinc-700 leading-[1.6] select-text">${sit.summary}</p>
+                  <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${sit.summary}</p>
                 </article>
               `).join('')}
             </div>
           </section>
 
-          <section class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
+          <section class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
             <div class="flex items-center justify-between gap-2 px-0.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
                 6 chapitres — Règles et Etiquette
               </div>
-              <span class="text-[10px] font-bold text-zinc-500">Appuyez pour lire</span>
+              <span class="text-[10px] font-bold text-[#8c6b5a]">Appuyez pour lire</span>
             </div>
 
             <div class="space-y-2.5">
               ${RULES_CHAPTERS.map(chap => {
                 const isOpen = activeChapter && activeChapter.id === chap.id;
                 return `
-                  <div id="rule-chap-${chap.id}" class="rounded-2xl border transition-all scroll-mt-3 ${isOpen ? 'bg-golf-50/45 border-golf-300 shadow-2xs' : 'bg-stone-50 border-zinc-200/90'}">
+                  <div id="rule-chap-${chap.id}" class="rounded-2xl border transition-all scroll-mt-3 ${isOpen ? 'bg-amber-50/70 border-amber-300 shadow-2xs' : 'bg-[#faf5ee] border-[#e7dccb]'}">
                     <button onclick="toggleRuleChapter('${chap.id}')"
                       class="w-full min-h-[54px] text-left p-3.5 flex items-center justify-between gap-2.5">
                       <div class="flex items-start gap-3 min-w-0">
-                        <span class="w-7 h-7 rounded-xl ${isOpen ? 'bg-golf-900 text-lime-300' : 'bg-zinc-950 text-lime-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="w-7 h-7 rounded-xl ${isOpen ? 'bg-[#3f6212] text-amber-200' : 'bg-[#2c1d18] text-amber-300'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                           ${chap.number}
                         </span>
                         <div class="min-w-0">
-                          <div class="text-xs font-extrabold text-zinc-950 leading-snug">${chap.title}</div>
-                          <div class="text-[11px] font-medium text-zinc-500 mt-0.5 leading-snug">${chap.subtitle}</div>
+                          <div class="text-xs font-extrabold text-[#2c1d18] leading-snug">${chap.title}</div>
+                          <div class="text-[11px] font-medium text-[#8c6b5a] mt-0.5 leading-snug">${chap.subtitle}</div>
                         </div>
                       </div>
-                      <span class="w-7 h-7 rounded-full bg-white/80 border border-zinc-200/80 flex items-center justify-center shrink-0">
-                        <i class="fa-solid ${isOpen ? 'fa-chevron-up text-golf-800' : 'fa-chevron-down text-zinc-500'} text-[11px]"></i>
+                      <span class="w-7 h-7 rounded-full bg-white/80 border border-[#e7dccb] flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${isOpen ? 'fa-chevron-up text-[#7c3f2b]' : 'fa-chevron-down text-[#8c6b5a]'} text-[11px]"></i>
                       </span>
                     </button>
 
                     ${isOpen ? `
-                      <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-golf-200/70">
+                      <div class="px-3.5 pb-3.5 pt-2 space-y-2.5 border-t border-amber-200/70">
                         ${chap.entries.map(entry => `
-                          <article class="rounded-xl bg-white p-3 border border-zinc-200/80 space-y-1">
-                            <h4 class="text-xs font-extrabold text-golf-950 leading-snug">${entry.topic}</h4>
-                            <p class="text-xs text-zinc-700 leading-[1.6] select-text">${entry.text}</p>
+                          <article class="rounded-xl bg-[#fffdf9] p-3 border border-[#e7dccb] space-y-1">
+                            <h4 class="text-xs font-extrabold text-[#7c3f2b] leading-snug">${entry.topic}</h4>
+                            <p class="text-xs text-[#4a291e] leading-[1.6] select-text">${entry.text}</p>
                           </article>
                         `).join('')}
                       </div>
@@ -2674,7 +2721,7 @@
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#0b3322';
+          ctx.fillStyle = '#2c1d18';
           ctx.fillRect(0, 0, size, size);
           if (img) {
             const pad = Math.round(size * 0.07);
@@ -2691,44 +2738,44 @@
               <stop offset="55%" stop-color="#f97316" />
               <stop offset="100%" stop-color="#ea580c" />
             </linearGradient>
-            <linearGradient id="capLimeIcon" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#bef264" />
-              <stop offset="55%" stop-color="#84cc16" />
-              <stop offset="100%" stop-color="#65a30d" />
+            <linearGradient id="capAmberIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="55%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#d97706" />
             </linearGradient>
           </defs>
           <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
-                fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+                fill="#fffdf9" stroke="#fffdf9" stroke-width="5.5" stroke-linejoin="round" />
           <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
-                fill="#0b3322" />
+                fill="#2c1d18" />
           <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
-          <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e4e4e7" />
-          <path d="M31 34 L36 41 L32 49 Z" fill="#9ca3af" />
+          <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#f5e6dc" />
+          <path d="M31 34 L36 41 L32 49 Z" fill="#d6c7b2" />
           <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
-          <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e4e4e7" />
-          <path d="M89 34 L84 41 L88 49 Z" fill="#9ca3af" />
+          <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#f5e6dc" />
+          <path d="M89 34 L84 41 L88 49 Z" fill="#d6c7b2" />
           <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurIcon)" />
-          <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0b3322" />
-          <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0b3322" />
-          <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0b3322" stroke-width="2" />
-          <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capLimeIcon)" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
-          <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0b3322" stroke-width="2" stroke-linecap="round" />
-          <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0b3322" stroke-width="2.6" stroke-linejoin="round" />
-          <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
-          <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#d4d4d8" />
-          <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0b3322" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
-          <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0b3322" stroke-width="1.8" />
-          <circle cx="44" cy="67" r="2.7" fill="#65a30d" />
-          <circle cx="76" cy="67" r="2.7" fill="#65a30d" />
-          <circle cx="44" cy="67" r="1.4" fill="#0b3322" />
-          <circle cx="76" cy="67" r="1.4" fill="#0b3322" />
+          <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#2c1d18" />
+          <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#2c1d18" />
+          <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#fbbf24" stroke="#2c1d18" stroke-width="2" />
+          <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberIcon)" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#2c1d18" stroke-width="2" stroke-linecap="round" />
+          <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#fbbf24" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#fffdf9" />
+          <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#e7dccb" />
+          <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
+          <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
+          <circle cx="44" cy="67" r="2.7" fill="#3f6212" />
+          <circle cx="76" cy="67" r="2.7" fill="#3f6212" />
+          <circle cx="44" cy="67" r="1.4" fill="#2c1d18" />
+          <circle cx="76" cy="67" r="1.4" fill="#2c1d18" />
           <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
           <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
-          <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0b3322" />
+          <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#2c1d18" />
           <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
-          <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0b3322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#2c1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>`;
 
         const applyIcons = (img) => {
@@ -2744,8 +2791,8 @@
             short_name: 'SWINGO',
             start_url: window.location.href,
             display: 'standalone',
-            background_color: '#0b3322',
-            theme_color: '#0b3322',
+            background_color: '#2c1d18',
+            theme_color: '#2c1d18',
             icons: [
               { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
               { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
