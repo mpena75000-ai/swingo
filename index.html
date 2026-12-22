@@ -1371,6 +1371,7 @@
         icon: 'fa-sun',
         precipitation: 0,
         humidity: 58,
+        wind: 8,
         weatherCode: 1,
         isFallback: true,
         errorMsg: '',
@@ -1393,7 +1394,7 @@
     }
 
     // =========================================================================
-    // 5. MÉTÉO LOCALE (GPS + GÉOCODAGE INVERSÉ + REPLI)
+    // 5. MÉTÉO LOCALE UNIVERSELLE (GPS + VENT + TEMPÉRATURE + PLUIE + CHECKLIST)
     // =========================================================================
     function mapWeatherCodeToLabel(code, temp, precipitation) {
       const isThunder = code === 95 || code === 96 || code === 99;
@@ -1401,16 +1402,26 @@
 
       if (isThunder) return { label: 'Alerte Orage', icon: 'fa-bolt' };
       if (isRain) return { label: 'Pluie & Herbe humide', icon: 'fa-cloud-rain' };
-      if (temp < 10) return { label: 'Froid & Sol gelé (< 10 °C)', icon: 'fa-snowflake' };
+      if (temp < 10) return { label: 'Froid & Sol ferme (< 10 °C)', icon: 'fa-snowflake' };
       if (temp >= 23) return { label: 'Chaleur & Sol sec (≥ 23 °C)', icon: 'fa-sun' };
       return { label: 'Conditions tempérées idéales (11–22 °C)', icon: 'fa-cloud-sun' };
     }
 
+    function formatClubDelta(total) {
+      if (total === 0) return 'Club standard';
+      if (total > 0) return `+${total} club${total > 1 ? 's' : ''}`;
+      const abs = Math.abs(total);
+      return `-${abs} club${abs > 1 ? 's' : ''}`;
+    }
+
     function buildUnifiedWeatherCard(w) {
+      const temp = Number(w.temp);
+      const wind = Number(w.wind || 0);
+      const rain = Number(w.precipitation || 0);
       const isThunder = w.weatherCode === 95 || w.weatherCode === 96 || w.weatherCode === 99 || w.condition.toLowerCase().includes('orage');
-      const isRain = w.precipitation > 0 || (w.weatherCode >= 51 && w.weatherCode <= 82) || w.condition.toLowerCase().includes('pluie');
-      const isCold = w.temp < 10;
-      const isHot = w.temp >= 23;
+      const isRain = rain > 0 || (w.weatherCode >= 51 && w.weatherCode <= 82) || w.condition.toLowerCase().includes('pluie');
+      const isCold = temp < 10;
+      const isHot = temp >= 23;
 
       if (isThunder) {
         return {
@@ -1418,85 +1429,133 @@
           icon: 'fa-bolt',
           color: 'text-rose-950 bg-rose-50 border-rose-300',
           pillColor: 'bg-rose-900 text-white',
-          quick: [
-            { tag: 'Sécurité', text: 'Interruption immédiate de la partie' },
-            { tag: 'Abri', text: "Éloignez-vous des arbres, mâts & points d'eau" }
+          badges: [
+            { text: `${temp} °C`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
+            { text: `💨 ${Math.round(wind)} km/h`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
+            { text: 'Danger foudre', cls: 'bg-rose-900 text-white border-rose-900' }
           ],
-          details: [
-            'Mettez votre balle en sécurité ou marquez-la si autorisé, regagnez le club-house ou un abri clos et ne reprenez le jeu qu’après levée officielle de l’alerte.'
+          windTitle: '',
+          windLines: [],
+          adviceLines: [
+            'Interruption immédiate de la partie : éloignez-vous des arbres isolés, points hauts, mâts et plans d’eau.',
+            'Regagnez le club-house ou un abri clos et attendez la levée officielle de l’alerte avant de reprendre.'
+          ],
+          checklist: [
+            'Ranger le parapluie à manche métallique',
+            'Mettre la balle en sécurité ou la marquer si autorisé'
           ]
         };
       }
+
+      const tempOffset = isCold ? 1 : (isHot ? -1 : 0);
+      const groundLabel = isRain ? 'Greens souples' : (isHot ? 'Sol sec • Roule +++' : 'Sol ferme');
+
+      const badges = [
+        {
+          text: isCold ? `${temp} °C (+1 club)` : (isHot ? `${temp} °C (-0,5 à -1 club)` : `${temp} °C (neutre)`),
+          cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
+        },
+        {
+          text: `💨 ${Math.round(wind)} km/h`,
+          cls: wind > 20 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-[#2c1d18] border-[#e7dccb]'
+        },
+        {
+          text: isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel,
+          cls: isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#2c1d18] border-[#e7dccb]'
+        }
+      ];
+
+      let windTitle = `Vent léger (${Math.round(wind)} km/h)`;
+      let windLines = [];
+      if (wind < 10) {
+        windLines = ['Vent léger : pas d’ajustement majeur à prévoir.'];
+      } else if (wind <= 20) {
+        windTitle = `Gestion du vent (${Math.round(wind)} km/h détecté)`;
+        windLines = [
+          `↑ Vent de face : ${formatClubDelta(tempOffset + 1)}. Jouez un swing fluide plutôt que de forcer.`,
+          `↓ Vent dans le dos : ${formatClubDelta(tempOffset - 1)}. Attention à la roule supplémentaire à l’atterrissage.`,
+          `↔ Vent de travers : ${formatClubDelta(tempOffset)} + dérive latérale. Compensez la visée côté opposé au vent.`
+        ];
+      } else {
+        windTitle = `Gestion du vent fort (${Math.round(wind)} km/h détecté)`;
+        windLines = [
+          `↑ Vent de face : ${formatClubDelta(tempOffset + 1)} à ${formatClubDelta(tempOffset + 2)}. Swing contrôlé à 80 % et balle plus basse.`,
+          `↓ Vent dans le dos : ${formatClubDelta(tempOffset - 1)} à ${formatClubDelta(tempOffset - 2)}. La balle porte moins : attaquez l’entrée du green.`,
+          `↔ Vent de travers : ${formatClubDelta(tempOffset)} + forte dérive. Sécurisez les mises en jeu (bois de parcours ou hybride) sur les trous étroits.`
+        ];
+      }
+
+      const adviceLines = [];
+      if (isRain) {
+        adviceLines.push('Pluie & humidité : +1 club sur les pleins coups (moins de roule). Attaquez directement la distance au carry ; méfiez-vous des balles qui sortent vite sans effet (flyer) dans le rough humide.');
+        adviceLines.push('Sur le green : surfaces plus lentes, engagez un putt franc vers le trou.');
+      }
+      if (isCold) {
+        adviceLines.push('Air froid : la balle vole moins loin (+1 club sur les pleins coups). Gardez une balle au chaud dans la poche et échauffez-vous progressivement.');
+      }
+      if (isHot && !isRain) {
+        adviceLines.push('Chaleur & sol sec : retirez ½ à 1 club sur vos attaques de green et faites tomber la balle à l’entrée. Autour des greens, privilégiez les approches roulées (fer moyen ou wedge peu ouvert).');
+      }
+      if (adviceLines.length === 0) {
+        adviceLines.push('Conditions tempérées idéales : jouez vos distances habituelles avec un rythme fluide.');
+      }
+
+      const checklist = [];
+      if (isCold) {
+        checklist.push('Couches chaudes, bonnet / tour de cou');
+        checklist.push('Garder une balle de secours au chaud dans la poche');
+        checklist.push('Échauffement progressif avant le départ du 1');
+      }
+      if (isRain) {
+        checklist.push('2 gants en rotation (ou gant pluie)');
+        checklist.push('Serviette microfibre sèche rangée sous le parapluie');
+        checklist.push('Housse de sac pour protéger les grips');
+      }
+      if (isHot) {
+        checklist.push('Eau / hydratation régulière sur le parcours');
+        checklist.push('Casquette, lunettes & crème solaire');
+      }
+      if (wind > 20) {
+        checklist.push('Privilégier des coups tenus et une base stable');
+      }
+      if (checklist.length === 0) {
+        checklist.push('Balles, tees, relève-pitch et marque-balle');
+        checklist.push('Eau et petite collation');
+      }
+
+      let color = 'text-[#3f6212] bg-[#f7fee7] border-[#d9f99d]';
+      let pillColor = 'bg-[#3f6212] text-amber-200';
+      let icon = 'fa-cloud-sun';
+      let title = 'Conditions tempérées — Conseil Caddy';
 
       if (isRain && isCold) {
-        return {
-          title: '🌧️ Pluie & Froid (< 10 °C) — Surclassement & grip au sec',
-          icon: 'fa-cloud-rain',
-          color: 'text-sky-950 bg-sky-50 border-sky-300',
-          pillColor: 'bg-sky-900 text-white',
-          quick: [
-            { tag: 'Clubs', text: '+1 à +2 clubs (air dense + balles froides)' },
-            { tag: 'Grip & Roule', text: 'Serviette/gant pluie • Peu de roule au carry' }
-          ],
-          details: [
-            'L’air froid et humide freine la balle dans les airs et réduit la compression : jouez un à deux clubs supplémentaires avec un swing fluide à 80–85 %.',
-            'Conservez vos grips au sec sous le parapluie et attaquez les greens au carry car les surfaces réceptives bloquent rapidement la roule.'
-          ]
-        };
+        color = 'text-sky-950 bg-sky-50 border-sky-300';
+        pillColor = 'bg-sky-900 text-white';
+        icon = 'fa-cloud-rain';
+        title = '🌧️ Pluie & Froid — Surclassement & grip au sec';
+      } else if (isRain) {
+        color = 'text-sky-950 bg-sky-50 border-sky-300';
+        pillColor = 'bg-sky-800 text-white';
+        icon = 'fa-cloud-rain';
+        title = '🌦️ Pluie & Herbe humide — Carry prioritaire';
+      } else if (isCold) {
+        color = 'text-indigo-950 bg-indigo-50 border-indigo-300';
+        pillColor = 'bg-indigo-900 text-white';
+        icon = 'fa-snowflake';
+        title = '❄️ Temps Froid — +1 club & swing fluide';
+      } else if (isHot) {
+        color = 'text-amber-950 bg-amber-50 border-amber-300';
+        pillColor = 'bg-amber-700 text-white';
+        icon = 'fa-sun';
+        title = '☀️ Chaleur & Sol sec — Roule accrue';
+      } else if (wind > 20) {
+        color = 'text-amber-950 bg-amber-50 border-amber-300';
+        pillColor = 'bg-[#2c1d18] text-amber-300';
+        icon = 'fa-wind';
+        title = '💨 Vent fort — Trajectoires basses & contrôle';
       }
 
-      if (isRain) {
-        return {
-          title: '🌦️ Pluie & Herbe humide — Carry prioritaire & contrôle',
-          icon: 'fa-cloud-rain',
-          color: 'text-sky-950 bg-sky-50 border-sky-300',
-          pillColor: 'bg-sky-800 text-white',
-          quick: [
-            { tag: 'Clubs', text: '+1 club (moins de roule sur fairway/green)' },
-            { tag: 'Contact', text: 'Balle-terre franc • Grip ferme mais relâché' }
-          ],
-          details: [
-            'L’herbe mouillée interpose de l’eau entre la face et la balle (risque de flyer depuis le rough) : privilégiez un contact descendant net.',
-            'Les greens freinent davantage la balle : visez directement la distance au drapeau plutôt que de faire rouler loin devant.'
-          ]
-        };
-      }
-
-      if (isCold) {
-        return {
-          title: '❄️ Temps Froid (< 10 °C) — Distance réduite & rebonds fermes',
-          icon: 'fa-snowflake',
-          color: 'text-indigo-950 bg-indigo-50 border-indigo-300',
-          pillColor: 'bg-indigo-900 text-white',
-          quick: [
-            { tag: 'Clubs', text: '+1 club sur tous les pleins coups' },
-            { tag: 'Terrain', text: 'Échauffement progressif • Vigilance si sol gelé' }
-          ],
-          details: [
-            'Par temps froid, la balle vole moins loin : ajoutez systématiquement un club sans forcer votre rythme.',
-            'Si le sol est durci ou gelé, jouez l’entrée de green pour laisser la balle rouler vers le drapeau.'
-          ]
-        };
-      }
-
-      if (isHot) {
-        return {
-          title: '☀️ Chaleur & Sol sec (≥ 23 °C) — Roule accrue & hydratation',
-          icon: 'fa-sun',
-          color: 'text-amber-950 bg-amber-50 border-amber-300',
-          pillColor: 'bg-amber-700 text-white',
-          quick: [
-            { tag: 'Clubs', text: '-0,5 à -1 club (air chaud + roule importante)' },
-            { tag: 'Stratégie', text: 'Faire tomber avant le drapeau • Hydratation' }
-          ],
-          details: [
-            'L’air chaud porte davantage la balle et les fairways secs allongent nettement la roule : choisissez un club de moins sur les attaques de green.',
-            'Buvez régulièrement sur le parcours et privilégiez les zones d’entrée de green pour anticiper le rebond.'
-          ]
-        };
-      }
-
-      return null;
+      return { title, icon, color, pillColor, badges, windTitle, windLines, adviceLines, checklist };
     }
 
     async function resolveCityFromCoords(lat, lon) {
@@ -1563,7 +1622,7 @@
       }
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=Europe%2FParis`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FParis`;
         const resp = await fetch(url);
         if (!resp.ok) throw new Error('Réponse météo invalide');
         const data = await resp.json();
@@ -1571,6 +1630,7 @@
         const temp = typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : 16;
         const precipitation = typeof cur.precipitation === 'number' ? cur.precipitation : 0;
         const humidity = typeof cur.relative_humidity_2m === 'number' ? Math.round(cur.relative_humidity_2m) : 58;
+        const wind = typeof cur.wind_speed_10m === 'number' ? Math.round(cur.wind_speed_10m) : 8;
         const code = typeof cur.weather_code === 'number' ? cur.weather_code : 1;
         const mapped = mapWeatherCodeToLabel(code, temp, precipitation);
 
@@ -1581,6 +1641,7 @@
           icon: mapped.icon,
           precipitation,
           humidity,
+          wind,
           weatherCode: code,
           isFallback,
           errorMsg: geoError,
@@ -1714,7 +1775,7 @@
     }
 
     // =========================================================================
-    // 7. VUE ACCUEIL (AVEC ILLUSTRATION SVG CHALEUREUSE)
+    // 7. VUE ACCUEIL (SANS BANNIÈRE ILLUSTRÉE — MÉTÉO UNIVERSELLE EN HAUT)
     // =========================================================================
     function getHomeHTML() {
       const w = state.weather;
@@ -1724,32 +1785,6 @@
 
       return `
         <div class="view-fade space-y-3.5">
-          <!-- Vignette illustrée chaleureuse -->
-          <div class="rounded-3xl overflow-hidden shadow-sm border border-[#e7dccb] bg-gradient-to-br from-[#f5e6dc] via-[#fdf7f2] to-[#fef3c7] relative">
-            <svg viewBox="0 0 400 108" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration Fairway au soleil couchant">
-              <defs>
-                <linearGradient id="skyWarm" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fde68a" />
-                  <stop offset="55%" stop-color="#fdba74" />
-                  <stop offset="100%" stop-color="#f59e0b" />
-                </linearGradient>
-              </defs>
-              <rect width="400" height="108" fill="url(#skyWarm)" />
-              <circle cx="315" cy="36" r="24" fill="#fffbeb" opacity="0.88" />
-              <path d="M0 78 Q90 48 190 72 T400 62 L400 108 L0 108 Z" fill="#65a30d" opacity="0.65" />
-              <path d="M0 86 Q120 62 240 84 T400 72 L400 108 L0 108 Z" fill="#4d7c0f" />
-              <path d="M235 88 Q295 75 340 86 Q315 96 250 96 Z" fill="#a3e635" opacity="0.55" />
-              <line x1="298" y1="84" x2="298" y2="42" stroke="#2c1d18" stroke-width="2.5" stroke-linecap="round" />
-              <polygon points="298,42 322,49 298,56" fill="#dc2626" />
-              <circle cx="298" cy="85" r="3" fill="#2c1d18" />
-              <circle cx="255" cy="91" r="2.8" fill="#ffffff" stroke="#d6c7b2" stroke-width="0.8" />
-            </svg>
-            <div class="px-4 py-2.5 flex items-center justify-between bg-[#fffdf9]/90 border-t border-[#e7dccb]">
-              <span class="text-xs font-extrabold text-[#2c1d18]">Belle journée pour golfer ! ⛳</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#7c3f2b] border border-amber-200">🌤️ Ready</span>
-            </div>
-          </div>
-
           <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
@@ -1785,48 +1820,55 @@
               </div>
               <div class="text-right space-y-1">
                 <div class="text-xs font-bold text-amber-200">
-                  <i class="fa-solid fa-droplet mr-1 text-sky-300"></i> ${w.precipitation} mm
+                  <i class="fa-solid fa-wind mr-1 text-amber-300"></i> ${Math.round(w.wind || 0)} km/h
                 </div>
-                <div class="text-[11px] font-medium text-[#f5e6dc]/85">
-                  Humidité ${w.humidity}%
+                <div class="text-[11px] font-medium text-[#f5e6dc]/90">
+                  <i class="fa-solid fa-droplet mr-1 text-sky-300"></i> ${w.precipitation} mm • ${w.humidity}%
                 </div>
               </div>
             </div>
 
-            ${unifiedCard ? `
-              <div class="rounded-2xl p-3 border ${unifiedCard.color} space-y-2">
-                <div class="flex items-center gap-1.5 text-xs font-extrabold">
-                  <i class="fa-solid ${unifiedCard.icon}"></i>
-                  <span>${unifiedCard.title}</span>
-                </div>
-                <div class="space-y-1.5">
-                  ${unifiedCard.quick.map(item => `
-                    <div class="flex items-center gap-2 bg-white/90 rounded-xl px-2.5 py-1.5 border border-black/5 text-xs">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md shrink-0 ${unifiedCard.pillColor}">
-                        ${item.tag}
-                      </span>
-                      <span class="font-semibold text-[#2c1d18] leading-snug">${item.text}</span>
-                    </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${unifiedCard.badges.map(b => `
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full border ${b.cls}">
+                  ${b.text}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="rounded-2xl p-3 border ${unifiedCard.color} space-y-2.5">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold">
+                <i class="fa-solid ${unifiedCard.icon}"></i>
+                <span>${unifiedCard.title}</span>
+              </div>
+
+              ${unifiedCard.windLines.length > 0 ? `
+                <div class="bg-white/90 rounded-xl p-2.5 border border-black/5 space-y-1.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#7c3f2b]">${unifiedCard.windTitle}</div>
+                  ${unifiedCard.windLines.map(line => `
+                    <p class="text-xs font-semibold text-[#2c1d18] leading-snug">${line}</p>
                   `).join('')}
                 </div>
-                <details class="group pt-0.5">
-                  <summary class="flex items-center justify-between px-2 py-1.5 rounded-xl text-[11px] font-extrabold cursor-pointer select-none hover:bg-white/60 transition-colors">
-                    <span>Voir le détail terrain</span>
-                    <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-open:rotate-180"></i>
-                  </summary>
-                  <div class="mt-1.5 space-y-1.5 pt-1.5 border-t border-black/10">
-                    ${unifiedCard.details.map(line => `
-                      <p class="bg-white/85 rounded-xl p-2 text-[11px] leading-relaxed text-[#4a291e]">${line}</p>
-                    `).join('')}
-                  </div>
-                </details>
+              ` : ''}
+
+              <div class="space-y-1.5">
+                ${unifiedCard.adviceLines.map(line => `
+                  <p class="bg-white/85 rounded-xl p-2.5 text-[11px] font-medium leading-relaxed text-[#4a291e] border border-black/5">${line}</p>
+                `).join('')}
               </div>
-            ` : `
-              <div class="rounded-2xl px-3.5 py-2.5 bg-[#f7fee7] border border-[#d9f99d] flex items-center gap-2 text-xs font-bold text-[#3f6212]">
-                <span>✅</span>
-                <span>Conditions tempérées idéales — Distances standard</span>
-              </div>
-            `}
+
+              <details class="group pt-0.5">
+                <summary class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-white/75 hover:bg-white text-[11px] font-extrabold cursor-pointer select-none transition-colors border border-black/5">
+                  <span>Avant de partir — Checklist express</span>
+                  <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <ul class="mt-1.5 space-y-1 bg-white/90 rounded-xl p-2.5 border border-black/5">
+                  ${unifiedCard.checklist.map(item => `
+                    <li class="text-[11px] font-semibold text-[#2c1d18] leading-snug">• ${item}</li>
+                  `).join('')}
+                </ul>
+              </details>
+            </div>
           </div>
 
           <div class="space-y-2">
@@ -2778,44 +2820,39 @@
           <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#2c1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>`;
 
-        const applyIcons = (img) => {
-          const icon512 = renderIconDataUrl(512, img);
+        const img = new Image();
+        img.onload = () => {
           const icon192 = renderIconDataUrl(192, img);
-          const fav = document.getElementById('app-icon');
-          const apple = document.getElementById('apple-touch-icon');
-          if (fav) fav.href = icon192;
-          if (apple) apple.href = icon512;
+          const icon512 = renderIconDataUrl(512, img);
+          document.getElementById('app-icon').href = icon192;
+          document.getElementById('apple-touch-icon').href = icon192;
 
-          const manifest = {
+          const manifestObj = {
             name: 'SWINGO — Ton partenaire de jeu',
-            short_name: 'SWINGO',
-            start_url: window.location.href,
+            short_name: 'Swingo',
+            start_url: '.',
             display: 'standalone',
             background_color: '#2c1d18',
             theme_color: '#2c1d18',
             icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              { src: icon192, sizes: '192x192', type: 'image/png' },
+              { src: icon512, sizes: '512x512', type: 'image/png' }
             ]
           };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          const manifestUrl = URL.createObjectURL(blob);
-          const manifestLink = document.getElementById('app-manifest');
-          if (manifestLink) manifestLink.href = manifestUrl;
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+          document.getElementById('app-manifest').href = URL.createObjectURL(manifestBlob);
         };
-
-        const img = new Image();
-        img.onload = () => applyIcons(img);
-        img.onerror = () => applyIcons(null);
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
       } catch (e) {}
     }
 
-    (function initSwingo() {
+    function initApp() {
       generateAppIcons();
       renderView('home');
       fetchLiveWeather(false);
-    })();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
