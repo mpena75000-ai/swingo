@@ -2183,12 +2183,6 @@
       renderView('parcours');
     }
 
-    function openRuleChapterFromChip(chapterId) {
-      state.selectedRuleChapterId = chapterId;
-      renderView('parcours');
-      setTimeout(() => scrollToSection(`rule-chap-${chapterId}`), 30);
-    }
-
     function normalizeText(str) {
       return (str || '')
         .toLowerCase()
@@ -2595,44 +2589,12 @@
       }
 
       const activeChapter = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || null;
-      const rulesAnchors = [
-        { id: 'sec-rules-situations', label: 'Situations terrain' },
-        { id: 'sec-rules-chapitres', label: '6 chapitres officiels' },
-        ...RULES_CHAPTERS.map(c => ({ id: `rule-chap-${c.id}`, label: `Ch. ${c.number}` }))
-      ];
 
       return `
         <div class="space-y-3.5">
           ${renderRulesSearchBarHTML('')}
 
-          ${renderQuickAnchorsHTML(rulesAnchors)}
-
-          <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-zinc-200/90 space-y-2">
-            <div class="flex items-center justify-between px-0.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
-                Accès direct par chapitre
-              </span>
-              ${activeChapter ? `
-                <button onclick="toggleRuleChapter('${activeChapter.id}')" class="text-[10px] font-extrabold text-zinc-500 hover:text-zinc-900">
-                  Replier Ch. ${activeChapter.number}
-                </button>
-              ` : ''}
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              ${RULES_CHAPTERS.map(c => {
-                const isSelected = activeChapter && activeChapter.id === c.id;
-                return `
-                  <button onclick="openRuleChapterFromChip('${c.id}')"
-                    class="min-h-[42px] px-2 py-1.5 rounded-xl border text-left transition-all active:scale-95 ${isSelected ? 'bg-zinc-950 text-lime-300 border-zinc-950' : 'bg-stone-50 hover:bg-golf-50/70 text-zinc-800 border-zinc-200/90'}">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wide ${isSelected ? 'text-lime-300' : 'text-golf-800'}">Chapitre ${c.number}</div>
-                    <div class="text-[10px] font-bold truncate ${isSelected ? 'text-white' : 'text-zinc-700'}">${c.title.split('&')[0].trim()}</div>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <section id="sec-rules-situations" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-2.5 scroll-mt-3">
+          <section class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-2.5">
             <div class="flex items-center justify-between gap-2 pb-1">
               <div>
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-golf-800">Format terrain ultra-court</div>
@@ -2643,21 +2605,18 @@
 
             <div class="space-y-2">
               ${REAL_SITUATION_RULES.map(sit => `
-                <details class="group rounded-2xl bg-stone-50 hover:bg-stone-100/80 border border-zinc-200/90 p-3 transition-colors">
-                  <summary class="flex items-center justify-between gap-2.5 cursor-pointer select-none min-h-[32px]">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-golf-900 text-lime-300 shrink-0">${sit.badge}</span>
-                      <span class="text-xs font-bold text-zinc-950 leading-snug">${sit.title}</span>
-                    </div>
-                    <i class="fa-solid fa-chevron-down text-[10px] text-zinc-500 shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                  </summary>
-                  <p class="mt-2.5 pt-2.5 border-t border-zinc-200/80 text-xs text-zinc-700 leading-[1.6] select-text">${sit.summary}</p>
-                </details>
+                <article class="rounded-2xl bg-stone-50 border border-zinc-200/90 p-3 space-y-1.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-golf-900 text-lime-300 shrink-0">${sit.badge}</span>
+                    <h4 class="text-xs font-bold text-zinc-950 leading-snug">${sit.title}</h4>
+                  </div>
+                  <p class="text-xs text-zinc-700 leading-[1.6] select-text">${sit.summary}</p>
+                </article>
               `).join('')}
             </div>
           </section>
 
-          <section id="sec-rules-chapitres" class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3 scroll-mt-3">
+          <section class="bg-white rounded-3xl p-4 shadow-sm border border-zinc-200/90 space-y-3">
             <div class="flex items-center justify-between gap-2 px-0.5">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
                 6 chapitres — Règles et Etiquette
