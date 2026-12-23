@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-[#1f1613]">
+<html lang="fr" class="h-full bg-[#09131c]">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#2c1d18" />
+  <meta name="theme-color" content="#0f1f2e" />
   <link id="app-icon" rel="icon" type="image/png" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="app-manifest" rel="manifest" />
@@ -47,7 +47,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #d6c7b2;
+      background: #cbd5e1;
       border-radius: 9999px;
     }
     body {
@@ -84,29 +84,29 @@
         extend: {
           colors: {
             golf: {
-              950: '#2c1d18',
+              950: '#0f1f2e',
               900: '#3f6212',
               800: '#4d7c0f',
               700: '#65a30d',
               600: '#84cc16',
-              500: '#d97706',
-              200: '#fde68a',
-              100: '#fef3c7',
-              50: '#fffbeb',
+              500: '#84cc16',
+              200: '#d9f99d',
+              100: '#ecfccb',
+              50: '#f7fee7',
             },
             terra: {
-              950: '#2c1d18',
-              900: '#4a291e',
-              800: '#6b3625',
-              700: '#7c3f2b',
-              600: '#9a4f36',
-              100: '#f5e6dc',
-              50: '#fdf7f2'
+              950: '#0f1f2e',
+              900: '#172c40',
+              800: '#1e3a5f',
+              700: '#23426b',
+              600: '#2d5282',
+              100: '#e2e8f0',
+              50: '#f8fafc'
             },
             lin: {
-              100: '#faf5ee',
-              200: '#f1e7d8',
-              300: '#e7dccb'
+              100: '#f4f6f8',
+              200: '#e8edf2',
+              300: '#dde4ea'
             }
           }
         }
@@ -114,70 +114,70 @@
     };
   </script>
 </head>
-<body class="h-full flex justify-center bg-[#1f1613] text-[#2c1d18] select-none sm:py-4">
+<body class="h-full flex justify-center bg-[#09131c] text-[#0f1f2e] select-none sm:py-4">
 
   <!-- Conteneur Principal Mobile-First -->
-  <div id="app-shell" class="w-full max-w-md bg-[#faf5ee] h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-[#3d2922] flex flex-col relative overflow-hidden">
+  <div id="app-shell" class="w-full max-w-md bg-[#f4f6f8] h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-[#1e3a5f] flex flex-col relative overflow-hidden">
 
-    <!-- En-tête Global Chaleureux Compact (Expresso -> Terracotta) -->
-    <header class="bg-gradient-to-r from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white px-4 py-2.5 shrink-0 border-b border-amber-400/35 z-10 shadow-md">
+    <!-- En-tête Global Links & Slate Compact (Marine -> Ardoise) -->
+    <header class="bg-gradient-to-r from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white px-4 py-2.5 shrink-0 border-b border-lime-400/35 z-10 shadow-md">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
           <!-- Badge Mascotte Le Renard du Green (compact 48x48px) -->
-          <div class="w-12 h-12 rounded-2xl bg-[#3d241b] border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.3)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
+          <div class="w-12 h-12 rounded-2xl bg-[#16283a] border-2 border-lime-400 shadow-[0_0_20px_rgba(163,230,53,0.3)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
             <svg id="swingo-logo-svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
               <defs>
                 <linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
-                  <stop offset="0%" stop-color="#fb923c" />
-                  <stop offset="55%" stop-color="#f97316" />
-                  <stop offset="100%" stop-color="#ea580c" />
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="55%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#475569" />
                 </linearGradient>
                 <linearGradient id="capAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fde68a" />
-                  <stop offset="55%" stop-color="#fbbf24" />
-                  <stop offset="100%" stop-color="#d97706" />
+                  <stop offset="0%" stop-color="#d9f99d" />
+                  <stop offset="55%" stop-color="#a3e635" />
+                  <stop offset="100%" stop-color="#65a30d" />
                 </linearGradient>
               </defs>
               <path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
-                    fill="#fffdf9" stroke="#fffdf9" stroke-width="5.5" stroke-linejoin="round" />
+                    fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
               <path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
-                    fill="#2c1d18" />
-              <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#f97316" />
-              <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#f5e6dc" />
-              <path d="M31 34 L36 41 L32 49 Z" fill="#d6c7b2" />
-              <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#f97316" />
-              <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#f5e6dc" />
-              <path d="M89 34 L84 41 L88 49 Z" fill="#d6c7b2" />
+                    fill="#0f1f2e" />
+              <path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#64748b" />
+              <path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e2e8f0" />
+              <path d="M31 34 L36 41 L32 49 Z" fill="#cbd5e1" />
+              <path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#64748b" />
+              <path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e2e8f0" />
+              <path d="M89 34 L84 41 L88 49 Z" fill="#cbd5e1" />
               <path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurMain)" />
-              <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#2c1d18" />
-              <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#2c1d18" />
-              <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#fbbf24" stroke="#2c1d18" stroke-width="2" />
-              <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberGrad)" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
-              <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#2c1d18" stroke-width="2" stroke-linecap="round" />
-              <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#fbbf24" stroke="#2c1d18" stroke-width="2.6" stroke-linejoin="round" />
-              <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#fffdf9" />
-              <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#e7dccb" />
-              <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#2c1d18" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
-              <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#fffdf9" stroke="#2c1d18" stroke-width="1.8" />
+              <path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0f1f2e" />
+              <path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0f1f2e" />
+              <ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0f1f2e" stroke-width="2" />
+              <path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberGrad)" stroke="#0f1f2e" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0f1f2e" stroke-width="2" stroke-linecap="round" />
+              <path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0f1f2e" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
+              <path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#dde4ea" />
+              <path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0f1f2e" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0f1f2e" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0f1f2e" stroke-width="1.8" />
+              <path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0f1f2e" stroke-width="1.8" />
               <circle cx="44" cy="67" r="2.7" fill="#3f6212" />
               <circle cx="76" cy="67" r="2.7" fill="#3f6212" />
-              <circle cx="44" cy="67" r="1.4" fill="#2c1d18" />
-              <circle cx="76" cy="67" r="1.4" fill="#2c1d18" />
+              <circle cx="44" cy="67" r="1.4" fill="#0f1f2e" />
+              <circle cx="76" cy="67" r="1.4" fill="#0f1f2e" />
               <circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
               <circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
-              <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#2c1d18" />
+              <path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0f1f2e" />
               <ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
-              <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#2c1d18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0f1f2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-xl font-black tracking-tight leading-none text-white">SWINGO</h1>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/40">🦊 GOLF</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-lime-400/20 text-lime-200 border border-lime-300/40">🦊 GOLF</span>
             </div>
-            <p class="text-[10px] text-amber-300 font-extrabold tracking-wider uppercase mt-1">TON PARTENAIRE DE JEU</p>
+            <p class="text-[10px] text-lime-300 font-extrabold tracking-wider uppercase mt-1">TON PARTENAIRE DE JEU</p>
           </div>
         </div>
       </div>
@@ -188,26 +188,26 @@
 
     <!-- Bouton Flottant Retour en Haut -->
     <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Retour en haut"
-      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-16 right-4 z-30 w-9 h-9 rounded-full bg-[#2c1d18]/95 text-amber-300 border border-amber-400/40 shadow-lg flex items-center justify-center text-xs active:scale-95">
+      class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-16 right-4 z-30 w-9 h-9 rounded-full bg-[#0f1f2e]/95 text-lime-300 border border-lime-400/40 shadow-lg flex items-center justify-center text-xs active:scale-95">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
     <!-- Navigation Inférieure Fixe Compacte (Accueil, Practice, Parcours, Règles) -->
-    <nav class="absolute bottom-0 inset-x-0 bg-[#2c1d18]/95 backdrop-blur-lg border-t border-[#4a291e] px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(44,29,24,0.28)]">
+    <nav class="absolute bottom-0 inset-x-0 bg-[#0f1f2e]/95 backdrop-blur-lg border-t border-[#1e3a5f] px-1.5 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(15,31,46,0.28)]">
       <div class="max-w-lg mx-auto h-14 grid grid-cols-4 items-center gap-1">
-        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-amber-300 bg-[#4a291e] border border-amber-400/35">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-lime-300 bg-[#172c40] border border-lime-400/35">
           <i class="fa-solid fa-house text-sm leading-none mb-1"></i>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
         </button>
-        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
+        <button onclick="navigateTo('practice')" id="nav-practice" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent">
           <i class="fa-solid fa-bullseye text-sm leading-none mb-1"></i>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Practice</span>
         </button>
-        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
+        <button onclick="navigateTo('parcours')" id="nav-parcours" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent">
           <i class="fa-solid fa-map-location-dot text-sm leading-none mb-1"></i>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
         </button>
-        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#e7dccb]/70 hover:text-amber-100 border border-transparent">
+        <button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent">
           <i class="fa-solid fa-book-open text-sm leading-none mb-1"></i>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Règles</span>
         </button>
@@ -216,17 +216,17 @@
 
     <!-- Bottom Sheet Sélecteur de Parcours (Mobile-First) -->
     <div id="course-picker-modal" class="hidden absolute inset-0 z-40 flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Choisir un parcours">
-      <div onclick="closeCoursePicker()" class="absolute inset-0 bg-[#1f1613]/70 backdrop-blur-[2px]"></div>
-      <div class="sheet-up relative bg-[#faf5ee] rounded-t-3xl border-t-2 border-amber-400/50 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] max-h-[82%] flex flex-col overflow-hidden">
-        <div class="px-4 pt-2.5 pb-3 bg-[#fffdf9] border-b border-[#e7dccb] shrink-0">
-          <div class="w-10 h-1 rounded-full bg-[#d6c7b2] mx-auto mb-2.5"></div>
+      <div onclick="closeCoursePicker()" class="absolute inset-0 bg-[#09131c]/70 backdrop-blur-[2px]"></div>
+      <div class="sheet-up relative bg-[#f4f6f8] rounded-t-3xl border-t-2 border-lime-400/50 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] max-h-[82%] flex flex-col overflow-hidden">
+        <div class="px-4 pt-2.5 pb-3 bg-[#ffffff] border-b border-[#dde4ea] shrink-0">
+          <div class="w-10 h-1 rounded-full bg-[#cbd5e1] mx-auto mb-2.5"></div>
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-extrabold text-[#2c1d18] leading-tight">Choisir un parcours</h3>
-              <p class="text-[11px] font-medium text-[#8c6b5a]">8 parcours disponibles par région</p>
+              <h3 class="text-sm font-extrabold text-[#0f1f2e] leading-tight">Choisir un parcours</h3>
+              <p class="text-[11px] font-medium text-[#64748b]">8 parcours disponibles par région</p>
             </div>
             <button onclick="closeCoursePicker()" aria-label="Fermer"
-              class="w-8 h-8 rounded-full bg-[#f5e6dc] hover:bg-[#e7dccb] text-[#2c1d18] flex items-center justify-center text-xs active:scale-95 transition-all">
+              class="w-8 h-8 rounded-full bg-[#e2e8f0] hover:bg-[#dde4ea] text-[#0f1f2e] flex items-center justify-center text-xs active:scale-95 transition-all">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
@@ -236,8 +236,8 @@
     </div>
 
     <!-- Toast / Notification non bloquante -->
-    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-[#2c1d18] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-amber-400/40 flex items-center gap-2 z-50 whitespace-nowrap">
-      <i class="fa-solid fa-circle-check text-amber-400"></i>
+    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-[#0f1f2e] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-lime-400/40 flex items-center gap-2 z-50 whitespace-nowrap">
+      <i class="fa-solid fa-circle-check text-lime-400"></i>
       <span id="toast-msg">Action effectuée</span>
     </div>
 
@@ -1558,15 +1558,15 @@
       const badges = [
         {
           text: isCold ? `${temp} °C • +1 club` : (isHot ? `${temp} °C • -½ à -1 club` : `${temp} °C • neutre`),
-          cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
+          cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-lime-100 text-lime-900 border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
         },
         {
           text: `💨 ${Math.round(wind)} km/h`,
-          cls: isWindy ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-[#2c1d18] border-[#e7dccb]'
+          cls: isWindy ? 'bg-lime-100 text-lime-900 border-lime-300' : 'bg-white text-[#0f1f2e] border-[#dde4ea]'
         },
         {
           text: isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel,
-          cls: isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#2c1d18] border-[#e7dccb]'
+          cls: isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#0f1f2e] border-[#dde4ea]'
         }
       ];
 
@@ -1669,21 +1669,21 @@
       const compartments = [
         {
           icon: 'fa-location-arrow',
-          iconBg: 'bg-[#2c1d18] text-amber-300',
+          iconBg: 'bg-[#0f1f2e] text-lime-300',
           title: 'Distances & Trajectoires',
           tag: distTag,
           text: distText
         },
         {
           icon: 'fa-golf-ball-tee',
-          iconBg: 'bg-[#3f6212] text-amber-200',
+          iconBg: 'bg-[#3f6212] text-lime-200',
           title: 'Fairways, Roule & Rough',
           tag: fairwayTag,
           text: fairwayText
         },
         {
           icon: 'fa-bullseye',
-          iconBg: 'bg-[#7c3f2b] text-amber-100',
+          iconBg: 'bg-[#1e3a5f] text-lime-200',
           title: 'Approches & Bunker',
           tag: approachTag,
           text: approachText
@@ -1697,7 +1697,7 @@
         },
         {
           icon: 'fa-person-walking',
-          iconBg: 'bg-[#4a291e] text-amber-200',
+          iconBg: 'bg-[#172c40] text-lime-200',
           title: 'Rythme, Corps & Matériel',
           tag: bodyTag,
           text: bodyText
@@ -1731,7 +1731,7 @@
       let themeBg = 'bg-[#f7fee7]';
       let themeBorder = 'border-[#d9f99d]';
       let themeText = 'text-[#3f6212]';
-      let accentPill = 'bg-[#3f6212] text-amber-200';
+      let accentPill = 'bg-[#3f6212] text-lime-200';
       let icon = 'fa-cloud-sun';
       let title = 'Conditions tempérées — Plan de jeu';
       let subtitle = 'Équilibre idéal pour scorer proprement';
@@ -1761,18 +1761,18 @@
         title = 'Temps Froid — +1 club & rotation fluide';
         subtitle = 'Protégez le contact et échauffez-vous bien';
       } else if (isHot) {
-        themeBg = 'bg-amber-50';
-        themeBorder = 'border-amber-300';
-        themeText = 'text-amber-950';
-        accentPill = 'bg-amber-700 text-white';
+        themeBg = 'bg-lime-50';
+        themeBorder = 'border-lime-300';
+        themeText = 'text-lime-950';
+        accentPill = 'bg-lime-700 text-white';
         icon = 'fa-sun';
         title = 'Chaleur & Sol sec — Roule accrue';
         subtitle = 'Privilégiez les approches au sol et l’hydratation';
       } else if (isWindy) {
-        themeBg = 'bg-amber-50';
-        themeBorder = 'border-amber-300';
-        themeText = 'text-amber-950';
-        accentPill = 'bg-[#2c1d18] text-amber-300';
+        themeBg = 'bg-lime-50';
+        themeBorder = 'border-lime-300';
+        themeText = 'text-lime-950';
+        accentPill = 'bg-[#0f1f2e] text-lime-300';
         icon = 'fa-wind';
         title = 'Vent fort — Trajectoires basses & contrôle';
         subtitle = 'Stabilité, club supplémentaire et patience';
@@ -1910,19 +1910,19 @@
     function renderQuickAnchorsHTML(anchors) {
       if (!Array.isArray(anchors) || anchors.length < 2) return '';
       return `
-        <div class="bg-[#fffdf9]/95 backdrop-blur-xs rounded-2xl p-2 border border-[#e7dccb] shadow-2xs space-y-1.5">
+        <div class="bg-[#ffffff]/95 backdrop-blur-xs rounded-2xl p-2 border border-[#dde4ea] shadow-2xs space-y-1.5">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
-              <i class="fa-solid fa-list-ul mr-1 text-amber-600"></i>Sommaire rapide
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">
+              <i class="fa-solid fa-list-ul mr-1 text-lime-600"></i>Sommaire rapide
             </span>
-            <button onclick="scrollToTop()" class="text-[10px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
+            <button onclick="scrollToTop()" class="text-[10px] font-extrabold text-[#1e3a5f] hover:underline px-1.5 py-0.5">
               Haut ↑
             </button>
           </div>
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${anchors.map(a => `
               <button onclick="scrollToSection('${a.id}')"
-                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-[#faf5ee] hover:bg-[#2c1d18] text-[#2c1d18] hover:text-amber-300 border border-[#e7dccb] text-[11px] font-bold whitespace-nowrap transition-colors active:scale-95">
+                class="min-h-[34px] px-3 py-1.5 rounded-xl bg-[#f4f6f8] hover:bg-[#0f1f2e] text-[#0f1f2e] hover:text-lime-300 border border-[#dde4ea] text-[11px] font-bold whitespace-nowrap transition-colors active:scale-95">
                 ${a.label}
               </button>
             `).join('')}
@@ -1934,14 +1934,14 @@
     function renderBreadcrumbHTML(items) {
       if (!Array.isArray(items) || items.length <= 1) return '';
       return `
-        <nav aria-label="Fil d'Ariane" class="bg-[#fffdf9] rounded-2xl px-3 py-2 border border-[#e7dccb] shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <nav aria-label="Fil d'Ariane" class="bg-[#ffffff] rounded-2xl px-3 py-2 border border-[#dde4ea] shadow-2xs flex items-center gap-1 overflow-x-auto no-scrollbar">
           ${items.map((item, idx) => {
             const isLast = idx === items.length - 1;
-            const sep = idx > 0 ? `<i class="fa-solid fa-chevron-right text-[9px] text-[#b09483] shrink-0 mx-0.5"></i>` : '';
+            const sep = idx > 0 ? `<i class="fa-solid fa-chevron-right text-[9px] text-[#94a3b8] shrink-0 mx-0.5"></i>` : '';
             if (isLast || !item.action) {
-              return `${sep}<span class="text-[11px] font-extrabold text-[#7c3f2b] bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-xl whitespace-nowrap shrink-0">${item.label}</span>`;
+              return `${sep}<span class="text-[11px] font-extrabold text-[#1e3a5f] bg-lime-50 border border-lime-200 px-2.5 py-1 rounded-xl whitespace-nowrap shrink-0">${item.label}</span>`;
             }
-            return `${sep}<button onclick="${item.action}" class="min-h-[32px] text-[11px] font-bold text-[#6b4d3e] hover:text-[#2c1d18] hover:bg-[#f5e6dc] px-2 py-1 rounded-xl whitespace-nowrap shrink-0 transition-colors active:scale-95">${item.label}</button>`;
+            return `${sep}<button onclick="${item.action}" class="min-h-[32px] text-[11px] font-bold text-[#475569] hover:text-[#0f1f2e] hover:bg-[#e2e8f0] px-2 py-1 rounded-xl whitespace-nowrap shrink-0 transition-colors active:scale-95">${item.label}</button>`;
           }).join('')}
         </nav>
       `;
@@ -1972,10 +1972,10 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.id === activeNavId;
-        btn.classList.toggle('text-amber-300', isActive);
-        btn.classList.toggle('bg-[#4a291e]', isActive);
-        btn.classList.toggle('border-amber-400/35', isActive);
-        btn.classList.toggle('text-[#e7dccb]/70', !isActive);
+        btn.classList.toggle('text-lime-300', isActive);
+        btn.classList.toggle('bg-[#172c40]', isActive);
+        btn.classList.toggle('border-lime-400/35', isActive);
+        btn.classList.toggle('text-[#cbd5e1]/70', !isActive);
         btn.classList.toggle('border-transparent', !isActive);
       });
       renderView(state.currentTab);
@@ -2027,46 +2027,46 @@
       return `
         <div class="view-fade space-y-3.5 pb-2">
           <!-- En-tête Localisation & Carte Météo Hero -->
-          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3">
+          <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-8 h-8 rounded-xl ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
+                <span class="w-8 h-8 rounded-xl ${w.isFallback ? 'bg-lime-50 text-lime-700 border border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-location-dot text-xs"></i>
                 </span>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-sm font-extrabold text-[#2c1d18] truncate">${w.city}</span>
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
+                    <span class="text-sm font-extrabold text-[#0f1f2e] truncate">${w.city}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-lime-50 text-lime-800 border border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
                       ${w.isFallback ? 'Défaut' : 'GPS'}
                     </span>
                   </div>
-                  <p class="text-[10px] font-semibold text-[#8c6b5a] truncate">${statusText}</p>
+                  <p class="text-[10px] font-semibold text-[#64748b] truncate">${statusText}</p>
                 </div>
               </div>
               <button onclick="fetchLiveWeather(true)" title="Actualiser la position et la météo" aria-label="Actualiser la position et la météo"
-                class="min-h-[38px] px-3 rounded-xl bg-[#f5e6dc] hover:bg-[#2c1d18] text-[#7c3f2b] hover:text-amber-300 flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95 shrink-0">
-                <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-amber-600' : ''}"></i>
+                class="min-h-[38px] px-3 rounded-xl bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5f] hover:text-lime-300 flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95 shrink-0">
+                <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-lime-600' : ''}"></i>
                 <span>Actualiser</span>
               </button>
             </div>
 
-            <div class="relative overflow-hidden bg-gradient-to-br from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white rounded-2xl p-4 shadow-sm">
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-[52px] h-[52px] rounded-2xl bg-white/10 border border-amber-300/30 flex items-center justify-center text-amber-300 text-2xl shrink-0">
+                  <div class="w-[52px] h-[52px] rounded-2xl bg-white/10 border border-lime-300/30 flex items-center justify-center text-lime-300 text-2xl shrink-0">
                     <i class="fa-solid ${w.icon}"></i>
                   </div>
                   <div>
                     <div class="text-3xl font-bold leading-none font-display tracking-tight">${w.temp}°C</div>
-                    <div class="text-xs font-medium text-amber-100/95 mt-1">${w.condition}</div>
+                    <div class="text-xs font-medium text-lime-100/95 mt-1">${w.condition}</div>
                   </div>
                 </div>
                 <div class="text-right space-y-1.5 shrink-0">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-amber-200">
-                    <i class="fa-solid fa-wind text-amber-300 text-[11px]"></i>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-lime-200">
+                    <i class="fa-solid fa-wind text-lime-300 text-[11px]"></i>
                     <span>${Math.round(w.wind || 0)} km/h</span>
                   </div>
-                  <div class="text-[11px] font-medium text-[#f5e6dc]/90">
+                  <div class="text-[11px] font-medium text-[#e2e8f0]/90">
                     <i class="fa-solid fa-droplet mr-1 text-sky-300"></i>${w.precipitation} mm • ${w.humidity}%
                   </div>
                 </div>
@@ -2096,16 +2096,16 @@
 
           <!-- Bloc Vent -->
           ${card.windLines.length > 0 ? `
-            <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
+            <div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
               <div class="flex items-center justify-between px-0.5">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#7c3f2b]">
-                  <i class="fa-solid fa-wind mr-1.5 text-amber-600"></i>${card.windTitle}
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
+                  <i class="fa-solid fa-wind mr-1.5 text-lime-600"></i>${card.windTitle}
                 </span>
-                <span class="text-[10px] font-bold text-[#8c6b5a]">Lecture directe</span>
+                <span class="text-[10px] font-bold text-[#64748b]">Lecture directe</span>
               </div>
-              <div class="bg-[#faf5ee] rounded-2xl p-3 border border-[#e7dccb] space-y-1.5">
+              <div class="bg-[#f4f6f8] rounded-2xl p-3 border border-[#dde4ea] space-y-1.5">
                 ${card.windLines.map(line => `
-                  <p class="text-xs font-semibold text-[#2c1d18] leading-snug">${line}</p>
+                  <p class="text-xs font-semibold text-[#0f1f2e] leading-snug">${line}</p>
                 `).join('')}
               </div>
             </div>
@@ -2114,42 +2114,42 @@
           <!-- 5 Compartiments de jeu détaillés -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
-              <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">
-                <i class="fa-solid fa-compass mr-1 text-amber-600"></i>Plan de jeu par compartiment
+              <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">
+                <i class="fa-solid fa-compass mr-1 text-lime-600"></i>Plan de jeu par compartiment
               </h2>
               <span class="text-[10px] font-bold text-[#3f6212]">Adapté à la météo</span>
             </div>
 
             ${card.compartments.map(c => `
-              <article class="bg-[#fffdf9] rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-start gap-3">
+              <article class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-start gap-3">
                 <div class="w-9 h-9 rounded-xl ${c.iconBg} flex items-center justify-center text-sm shrink-0 mt-0.5">
                   <i class="fa-solid ${c.icon}"></i>
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <h3 class="text-xs font-extrabold text-[#2c1d18] leading-snug">${c.title}</h3>
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#faf5ee] text-[#7c3f2b] border border-[#e7dccb] shrink-0">${c.tag}</span>
+                    <h3 class="text-xs font-extrabold text-[#0f1f2e] leading-snug">${c.title}</h3>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f4f6f8] text-[#1e3a5f] border border-[#dde4ea] shrink-0">${c.tag}</span>
                   </div>
-                  <p class="text-[11.5px] font-medium text-[#4a291e] leading-relaxed">${c.text}</p>
+                  <p class="text-[11.5px] font-medium text-[#172c40] leading-relaxed">${c.text}</p>
                 </div>
               </article>
             `).join('')}
           </div>
 
           <!-- Checklist Express Repliable -->
-          <details class="group bg-[#fffdf9] rounded-2xl p-3.5 shadow-sm border border-[#e7dccb]">
+          <details class="group bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea]">
             <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[28px]">
               <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-[#2c1d18] text-amber-300 flex items-center justify-center text-xs shrink-0">
+                <span class="w-7 h-7 rounded-lg bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xs shrink-0">
                   <i class="fa-solid fa-list-check"></i>
                 </span>
-                <span class="text-xs font-extrabold text-[#2c1d18]">Avant de partir — Checklist express</span>
+                <span class="text-xs font-extrabold text-[#0f1f2e]">Avant de partir — Checklist express</span>
               </div>
-              <i class="fa-solid fa-chevron-down text-[11px] text-[#8c6b5a] transition-transform duration-200 group-open:rotate-180"></i>
+              <i class="fa-solid fa-chevron-down text-[11px] text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
             </summary>
-            <ul class="mt-2.5 pt-2.5 border-t border-[#f1e7d8] space-y-1.5">
+            <ul class="mt-2.5 pt-2.5 border-t border-[#e8edf2] space-y-1.5">
               ${card.checklist.map(item => `
-                <li class="text-xs font-semibold text-[#4a291e] flex items-start gap-2 leading-snug">
+                <li class="text-xs font-semibold text-[#172c40] flex items-start gap-2 leading-snug">
                   <i class="fa-solid fa-circle-check text-[#3f6212] text-[11px] mt-0.5 shrink-0"></i>
                   <span>${item}</span>
                 </li>
@@ -2238,7 +2238,7 @@
             const active = s.id === currentRubric.id;
             return `
               <button onclick="selectRubric('${s.id}')"
-                class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#2c1d18] text-amber-300 border-[#2c1d18] shadow-2xs' : 'bg-[#fffdf9] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
+                class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-2xs' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
                 ${s.emoji} ${s.label}
               </button>
             `;
@@ -2255,7 +2255,7 @@
             const shortLabel = r.title.replace(/^\d+\.\s*/, '');
             return `
               <button onclick="selectRoutine(${idx})"
-                class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#2c1d18] text-amber-300 border-[#2c1d18] shadow-2xs' : 'bg-[#fffdf9] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
+                class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-2xs' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
                 ${idx + 1}. ${shortLabel}
               </button>
             `;
@@ -2274,39 +2274,39 @@
             ])}
 
             <div>
-              <h2 class="text-lg font-bold text-[#2c1d18]">Practice & Technique 🏌️</h2>
-              <p class="text-xs text-[#8c6b5a]">Choisissez un secteur de jeu ou une séance d'entraînement</p>
+              <h2 class="text-lg font-bold text-[#0f1f2e]">Practice & Technique 🏌️</h2>
+              <p class="text-xs text-[#64748b]">Choisissez un secteur de jeu ou une séance d'entraînement</p>
             </div>
 
             <div class="space-y-2.5">
               ${PRACTICE_CATEGORIES.map(cat => `
                 <button onclick="selectSector('${cat.id}')"
-                  class="w-full min-h-[64px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
+                  class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
                   <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-[#2c1d18] text-amber-300 flex items-center justify-center text-xl shrink-0">
+                    <div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
                       ${cat.emoji}
                     </div>
                     <div>
-                      <div class="text-sm font-bold text-[#2c1d18]">${cat.title}</div>
-                      <p class="text-xs text-[#8c6b5a] mt-0.5">${cat.description}</p>
+                      <div class="text-sm font-bold text-[#0f1f2e]">${cat.title}</div>
+                      <p class="text-xs text-[#64748b] mt-0.5">${cat.description}</p>
                     </div>
                   </div>
-                  <i class="fa-solid fa-chevron-right text-[#b09483] text-xs shrink-0"></i>
+                  <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
                 </button>
               `).join('')}
 
               <button onclick="openRoutinesList()"
-                class="w-full min-h-[64px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
+                class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-[#2c1d18] text-amber-300 flex items-center justify-center text-xl shrink-0">
+                  <div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
                     📋
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-[#2c1d18]">Séances d'entraînement</div>
-                    <p class="text-xs text-[#8c6b5a] mt-0.5">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
+                    <div class="text-sm font-bold text-[#0f1f2e]">Séances d'entraînement</div>
+                    <p class="text-xs text-[#64748b] mt-0.5">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
                   </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-[#b09483] text-xs shrink-0"></i>
+                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
               </button>
             </div>
           </div>
@@ -2323,21 +2323,21 @@
             ])}
 
             <div>
-              <h2 class="text-lg font-bold text-[#2c1d18]">📋 Séances d'entraînement</h2>
-              <p class="text-xs text-[#8c6b5a]">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
+              <h2 class="text-lg font-bold text-[#0f1f2e]">📋 Séances d'entraînement</h2>
+              <p class="text-xs text-[#64748b]">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
               ${UNIVERSAL_PRACTICE_ROUTINES.map((r, idx) => `
                 <button onclick="selectRoutine(${idx})"
-                  class="w-full min-h-[56px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
+                  class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <div class="text-sm font-bold text-[#2c1d18] leading-snug">${r.title}</div>
-                    <div class="text-[11px] font-semibold text-[#8c6b5a] mt-0.5 truncate">${r.focus}</div>
+                    <div class="text-sm font-bold text-[#0f1f2e] leading-snug">${r.title}</div>
+                    <div class="text-[11px] font-semibold text-[#64748b] mt-0.5 truncate">${r.focus}</div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#2c1d18] text-amber-300">${r.duration}</span>
-                    <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
+                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300">${r.duration}</span>
+                    <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
                   </div>
                 </button>
               `).join('')}
@@ -2361,24 +2361,24 @@
 
             ${renderRoutineSwitcherHTML(idx)}
 
-            <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
-              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#f1e7d8]">
+            <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
                 <div class="min-w-0">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Séances d'entraînement</div>
-                  <h3 class="text-base font-bold text-[#2c1d18] leading-snug mt-0.5">${r.title}</h3>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Séances d'entraînement</div>
+                  <h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${r.title}</h3>
                   <div class="text-[11px] font-bold text-[#3f6212] mt-1">Axe : ${r.focus}</div>
                 </div>
-                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">${r.duration}</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${r.duration}</span>
               </div>
 
-              <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#2c1d18] leading-relaxed">
+              <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#0f1f2e] leading-relaxed">
                 <span class="font-extrabold">Objectif :</span> ${r.objective}
               </div>
 
               <div class="space-y-2">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Déroulé de la séance</div>
-                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-2">
-                  ${r.steps.map(s => `<p class="text-xs text-[#4a291e] leading-relaxed">• ${s}</p>`).join('')}
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Déroulé de la séance</div>
+                <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-2">
+                  ${r.steps.map(s => `<p class="text-xs text-[#172c40] leading-relaxed">• ${s}</p>`).join('')}
                 </div>
               </div>
             </div>
@@ -2399,22 +2399,22 @@
             ])}
 
             <div>
-              <h2 class="text-lg font-bold text-[#2c1d18]">${sector.emoji} ${sector.title}</h2>
-              <p class="text-xs text-[#8c6b5a]">${sector.description}</p>
+              <h2 class="text-lg font-bold text-[#0f1f2e]">${sector.emoji} ${sector.title}</h2>
+              <p class="text-xs text-[#64748b]">${sector.description}</p>
             </div>
 
             <div class="grid grid-cols-1 gap-2.5">
               ${sectorRubrics.map(r => `
                 <button onclick="selectRubric('${r.id}')"
-                  class="w-full min-h-[56px] text-left bg-[#fffdf9] hover:bg-amber-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#e7dccb] flex items-center justify-between gap-3">
+                  class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5">
                     <span class="text-lg">${r.emoji}</span>
                     <div>
-                      <div class="text-sm font-bold text-[#2c1d18]">${r.label}</div>
-                      <div class="text-[11px] font-semibold text-[#8c6b5a] mt-0.5">${r.club}</div>
+                      <div class="text-sm font-bold text-[#0f1f2e]">${r.label}</div>
+                      <div class="text-[11px] font-semibold text-[#64748b] mt-0.5">${r.club}</div>
                     </div>
                   </div>
-                  <i class="fa-solid fa-chevron-right text-[#b09483] text-xs"></i>
+                  <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
                 </button>
               `).join('')}
             </div>
@@ -2454,28 +2454,28 @@
             ${renderSectorSwitcherHTML(current)}
             ${renderQuickAnchorsHTML(anchors)}
 
-            <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
-              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#f1e7d8]">
+            <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+              <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
                 <div>
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">${current.group}</div>
-                  <h3 class="text-base font-bold text-[#2c1d18]">${current.emoji} ${current.label}</h3>
-                  <p class="text-[11px] font-medium text-[#8c6b5a] mt-0.5">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${current.group}</div>
+                  <h3 class="text-base font-bold text-[#0f1f2e]">${current.emoji} ${current.label}</h3>
+                  <p class="text-[11px] font-medium text-[#64748b] mt-0.5">
                     ${selectedApproach ? selectedApproach.subtitle : 'Choisissez un type d’approche pour voir le détail'}
                   </p>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-amber-50 text-[#7c3f2b] border border-amber-200 shrink-0">${current.club}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-lime-50 text-[#1e3a5f] border border-lime-200 shrink-0">${current.club}</span>
               </div>
 
               <div id="sec-app-types" class="space-y-1.5 scroll-mt-3">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Type d'approche</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Type d'approche</div>
                 <div class="grid grid-cols-2 gap-2">
                   ${APPROCHES_TYPES.map(t => {
                     const active = state.approchesSelectedTypeId === t.id;
                     return `
                       <button onclick="selectApprocheType('${t.id}')"
-                        class="min-h-[54px] text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-[#2c1d18] text-white border-[#2c1d18] shadow-sm' : 'bg-[#faf5ee] text-[#2c1d18] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
-                        <div class="text-xs font-bold leading-snug ${active ? 'text-amber-300' : 'text-[#2c1d18]'}">${t.label}</div>
-                        <div class="text-[10px] mt-0.5 ${active ? 'text-[#f5e6dc]' : 'text-[#8c6b5a]'}">${t.badgeShort}</div>
+                        class="min-h-[54px] text-left px-3 py-2.5 rounded-2xl border transition-all ${active ? 'bg-[#0f1f2e] text-white border-[#0f1f2e] shadow-sm' : 'bg-[#f4f6f8] text-[#0f1f2e] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+                        <div class="text-xs font-bold leading-snug ${active ? 'text-lime-300' : 'text-[#0f1f2e]'}">${t.label}</div>
+                        <div class="text-[10px] mt-0.5 ${active ? 'text-[#e2e8f0]' : 'text-[#64748b]'}">${t.badgeShort}</div>
                       </button>
                     `;
                   }).join('')}
@@ -2483,33 +2483,33 @@
               </div>
 
               ${selectedApproach ? `
-                <div id="sec-app-essentiel" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
+                <div id="sec-app-essentiel" class="space-y-2 pt-1 border-t border-[#e8edf2] scroll-mt-3">
                   <div class="flex items-center justify-between px-0.5">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212]">L'essentiel — ${selectedApproach.label}</span>
-                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-[#8c6b5a] hover:text-[#2c1d18]">Changer</button>
+                    <button onclick="resetApprocheSelection()" class="text-[10px] font-extrabold text-[#64748b] hover:text-[#0f1f2e]">Changer</button>
                   </div>
                   ${selectedApproach.essentials.map(item => `
                     <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 flex items-start gap-2.5">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#2c1d18] text-amber-300 shrink-0 mt-0.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">
                         ${item.badge}
                       </span>
-                      <p class="text-xs font-semibold text-[#2c1d18] leading-relaxed">${item.text}</p>
+                      <p class="text-xs font-semibold text-[#0f1f2e] leading-relaxed">${item.text}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <div id="sec-app-drill" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Exercice / Drill détaillé</div>
-                  <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1">
-                    <div class="text-xs font-bold text-[#2c1d18] flex items-center gap-1.5">
-                      <i class="fa-solid fa-dumbbell text-[11px] text-amber-600"></i>
+                <div id="sec-app-drill" class="space-y-2 pt-1 border-t border-[#e8edf2] scroll-mt-3">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Exercice / Drill détaillé</div>
+                  <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+                    <div class="text-xs font-bold text-[#0f1f2e] flex items-center gap-1.5">
+                      <i class="fa-solid fa-dumbbell text-[11px] text-lime-600"></i>
                       <span>${selectedApproach.drill.title}</span>
                     </div>
-                    <p class="text-xs text-[#4a291e] leading-relaxed">${selectedApproach.drill.description}</p>
+                    <p class="text-xs text-[#172c40] leading-relaxed">${selectedApproach.drill.description}</p>
                   </div>
                 </div>
               ` : `
-                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 text-center text-xs font-semibold text-[#8c6b5a]">
+                <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3.5 text-center text-xs font-semibold text-[#64748b]">
                   Sélectionnez l’un des 6 types d’approche ci-dessus pour afficher ses repères et son exercice détaillé.
                 </div>
               `}
@@ -2538,37 +2538,37 @@
           ${renderSectorSwitcherHTML(current)}
           ${renderQuickAnchorsHTML(detailAnchors)}
 
-          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
-            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#f1e7d8]">
+          <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
               <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">${current.group}</div>
-                <h3 class="text-base font-bold text-[#2c1d18]">${current.emoji} ${current.label}</h3>
-                ${contentBlock ? `<p class="text-[11px] font-medium text-[#8c6b5a] mt-0.5">${contentBlock.subtitle}</p>` : ''}
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${current.group}</div>
+                <h3 class="text-base font-bold text-[#0f1f2e]">${current.emoji} ${current.label}</h3>
+                ${contentBlock ? `<p class="text-[11px] font-medium text-[#64748b] mt-0.5">${contentBlock.subtitle}</p>` : ''}
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-amber-50 text-[#7c3f2b] border border-amber-200 shrink-0">${current.club}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-lime-50 text-[#1e3a5f] border border-lime-200 shrink-0">${current.club}</span>
             </div>
 
             <div id="sec-detail-essentiel" class="space-y-2 scroll-mt-3">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] px-0.5">L'essentiel</div>
               ${essentials.map(item => `
                 <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 flex items-start gap-2.5">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#2c1d18] text-amber-300 shrink-0 mt-0.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">
                     ${item.badge}
                   </span>
-                  <p class="text-xs font-semibold text-[#2c1d18] leading-relaxed">${item.text}</p>
+                  <p class="text-xs font-semibold text-[#0f1f2e] leading-relaxed">${item.text}</p>
                 </div>
               `).join('')}
             </div>
 
-            <div id="sec-detail-drills" class="space-y-2 pt-1 border-t border-[#f1e7d8] scroll-mt-3">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Exercice / Drill détaillé</div>
+            <div id="sec-detail-drills" class="space-y-2 pt-1 border-t border-[#e8edf2] scroll-mt-3">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Exercice / Drill détaillé</div>
               ${drills.map(drill => `
-                <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1">
-                  <div class="text-xs font-bold text-[#2c1d18] flex items-center gap-1.5">
-                    <i class="fa-solid fa-dumbbell text-[11px] text-amber-600"></i>
+                <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+                  <div class="text-xs font-bold text-[#0f1f2e] flex items-center gap-1.5">
+                    <i class="fa-solid fa-dumbbell text-[11px] text-lime-600"></i>
                     <span>${drill.title}</span>
                   </div>
-                  <p class="text-xs text-[#4a291e] leading-relaxed">${drill.description}</p>
+                  <p class="text-xs text-[#172c40] leading-relaxed">${drill.description}</p>
                 </div>
               `).join('')}
             </div>
@@ -2590,21 +2590,21 @@
         const regionCourses = COURSES_DATA.filter(c => c.region === regionName);
         return `
           <div class="space-y-2">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-1">${regionName}</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-1">${regionName}</div>
             <div class="space-y-1.5">
               ${regionCourses.map(c => {
                 const isSelected = c.id === state.selectedCourseId;
                 return `
                   <button onclick="selectCourseFromPicker('${c.id}')"
-                    class="w-full text-left rounded-2xl p-3 border transition-all active:scale-[0.99] flex items-center justify-between gap-2.5 ${isSelected ? 'bg-[#2c1d18] text-white border-[#2c1d18] shadow-sm' : 'bg-[#fffdf9] text-[#2c1d18] border-[#e7dccb] hover:bg-amber-50/70'}">
+                    class="w-full text-left rounded-2xl p-3 border transition-all active:scale-[0.99] flex items-center justify-between gap-2.5 ${isSelected ? 'bg-[#0f1f2e] text-white border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50/70'}">
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2">
-                        <span class="text-xs font-extrabold truncate ${isSelected ? 'text-amber-300' : 'text-[#2c1d18]'}">${c.shortName}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isSelected ? 'bg-amber-400/20 text-amber-200 border border-amber-300/30' : 'bg-[#faf5ee] text-[#7c3f2b] border border-[#e7dccb]'}">${c.formatBadge}</span>
+                        <span class="text-xs font-extrabold truncate ${isSelected ? 'text-lime-300' : 'text-[#0f1f2e]'}">${c.shortName}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isSelected ? 'bg-lime-400/20 text-lime-200 border border-lime-300/30' : 'bg-[#f4f6f8] text-[#1e3a5f] border border-[#dde4ea]'}">${c.formatBadge}</span>
                       </div>
-                      <p class="text-[10.5px] font-medium truncate mt-0.5 ${isSelected ? 'text-[#f5e6dc]/80' : 'text-[#8c6b5a]'}">${c.name}</p>
+                      <p class="text-[10.5px] font-medium truncate mt-0.5 ${isSelected ? 'text-[#e2e8f0]/80' : 'text-[#64748b]'}">${c.name}</p>
                     </div>
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-amber-400 text-[#2c1d18]' : 'border border-[#d6c7b2]'}">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isSelected ? 'bg-lime-400 text-[#0f1f2e]' : 'border border-[#cbd5e1]'}">
                       ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
                     </span>
                   </button>
@@ -2736,10 +2736,10 @@
           ${!isRulesView ? `
             <div class="flex items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-[#2c1d18]">Mes Parcours 🗺️</h2>
-                <p class="text-xs text-[#8c6b5a]">Infos, stratégie, carte de score & caddy</p>
+                <h2 class="text-lg font-bold text-[#0f1f2e]">Mes Parcours 🗺️</h2>
+                <p class="text-xs text-[#64748b]">Infos, stratégie, carte de score & caddy</p>
               </div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">
                 ${COURSES_DATA.length} parcours
               </span>
             </div>
@@ -2747,10 +2747,10 @@
           ` : `
             <div class="flex items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-[#2c1d18]">Règles et Étiquette ⚖️</h2>
-                <p class="text-xs text-[#8c6b5a]">Réflexes terrain & 6 chapitres officiels</p>
+                <h2 class="text-lg font-bold text-[#0f1f2e]">Règles et Étiquette ⚖️</h2>
+                <p class="text-xs text-[#64748b]">Réflexes terrain & 6 chapitres officiels</p>
               </div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">
                 6 chapitres
               </span>
             </div>
@@ -2803,25 +2803,25 @@
         tabContentHTML = `
           <div class="space-y-3">
             ${currentCourse.summaryLine ? `
-              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-[#7c3f2b]">
+              <div class="rounded-2xl bg-lime-50 border border-lime-200 p-3 text-xs font-bold text-[#1e3a5f]">
                 ${currentCourse.summaryLine}
               </div>
             ` : ''}
 
-            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3.5 space-y-2 text-xs text-[#4a291e]">
-              ${currentCourse.architect ? `<div><span class="font-extrabold text-[#2c1d18]">Conception :</span> ${currentCourse.architect}</div>` : ''}
-              ${currentCourse.contact ? `<div><span class="font-extrabold text-[#2c1d18]">Contact :</span> ${currentCourse.contact}</div>` : ''}
-              ${currentCourse.access ? `<div><span class="font-extrabold text-[#2c1d18]">Accès & Horaires :</span> ${currentCourse.access}</div>` : ''}
+            <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3.5 space-y-2 text-xs text-[#172c40]">
+              ${currentCourse.architect ? `<div><span class="font-extrabold text-[#0f1f2e]">Conception :</span> ${currentCourse.architect}</div>` : ''}
+              ${currentCourse.contact ? `<div><span class="font-extrabold text-[#0f1f2e]">Contact :</span> ${currentCourse.contact}</div>` : ''}
+              ${currentCourse.access ? `<div><span class="font-extrabold text-[#0f1f2e]">Accès & Horaires :</span> ${currentCourse.access}</div>` : ''}
               ${Array.isArray(currentCourse.hours) && currentCourse.hours.length > 0 ? `
-                <div class="pt-1.5 border-t border-[#e7dccb] space-y-1">
-                  <div class="font-extrabold text-[#2c1d18]">Horaires :</div>
-                  ${currentCourse.hours.map(h => `<div class="text-[#4a291e] leading-relaxed">• ${h}</div>`).join('')}
+                <div class="pt-1.5 border-t border-[#dde4ea] space-y-1">
+                  <div class="font-extrabold text-[#0f1f2e]">Horaires :</div>
+                  ${currentCourse.hours.map(h => `<div class="text-[#172c40] leading-relaxed">• ${h}</div>`).join('')}
                 </div>
               ` : ''}
               ${Array.isArray(currentCourse.facilities) && currentCourse.facilities.length > 0 ? `
-                <div class="pt-1.5 border-t border-[#e7dccb] space-y-1">
-                  <div class="font-extrabold text-[#2c1d18]">Équipements & Services :</div>
-                  ${currentCourse.facilities.map(f => `<div class="text-[#4a291e] leading-relaxed">• ${f}</div>`).join('')}
+                <div class="pt-1.5 border-t border-[#dde4ea] space-y-1">
+                  <div class="font-extrabold text-[#0f1f2e]">Équipements & Services :</div>
+                  ${currentCourse.facilities.map(f => `<div class="text-[#172c40] leading-relaxed">• ${f}</div>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -2833,20 +2833,20 @@
             ${hasStrategies ? `
               <div class="space-y-1.5">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] px-0.5">Clés stratégiques</div>
-                <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3.5 space-y-2 text-xs text-[#2c1d18]">
+                <div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3.5 space-y-2 text-xs text-[#0f1f2e]">
                   ${currentCourse.strategies.map(s => `<div class="leading-relaxed">• ${s}</div>`).join('')}
                 </div>
               </div>
             ` : `
-              <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
+              <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-4 text-center text-xs font-semibold text-[#64748b]">
                 Aucune stratégie renseignée pour ce parcours pour le moment.
               </div>
             `}
 
             ${hasLocalRules ? `
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-0.5">Règles locales particulières</div>
-                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-2 text-xs text-[#2c1d18]">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-800 px-0.5">Règles locales particulières</div>
+                <div class="rounded-2xl bg-lime-50 border border-lime-200 p-3.5 space-y-2 text-xs text-[#0f1f2e]">
                   ${currentCourse.localRules.map(rule => `<div class="leading-relaxed">• ${rule}</div>`).join('')}
                 </div>
               </div>
@@ -2856,7 +2856,7 @@
       } else if (state.courseDetailTab === 'score') {
         if (!hasScore) {
           tabContentHTML = `
-            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
+            <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-4 text-center text-xs font-semibold text-[#64748b]">
               Carte de score non renseignée pour ce parcours pour le moment.
             </div>
           `;
@@ -2864,20 +2864,20 @@
           tabContentHTML = `
             <div class="space-y-3">
               ${currentCourse.summaryLine ? `
-                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] font-bold text-[#7c3f2b]">
+                <div class="rounded-2xl bg-lime-50 border border-lime-200 p-2.5 text-[11px] font-bold text-[#1e3a5f]">
                   ${currentCourse.summaryLine}
                 </div>
               ` : ''}
 
               <div class="space-y-1">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Repère de départ</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Repère de départ</div>
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   ${teeOptions.map(tee => {
                     const active = state.scoreTeeFilter === tee;
                     const label = tee === 'ALL' ? 'Tous repères' : tee;
                     return `
                       <button onclick="setScoreTeeFilter('${tee}')"
-                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#3f6212] text-white border-[#3f6212]' : 'bg-[#faf5ee] text-[#4a291e] border-[#e7dccb] hover:bg-[#f5e6dc]'}">
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#3f6212] text-white border-[#3f6212]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
                         ${label}
                       </button>
                     `;
@@ -2887,18 +2887,18 @@
 
               ${hasRatings ? `
                 <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Étalonnages (Slope & SSS)</div>
-                  <div class="overflow-x-auto rounded-2xl border border-[#e7dccb]">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Étalonnages (Slope & SSS)</div>
+                  <div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
                     <table class="w-full text-[11px] text-left border-collapse">
-                      <thead class="bg-[#f5e6dc] text-[#2c1d18] font-extrabold">
+                      <thead class="bg-[#e2e8f0] text-[#0f1f2e] font-extrabold">
                         <tr>
-                          ${currentCourse.ratingsHeaders.map((h, idx) => `<th class="px-2.5 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#f5e6dc]' : ''}">${h}</th>`).join('')}
+                          ${currentCourse.ratingsHeaders.map((h, idx) => `<th class="px-2.5 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#e2e8f0]' : ''}">${h}</th>`).join('')}
                         </tr>
                       </thead>
-                      <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
+                      <tbody class="divide-y divide-[#e8edf2] bg-[#ffffff]">
                         ${currentCourse.ratingsRows.map(row => `
                           <tr>
-                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#fffdf9] font-extrabold text-[#2c1d18] border-r border-[#f1e7d8]' : 'font-semibold text-[#4a291e]'}">${cell}</td>`).join('')}
+                            ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#ffffff] font-extrabold text-[#0f1f2e] border-r border-[#e8edf2]' : 'font-semibold text-[#172c40]'}">${cell}</td>`).join('')}
                           </tr>
                         `).join('')}
                       </tbody>
@@ -2908,79 +2908,85 @@
               ` : ''}
 
               <div class="space-y-1.5">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a] px-0.5">Carte de score intégrale</div>
-                <div class="overflow-x-auto rounded-2xl border border-[#e7dccb]">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Carte de score intégrale</div>
+                <div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
                   <table class="w-full text-[11px] text-left border-collapse">
-                    <thead class="bg-[#2c1d18] text-amber-300 font-bold">
+                    <thead class="bg-[#0f1f2e] text-lime-300 font-bold">
                       <tr>
-                        ${filteredHeaders.map((h, idx) => `<th class="px-2 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#2c1d18]' : ''}">${h}</th>`).join('')}
+                        ${filteredHeaders.map((h, idx) => `<th class="px-2 py-2 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-10 bg-[#0f1f2e]' : ''}">${h}</th>`).join('')}
                       </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#f1e7d8] bg-[#fffdf9]">
+                    <tbody class="divide-y divide-[#e8edf2] bg-[#ffffff]">
                       ${filteredRows.map(row => {
                         const rowLabel = String(row[0] || '').toUpperCase();
                         const isTotal = rowLabel.includes('TOTAL') || rowLabel === 'ALLER' || rowLabel === 'RETOUR';
                         return `
-                          <tr class="${isTotal ? 'bg-amber-50 font-extrabold text-[#7c3f2b]' : ''}">
-                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? `sticky left-0 z-10 font-extrabold text-[#2c1d18] border-r border-[#f1e7d8] ${isTotal ? 'bg-amber-50' : 'bg-[#fffdf9]'}` : 'text-[#4a291e]'}">${cell}</td>`).join('')}
+                          <tr class="${isTotal ? 'bg-lime-50 font-extrabold text-[#1e3a5f]' : ''}">
+                            ${row.map((cell, idx) => `<td class="px-2 py-1.5 whitespace-nowrap ${idx === 0 ? `sticky left-0 z-10 font-extrabold text-[#0f1f2e] border-r border-[#e8edf2] ${isTotal ? 'bg-lime-50' : 'bg-[#ffffff]'}` : 'text-[#172c40]'}">${cell}</td>`).join('')}
                           </tr>
                         `;
                       }).join('')}
                     </tbody>
                   </table>
                 </div>
+                <p class="text-[10px] text-[#64748b] font-medium px-0.5">
+                  <i class="fa-solid fa-arrows-left-right mr-1"></i>La colonne « Trou » reste fixe lors du défilement horizontal.
+                </p>
               </div>
             </div>
           `;
         }
-      } else {
-        // Onglet Caddy : sélecteur de trou rapide + Tout déplier/replier + accordéons
+      } else if (state.courseDetailTab === 'caddy') {
         if (!hasHoles) {
           tabContentHTML = `
-            <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-4 text-center text-xs font-semibold text-[#8c6b5a]">
-              Conseils du caddy trou par trou non renseignés pour ce parcours pour le moment.
+            <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-4 text-center text-xs font-semibold text-[#64748b]">
+              Guide trou par trou non renseigné pour ce parcours pour le moment.
             </div>
           `;
         } else {
           tabContentHTML = `
-            <div class="space-y-2.5">
-              <!-- Barre de saut rapide par numéro de trou -->
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                ${currentCourse.holes.map((h, idx) => {
-                  const numLabel = h.hole.replace('Trou ', '').trim();
-                  return `
-                    <button onclick="jumpToCaddyHole(${idx})"
-                      class="min-w-[38px] h-8 px-2 rounded-xl bg-[#faf5ee] hover:bg-[#2c1d18] text-[#2c1d18] hover:text-amber-300 border border-[#e7dccb] text-[11px] font-extrabold whitespace-nowrap transition-colors active:scale-95 shrink-0">
-                      ${numLabel}
-                    </button>
-                  `;
-                }).join('')}
+            <div class="space-y-3">
+              <!-- Accès rapide numéros de trous -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between px-0.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Accès rapide trou</span>
+                  <button id="toggle-all-caddy-btn" onclick="toggleAllCaddyHoles()"
+                    class="text-[10.5px] font-extrabold text-[#1e3a5f] hover:underline px-2 py-1 rounded-lg hover:bg-[#e2e8f0] active:scale-95">
+                    ${state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier'}
+                  </button>
+                </div>
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  ${currentCourse.holes.map((h, i) => {
+                    const num = h.hole.replace(/^Trou\s+/i, '');
+                    return `
+                      <button onclick="jumpToCaddyHole(${i})"
+                        class="min-w-[38px] min-h-[38px] px-2 rounded-xl bg-[#f4f6f8] hover:bg-[#0f1f2e] text-[#0f1f2e] hover:text-lime-300 border border-[#dde4ea] text-[11px] font-extrabold shrink-0 transition-colors active:scale-95">
+                        ${num}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
 
-              <div class="flex items-center justify-between px-0.5">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8c6b5a]">Carnet de caddy (${currentCourse.holes.length} trous)</span>
-                <button id="toggle-all-caddy-btn" onclick="toggleAllCaddyHoles()"
-                  class="text-[11px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
-                  ${state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier'}
-                </button>
-              </div>
-
-              ${currentCourse.holes.map((h, idx) => `
-                <details id="caddy-hole-${idx}" class="caddy-hole-details group bg-[#faf5ee] rounded-2xl border border-[#e7dccb] overflow-hidden" ${state.allCaddyHolesExpanded ? 'open' : ''}>
-                  <summary class="min-h-[48px] flex items-center justify-between gap-2 px-3 py-2.5 cursor-pointer select-none">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="text-xs font-extrabold text-[#2c1d18] shrink-0">${h.hole}</span>
-                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3f6212] text-white shrink-0">Par ${h.par}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-[#7c3f2b] border border-amber-200 shrink-0">Hcp ${h.hcp}</span>
+              <!-- Accordéons trous -->
+              <div class="space-y-1.5">
+                ${currentCourse.holes.map((h, idx) => `
+                  <details id="caddy-hole-${idx}" class="caddy-hole-details group rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] overflow-hidden" ${state.allCaddyHolesExpanded || idx === 0 ? 'open' : ''}>
+                    <summary class="min-h-[48px] flex items-center justify-between gap-2 px-3 py-2.5 cursor-pointer select-none hover:bg-[#e2e8f0]/60 transition-colors">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-[11px] font-extrabold text-lime-300 bg-[#0f1f2e] px-2.5 py-0.5 rounded-lg shrink-0">${h.hole}</span>
+                        <span class="text-[11px] font-bold text-[#3f6212] shrink-0">Par ${h.par}</span>
+                        <span class="text-[10px] font-semibold text-[#64748b] truncate">Hcp ${h.hcp}</span>
+                      </div>
+                      <i class="fa-solid fa-chevron-down text-[10px] text-[#64748b] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+                    </summary>
+                    <div class="px-3 pb-3 pt-2 border-t border-[#dde4ea] bg-[#ffffff] space-y-1.5">
+                      <div class="text-[11px] font-bold text-[#1e3a5f]">${h.dist}</div>
+                      <p class="text-xs text-[#172c40] leading-relaxed">${h.note}</p>
                     </div>
-                    <i class="fa-solid fa-chevron-down text-[11px] text-[#8c6b5a] shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                  </summary>
-                  <div class="px-3 pb-3 pt-2 border-t border-[#e7dccb] bg-[#fffdf9] space-y-1.5">
-                    <div class="text-[11px] font-bold text-[#8c6b5a]">${h.dist}</div>
-                    <p class="text-xs text-[#2c1d18] leading-relaxed">${h.note}</p>
-                  </div>
-                </details>
-              `).join('')}
+                  </details>
+                `).join('')}
+              </div>
             </div>
           `;
         }
@@ -2988,252 +2994,258 @@
 
       return `
         <div class="space-y-3">
-          <!-- Bouton compact d'ouverture du Bottom Sheet Sélecteur de parcours -->
+          <!-- Sélecteur Compact ouvrant le Bottom Sheet Mobile-First -->
           <button onclick="openCoursePicker()"
-            class="w-full min-h-[56px] text-left bg-gradient-to-r from-[#2c1d18] via-[#4a291e] to-[#7c3f2b] text-white rounded-3xl px-4 py-3 shadow-sm border border-amber-400/35 flex items-center justify-between gap-3 active:scale-[0.99] transition-all">
+            class="w-full min-h-[60px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border-2 border-[#dde4ea] hover:border-lime-400/60 flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${currentCourse.region}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30">${currentCourse.formatBadge}</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${currentCourse.region}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${currentCourse.formatBadge}</span>
               </div>
-              <div class="text-sm font-extrabold text-white truncate mt-0.5">${currentCourse.name}</div>
+              <div class="text-sm font-extrabold text-[#0f1f2e] truncate mt-0.5">${currentCourse.shortName} — ${currentCourse.name.replace(/^Golf (Bluegreen |de (la )?)?/i, '')}</div>
             </div>
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-amber-200 shrink-0">
-              <span>Changer</span>
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            <div class="w-9 h-9 rounded-xl bg-[#e2e8f0] text-[#1e3a5f] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
             </div>
           </button>
 
-          <!-- Fiche Détaillée du Parcours Sélectionné -->
-          <div class="bg-[#fffdf9] rounded-3xl p-4 shadow-sm border border-[#e7dccb] space-y-3.5">
-            <div class="border-b border-[#f1e7d8] pb-2.5">
-              <p class="text-[11px] font-medium text-[#8c6b5a] leading-snug"><i class="fa-solid fa-location-dot mr-1 text-amber-600"></i>${currentCourse.location}</p>
+          <!-- Carte du parcours sélectionné -->
+          <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+            <div class="space-y-1">
+              <h3 class="text-base font-bold text-[#0f1f2e] leading-snug">${currentCourse.name}</h3>
+              ${currentCourse.location ? `<p class="text-[11px] font-medium text-[#64748b] leading-snug"><i class="fa-solid fa-location-dot mr-1 text-lime-600"></i>${currentCourse.location}</p>` : ''}
             </div>
 
             <!-- 4 Sous-onglets internes -->
-            <div class="grid grid-cols-4 gap-1 bg-[#f1e7d8] p-1 rounded-2xl">
+            <div class="grid grid-cols-4 gap-1 bg-[#e8edf2] p-1 rounded-2xl">
               ${tabs.map(t => {
                 const active = state.courseDetailTab === t.id;
                 return `
                   <button onclick="setCourseDetailTab('${t.id}')"
-                    class="min-h-[40px] py-2 rounded-xl text-[11px] font-bold transition-all ${active ? 'bg-[#2c1d18] text-amber-300 shadow-sm' : 'text-[#6b4d3e] hover:text-[#2c1d18]'}">
+                    class="min-h-[38px] py-1.5 rounded-xl text-[11px] font-extrabold transition-all ${active ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#475569] hover:text-[#0f1f2e]'}">
                     ${t.label}
                   </button>
                 `;
               }).join('')}
             </div>
 
-            ${tabContentHTML}
+            <div>
+              ${tabContentHTML}
+            </div>
           </div>
         </div>
       `;
     }
 
-    function renderRulesContentHTML(rawQuery) {
-      const q = normalizeText((rawQuery || '').trim());
-
-      const filteredRealSituations = q
-        ? REAL_SITUATION_RULES.filter(item =>
-            normalizeText(item.title).includes(q) ||
-            normalizeText(item.badge).includes(q) ||
-            normalizeText(item.summary).includes(q)
-          )
-        : REAL_SITUATION_RULES;
-
-      const filteredChapters = RULES_CHAPTERS.map(ch => {
-        if (!q) return { ...ch, visibleEntries: ch.entries };
-        const chMatches = normalizeText(ch.title).includes(q) || normalizeText(ch.subtitle).includes(q);
-        const visibleEntries = chMatches
-          ? ch.entries
-          : ch.entries.filter(e =>
-              normalizeText(e.topic).includes(q) ||
-              normalizeText(e.text).includes(q) ||
-              normalizeText(e.keywords).includes(q)
-            );
-        return { ...ch, visibleEntries };
-      }).filter(ch => ch.visibleEntries.length > 0);
-
-      if (q && filteredRealSituations.length === 0 && filteredChapters.length === 0) {
-        return `
-          <div class="bg-[#fffdf9] rounded-3xl p-6 text-center border border-[#e7dccb] shadow-sm space-y-2">
-            <div class="w-10 h-10 rounded-full bg-[#f5e6dc] text-[#7c3f2b] flex items-center justify-center mx-auto">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-            <p class="text-xs font-bold text-[#2c1d18]">Aucune règle trouvée pour « ${rawQuery} »</p>
-            <p class="text-[11px] text-[#8c6b5a]">Essayez par exemple : drop, bunker, orage, provisoire, 14 clubs, stableford, ready golf, eau fortuite…</p>
-          </div>
-        `;
-      }
-
-      const situationsHTML = filteredRealSituations.length > 0 ? `
-        <div id="sec-rules-reflexes" class="space-y-2 scroll-mt-3">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 px-1 flex items-center justify-between">
-            <span>Situations réelles sur le parcours</span>
-            <span>${filteredRealSituations.length} réflexe${filteredRealSituations.length > 1 ? 's' : ''}</span>
-          </div>
-          <div class="grid grid-cols-1 gap-2">
-            ${filteredRealSituations.map(item => `
-              <div class="bg-amber-50/70 rounded-2xl p-3 border border-amber-200 space-y-1">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="text-xs font-extrabold text-[#2c1d18] leading-snug">${item.title}</div>
-                  <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#2c1d18] text-amber-300 shrink-0">${item.badge}</span>
-                </div>
-                <p class="text-xs text-[#4a291e] leading-relaxed">${item.summary}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      const chaptersHTML = filteredChapters.length > 0 ? `
-        <div id="sec-rules-chapters" class="space-y-2 scroll-mt-3">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212]">6 chapitres complets (Règles & Étiquette)</span>
-            <button id="toggle-all-rules-btn" onclick="toggleAllRuleChapters()"
-              class="text-[11px] font-extrabold text-[#7c3f2b] hover:underline px-1.5 py-0.5">
-              ${state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier'}
-            </button>
-          </div>
-          ${filteredChapters.map(ch => {
-            const isOpen = !!q || state.allRuleChaptersExpanded || state.selectedRuleChapterId === ch.id;
-            return `
-              <details class="rule-chapter-details group bg-[#fffdf9] rounded-2xl border border-[#e7dccb] shadow-sm overflow-hidden" ${isOpen ? 'open' : ''}>
-                <summary class="min-h-[56px] flex items-center justify-between gap-3 p-3.5 cursor-pointer select-none">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-[#2c1d18] text-amber-300 flex items-center justify-center text-xs font-extrabold shrink-0">${ch.number}</span>
-                    <div class="min-w-0">
-                      <div class="text-xs font-bold text-[#2c1d18] leading-snug">${ch.title}</div>
-                      <div class="text-[10px] font-medium text-[#8c6b5a] truncate mt-0.5">${ch.subtitle}</div>
-                    </div>
-                  </div>
-                  <i class="fa-solid fa-chevron-down text-[11px] text-[#8c6b5a] shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-3.5 pb-3.5 pt-2 border-t border-[#f1e7d8] space-y-2.5">
-                  ${ch.visibleEntries.map(e => `
-                    <div class="rounded-2xl bg-[#faf5ee] border border-[#e7dccb] p-3 space-y-1">
-                      <div class="text-xs font-extrabold text-[#7c3f2b]">${e.topic}</div>
-                      <p class="text-xs text-[#2c1d18] leading-relaxed">${e.text}</p>
-                    </div>
-                  `).join('')}
-                </div>
-              </details>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
-
-      return situationsHTML + chaptersHTML;
-    }
-
     function getRulesSubTabHTML() {
-      const q = state.rulesSearchQuery || '';
-      const hasQ = q.trim().length > 0;
-      const rulesAnchors = [
-        { id: 'sec-rules-reflexes', label: 'Réflexes terrain' },
-        { id: 'sec-rules-chapters', label: '6 chapitres' }
-      ];
-
       return `
         <div class="space-y-3">
-          ${renderQuickAnchorsHTML(rulesAnchors)}
-
-          <div class="bg-[#fffdf9] rounded-3xl p-3.5 shadow-sm border border-[#e7dccb] space-y-2">
+          <div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
             <div class="flex items-center justify-between px-0.5">
-              <label for="rules-search-input" class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212]">
-                <i class="fa-solid fa-magnifying-glass mr-1"></i>Recherche instantanée
-              </label>
-              <button id="rules-reset-link" onclick="${hasQ ? 'clearRulesSearch()' : ''}" class="text-[10px] font-bold text-[#8c6b5a] hover:text-[#2c1d18]">
-                ${hasQ ? 'Réinitialiser' : 'Mot-clé ou règle'}
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Recherche instantanée</span>
+              <button id="rules-reset-link" onclick="clearRulesSearch()" class="text-[10px] font-bold text-[#3f6212] hover:underline">
+                ${state.rulesSearchQuery.trim() ? 'Réinitialiser' : 'Mot-clé ou règle'}
               </button>
             </div>
-            <div class="relative flex items-center">
-              <i class="fa-solid fa-magnifying-glass text-xs text-[#8c6b5a] absolute left-3.5 pointer-events-none"></i>
-              <input id="rules-search-input" type="text" value="${q.replace(/"/g, '&quot;')}"
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass text-xs text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="rules-search-input" type="search" value="${state.rulesSearchQuery.replace(/"/g, '&quot;')}"
                 oninput="handleRulesSearchInput(this.value)"
-                placeholder="Ex. drop, bunker, orage, provisoire, eau fortuite..."
-                class="w-full min-h-[44px] bg-[#faf5ee] border border-[#e7dccb] rounded-2xl pl-9 pr-9 py-2.5 text-xs font-semibold text-[#2c1d18] placeholder-[#a89080] focus:outline-none focus:border-amber-500" />
+                placeholder="Ex. : drop, bunker, provisoire, 14 clubs, Stableford..."
+                class="w-full min-h-[44px] bg-[#f4f6f8] border border-[#dde4ea] focus:border-[#3f6212] focus:outline-none rounded-2xl pl-9 pr-9 py-2.5 text-xs font-semibold text-[#0f1f2e] placeholder:text-[#64748b]" />
               <button id="rules-clear-btn" onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-                class="${hasQ ? '' : 'hidden'} absolute right-2 w-7 h-7 rounded-full bg-[#e7dccb] text-[#2c1d18] flex items-center justify-center text-[10px] hover:bg-[#d6c7b2]">
+                class="${state.rulesSearchQuery.trim() ? '' : 'hidden'} w-7 h-7 rounded-full bg-[#e2e8f0] hover:bg-[#dde4ea] text-[#0f1f2e] flex items-center justify-center text-[10px] absolute right-2 top-1/2 -translate-y-1/2">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
           </div>
 
           <div id="rules-results" class="space-y-3">
-            ${renderRulesContentHTML(q)}
+            ${renderRulesContentHTML(state.rulesSearchQuery)}
           </div>
         </div>
       `;
     }
 
+    function renderRulesContentHTML(query) {
+      const q = normalizeText(query).trim();
+
+      if (q) {
+        const matches = [];
+        RULES_CHAPTERS.forEach(ch => {
+          ch.entries.forEach(entry => {
+            const haystack = normalizeText(`${ch.title} ${entry.topic} ${entry.keywords} ${entry.text}`);
+            if (haystack.includes(q)) {
+              matches.push({ chapterTitle: ch.title, chapterNumber: ch.number, entry });
+            }
+          });
+        });
+
+        REAL_SITUATION_RULES.forEach(sit => {
+          const haystack = normalizeText(`${sit.title} ${sit.badge} ${sit.summary}`);
+          if (haystack.includes(q)) {
+            matches.push({
+              chapterTitle: 'Réflexes terrain',
+              chapterNumber: '⚡',
+              entry: { topic: `${sit.title} (${sit.badge})`, text: sit.summary }
+            });
+          }
+        });
+
+        if (matches.length === 0) {
+          return `
+            <div class="bg-[#ffffff] rounded-3xl p-5 shadow-sm border border-[#dde4ea] text-center space-y-1.5">
+              <div class="text-sm font-bold text-[#0f1f2e]">Aucun résultat pour « ${query} »</div>
+              <p class="text-xs text-[#64748b]">Essayez : drop, bunker, orage, provisoire, ready golf, WHS, Stableford, injouable...</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] px-0.5">
+              ${matches.length} résultat${matches.length > 1 ? 's' : ''} trouvé${matches.length > 1 ? 's' : ''}
+            </div>
+            ${matches.map(m => `
+              <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${m.chapterNumber === '⚡' ? '⚡' : 'Ch. ' + m.chapterNumber} • ${m.chapterTitle}</div>
+                <div class="text-xs font-bold text-[#0f1f2e]">${m.entry.topic}</div>
+                <p class="text-xs text-[#172c40] leading-relaxed">${m.entry.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Situations réelles de parcours -->
+        <div id="sec-rules-situations" class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5 scroll-mt-3">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">⚡ Situations réelles sur le parcours</span>
+            <span class="text-[10px] font-bold text-[#64748b]">Réflexes immédiats</span>
+          </div>
+          <div class="space-y-2">
+            ${REAL_SITUATION_RULES.map(s => `
+              <div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-xs font-bold text-[#0f1f2e]">${s.title}</div>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${s.badge}</span>
+                </div>
+                <p class="text-xs text-[#172c40] leading-relaxed">${s.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- En-tête Chapitres officiels + Tout déplier/replier -->
+        <div class="flex items-center justify-between px-1 pt-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">6 chapitres officiels</span>
+          <button id="toggle-all-rules-btn" onclick="toggleAllRuleChapters()"
+            class="text-[10.5px] font-extrabold text-[#1e3a5f] hover:underline px-2 py-1 rounded-lg hover:bg-[#e2e8f0] active:scale-95">
+            ${state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier'}
+          </button>
+        </div>
+
+        <!-- 6 Chapitres en accordéon natif mobile-first -->
+        <div id="sec-rules-chapitres" class="space-y-2 scroll-mt-3">
+          ${RULES_CHAPTERS.map(ch => `
+            <details class="rule-chapter-details group bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden" ${state.allRuleChaptersExpanded || state.selectedRuleChapterId === ch.id ? 'open' : ''}>
+              <summary class="min-h-[56px] flex items-center justify-between gap-3 px-3.5 py-3 cursor-pointer select-none hover:bg-lime-50/60 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${ch.number}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-[#0f1f2e] leading-snug">${ch.title}</div>
+                    <div class="text-[10.5px] font-medium text-[#64748b] truncate">${ch.subtitle}</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+              </summary>
+              <div class="px-3.5 pb-3.5 pt-2 border-t border-[#e8edf2] space-y-2 bg-[#f4f6f8]/50">
+                ${ch.entries.map(e => `
+                  <div class="rounded-2xl bg-[#ffffff] border border-[#dde4ea] p-3 space-y-1">
+                    <div class="text-xs font-bold text-[#0f1f2e]">${e.topic}</div>
+                    <p class="text-xs text-[#172c40] leading-relaxed">${e.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+
     // =========================================================================
-    // 10. INITIALISATION + ICÔNE ÉCRAN D'ACCUEIL (PWA / FAVICON / APPLE)
+    // 10. INITIALISATION PWA (ICÔNE RENARD DU GREEN + MANIFESTE) & DÉMARRAGE
     // =========================================================================
     function generateSwingoAppIcon() {
-      try {
-        const svgEl = document.getElementById('swingo-logo-svg');
-        if (!svgEl) return;
-        const size = 512;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+      const svgEl = document.getElementById('swingo-logo-svg');
+      if (!svgEl) return;
 
-        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-        bgGrad.addColorStop(0, '#2c1d18');
-        bgGrad.addColorStop(0.55, '#4a291e');
-        bgGrad.addColorStop(1, '#7c3f2b');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, size, size);
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 14;
-        ctx.strokeRect(18, 18, size - 36, size - 36);
+      // Fond Marine ardoise Links & Slate
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#0f1f2e');
+      grad.addColorStop(0.55, '#172c40');
+      grad.addColorStop(1, '#1e3a5f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
 
-        const serializer = new XMLSerializer();
-        let svgStr = serializer.serializeToString(svgEl);
-        if (!svgStr.includes('xmlns=')) {
-          svgStr = svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-        }
-        const img = new Image();
-        img.onload = function () {
-          const pad = 48;
-          ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
-          const pngUrl = canvas.toDataURL('image/png');
-          const iconLink = document.getElementById('app-icon');
-          const appleLink = document.getElementById('apple-touch-icon');
-          if (iconLink) iconLink.href = pngUrl;
-          if (appleLink) appleLink.href = pngUrl;
+      // Liseré doré-lime interne
+      ctx.strokeStyle = 'rgba(163, 230, 53, 0.45)';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, size - 48, size - 48);
 
-          const manifest = {
-            name: 'Swingo',
-            short_name: 'Swingo',
-            description: 'Swingo — Ton partenaire de jeu golf',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#2c1d18',
-            theme_color: '#2c1d18',
-            icons: [
-              { src: pngUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestLink = document.getElementById('app-manifest');
-          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      // Cloner et convertir le SVG mascotte en data URL
+      const svgClone = svgEl.cloneNode(true);
+      svgClone.setAttribute('width', '380');
+      svgClone.setAttribute('height', '380');
+      const svgString = new XMLSerializer().serializeToString(svgClone);
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, (size - 380) / 2, (size - 380) / 2, 380, 380);
+        const pngDataUrl = canvas.toDataURL('image/png');
+
+        const faviconEl = document.getElementById('app-icon');
+        if (faviconEl) faviconEl.href = pngDataUrl;
+
+        const appleEl = document.getElementById('apple-touch-icon');
+        if (appleEl) appleEl.href = pngDataUrl;
+
+        // Manifeste PWA dynamique
+        const manifest = {
+          name: 'Swingo',
+          short_name: 'Swingo',
+          description: 'Ton partenaire de jeu — Météo, Practice, Parcours & Règles',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0f1f2e',
+          theme_color: '#0f1f2e',
+          icons: [
+            { src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
         };
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-      } catch (e) {}
+        const manifestEl = document.getElementById('app-manifest');
+        if (manifestEl) {
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          manifestEl.href = URL.createObjectURL(blob);
+        }
+      };
+      img.src = svgDataUrl;
     }
 
-    function initApp() {
+    document.addEventListener('DOMContentLoaded', () => {
       generateSwingoAppIcon();
-      renderView('home');
+      navigateTo('home');
       fetchLiveWeather(false);
-    }
-
-    window.addEventListener('DOMContentLoaded', initApp);
+    });
   </script>
 </body>
 </html>
