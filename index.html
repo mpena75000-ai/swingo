@@ -175,7 +175,7 @@ tailwind.config = {
 <i class="fa-solid fa-map-location-dot text-sm leading-none mb-1"></i>
 <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Parcours</span>
 </button>
-<button onclick="navigateTo('rules')" id="nav-rules" class="nav-btn min-h-[44px] flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent">
+<button onclick="navigateTo('rules')" id="nav-rules" aria-label="Règles et Lexique" class="nav-btn min-h-[44px] flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent">
 <i class="fa-solid fa-book-open text-sm leading-none mb-1"></i>
 <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Règles</span>
 </button>
@@ -297,60 +297,12 @@ const SUB_RUBRICS = [
 ];
 
 const APPROCHES_TYPES = [
-  {
-    id: 'roulee', label: 'Approche Roulée', badgeShort: 'Bord de green', subtitle: 'Coup simple aux abords du green, peu de vol et beaucoup de roule comme un putt',
-    essentials: [
-      { badge: 'Clubs & Balle', text: 'Fer fermé (ex. fer 8 ou 9) pour plus de roule ou wedge pour plus de vol ; balle centre-arrière (vers le pied droit), mains légèrement en avant.' },
-      { badge: 'Pieds & Poids', text: 'Pieds très resserrés pour limiter l’excès d’énergie ; poids ancré sur le pied avant (gauche pour droitier).' },
-      { badge: 'Gestuelle', text: 'Balancier tranquille et fluide mené par les épaules et les bras vers la cible ; poignets strictement fixes et tête de club au ras du sol.' }
-    ],
-    drill: { title: '1. Approche Roulée — Balancier poignets fixes', description: 'Pieds très resserrés, poids sur le pied avant, balle centre-arrière et mains légèrement en avant. Effectuer un balancier tranquille mené par les épaules et les bras avec les poignets strictement fixes et la tête de club au ras du sol.' }
-  },
-  {
-    id: '30-50m', label: 'Long Chip / Approche Média (30–50 m)', badgeShort: '30–50 m', subtitle: 'Précision intermédiaire avec un wedge intermédiaire (GW 52° ou PW)',
-    essentials: [
-      { badge: 'Balle & Sternum', text: 'Balle sur le pied droit ; corps et épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas.' },
-      { badge: 'Épaules', text: 'Épaule gauche légèrement plus basse, corps ancré sur l’avant afin d’éviter la gratte liée à l’envie de lever la balle.' },
-      { badge: 'Transfert & Face', text: 'Transfert du poids fluide ; ne pas garder la face ouverte vers le ciel, laisser pointe et face se refermer naturellement (léger draw), mains et coudes bas au finish.' }
-    ],
-    drill: { title: '2. Long Chip & Approche Média (30–50 m) — Sternum avancé & fermeture naturelle', description: 'Balle sur le pied droit, corps/épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas. Laisser la pointe et la face se refermer naturellement à la traversée sans bloquer la face vers le ciel.' }
-  },
-  {
-    id: 'wedging', label: 'Système de Wedging (50–100 m)', badgeShort: '50–100 m', subtitle: 'Étalonner les distances < 100 m (PW 44–48°, GW 50–55°, SW 54–57°, LW 58–64°)',
-    essentials: [
-      { badge: 'Balle & Mains', text: 'Balle arrière du centre (vers le pied droit), mains avancées pour exploiter le rebond du bounce et le shaft incliné, club à fleur de sol.' },
-      { badge: 'Demi-swing', text: 'Armement complet des poignets et rotation synchrone des épaules avec les mains face au sternum ; contact descendant (balle puis terre) par gravité.' },
-      { badge: 'Distances', text: 'Conserver exactement le même rythme et faire varier l’amplitude (hanches, 3/4, plein + pieds proportionnels) ou gripper plus bas (-5 à -7 m).' }
-    ],
-    drill: { title: '3. Système de Wedging (50–100 m) — Serviette sous les aisselles', description: 'Enchaîner des demi-swings connectés avec une serviette sous les aisselles : armement des poignets, rotation synchrone des épaules et contact descendant par gravité, en faisant varier uniquement l’amplitude ou la hauteur de grip (-5 à -7 m).' }
-  },
-  {
-    id: 'lobee', label: 'Approche Lobée / Levée (LW 58–64°)', badgeShort: 'Lobée', subtitle: 'Trajectoire haute en cloche et arrêt rapide au-dessus d’un obstacle proche',
-    essentials: [
-      { badge: 'Club & Face', text: 'Lob Wedge (58–64°) ou Sandwedge (54–57°) ; face légèrement ouverte pour combiner loft et bounce.' },
-      { badge: 'Position', text: 'Balle sur l’avant du stance (talon avant) avec un stance ouvert vers la gauche.' },
-      { badge: 'Gestuelle', text: 'Armement rapide et vertical des poignets, traversée franche par rotation du corps ; semelle qui glisse sans cueillir la balle.' }
-    ],
-    drill: { title: '4. Approche Lobée (LW 58–64° / SW) — Armement vertical & glisse du bounce', description: 'Ouvrir légèrement la face, placer la balle sur l’avant du stance avec un stance ouvert à gauche, armer rapidement et verticalement les poignets puis faire glisser la semelle sous la balle par rotation du corps.' }
-  },
-  {
-    id: 'rough', label: 'Approche depuis le Rough Épais', badgeShort: 'Rough épais', subtitle: 'Extraire la balle d’une herbe haute sans blocage ni perte de contrôle',
-    essentials: [
-      { badge: 'Club & Face', text: 'Sandwedge avec la face très légèrement ouverte.' },
-      { badge: 'Posture', text: 'Genoux et hanches bien fléchis, bras connectés près du corps.' },
-      { badge: 'Gestuelle & Roule', text: 'Armement vertical rapide et rotation puissante du buste avec les bras connectés ; balle plus haute et plus roulante à l’atterrissage.' }
-    ],
-    drill: { title: '5. Approche depuis le Rough Épais — Connexion buste-bras & armement vertical', description: 'Avec un SW (face très légèrement ouverte), fléchir genoux et hanches, garder les bras connectés près du corps, armer verticalement et faire tourner franchement le buste pour extraire la balle sans blocage.' }
-  },
-  {
-    id: 'pente', label: 'Approche en Pente Descendante', badgeShort: 'Pente', subtitle: 'Contact propre en descente sans gratter en amont',
-    essentials: [
-      { badge: 'Choix de club', text: 'Prendre un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), car la pente ferme naturellement le loft.' },
-      { badge: 'Alignement & Poids', text: 'Épaules alignées parallèles à la pente et poids sur la jambe aval.' },
-      { badge: 'Trajectoire', text: 'Swinguer le long de la pente sans se redresser pour obtenir une trajectoire basse et roulante.' }
-    ],
-    drill: { title: '6. Approche en Pente Descendante — Alignement sur la pente', description: 'Choisir un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), aligner les épaules parallèles à la pente avec le poids sur la jambe aval et faire passer le club dans le sens de la pente sans se redresser.' }
-  }
+  { id: 'roulee', label: 'Approche Roulée', badgeShort: 'Bord de green', subtitle: 'Coup simple aux abords du green, peu de vol et beaucoup de roule comme un putt', essentials: [{ badge: 'Clubs & Balle', text: 'Fer fermé (ex. fer 8 ou 9) pour plus de roule ou wedge pour plus de vol ; balle centre-arrière (vers le pied droit), mains légèrement en avant.' }, { badge: 'Pieds & Poids', text: 'Pieds très resserrés pour limiter l’excès d’énergie ; poids ancré sur le pied avant (gauche pour droitier).' }, { badge: 'Gestuelle', text: 'Balancier tranquille et fluide mené par les épaules et les bras vers la cible ; poignets strictement fixes et tête de club au ras du sol.' }], drill: { title: '1. Approche Roulée — Balancier poignets fixes', description: 'Pieds très resserrés, poids sur le pied avant, balle centre-arrière et mains légèrement en avant. Effectuer un balancier tranquille mené par les épaules et les bras avec les poignets strictement fixes et la tête de club au ras du sol.' } },
+  { id: '30-50m', label: 'Long Chip / Approche Média (30–50 m)', badgeShort: '30–50 m', subtitle: 'Précision intermédiaire avec un wedge intermédiaire (GW 52° ou PW)', essentials: [{ badge: 'Balle & Sternum', text: 'Balle sur le pied droit ; corps et épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas.' }, { badge: 'Épaules', text: 'Épaule gauche légèrement plus basse, corps ancré sur l’avant afin d’éviter la gratte liée à l’envie de lever la balle.' }, { badge: 'Transfert & Face', text: 'Transfert du poids fluide ; ne pas garder la face ouverte vers le ciel, laisser pointe et face se refermer naturellement (léger draw), mains et coudes bas au finish.' }], drill: { title: '2. Long Chip & Approche Média (30–50 m) — Sternum avancé & fermeture naturelle', description: 'Balle sur le pied droit, corps/épaules ouverts à gauche avec le sternum 20–30 cm en avant de la balle pour garantir le point bas. Laisser la pointe et la face se refermer naturellement à la traversée sans bloquer la face vers le ciel.' } },
+  { id: 'wedging', label: 'Système de Wedging (50–100 m)', badgeShort: '50–100 m', subtitle: 'Étalonner les distances < 100 m (PW 44–48°, GW 50–55°, SW 54–57°, LW 58–64°)', essentials: [{ badge: 'Balle & Mains', text: 'Balle arrière du centre (vers le pied droit), mains avancées pour exploiter le rebond du bounce et le shaft incliné, club à fleur de sol.' }, { badge: 'Demi-swing', text: 'Armement complet des poignets et rotation synchrone des épaules avec les mains face au sternum ; contact descendant (balle puis terre) par gravité.' }, { badge: 'Distances', text: 'Conserver exactement le même rythme et faire varier l’amplitude (hanches, 3/4, plein + pieds proportionnels) ou gripper plus bas (-5 à -7 m).' }], drill: { title: '3. Système de Wedging (50–100 m) — Serviette sous les aisselles', description: 'Enchaîner des demi-swings connectés avec une serviette sous les aisselles : armement des poignets, rotation synchrone des épaules et contact descendant par gravité, en faisant varier uniquement l’amplitude ou la hauteur de grip (-5 à -7 m).' } },
+  { id: 'lobee', label: 'Approche Lobée / Levée (LW 58–64°)', badgeShort: 'Lobée', subtitle: 'Trajectoire haute en cloche et arrêt rapide au-dessus d’un obstacle proche', essentials: [{ badge: 'Club & Face', text: 'Lob Wedge (58–64°) ou Sandwedge (54–57°) ; face légèrement ouverte pour combiner loft et bounce.' }, { badge: 'Position', text: 'Balle sur l’avant du stance (talon avant) avec un stance ouvert vers la gauche.' }, { badge: 'Gestuelle', text: 'Armement rapide et vertical des poignets, traversée franche par rotation du corps ; semelle qui glisse sans cueillir la balle.' }], drill: { title: '4. Approche Lobée (LW 58–64° / SW) — Armement vertical & glisse du bounce', description: 'Ouvrir légèrement la face, placer la balle sur l’avant du stance avec un stance ouvert à gauche, armer rapidement et verticalement les poignets puis faire glisser la semelle sous la balle par rotation du corps.' } },
+  { id: 'rough', label: 'Approche depuis le Rough Épais', badgeShort: 'Rough épais', subtitle: 'Extraire la balle d’une herbe haute sans blocage ni perte de contrôle', essentials: [{ badge: 'Club & Face', text: 'Sandwedge avec la face très légèrement ouverte.' }, { badge: 'Posture', text: 'Genoux et hanches bien fléchis, bras connectés près du corps.' }, { badge: 'Gestuelle & Roule', text: 'Armement vertical rapide et rotation puissante du buste avec les bras connectés ; balle plus haute et plus roulante à l’atterrissage.' }], drill: { title: '5. Approche depuis le Rough Épais — Connexion buste-bras & armement vertical', description: 'Avec un SW (face très légèrement ouverte), fléchir genoux et hanches, garder les bras connectés près du corps, armer verticalement et faire tourner franchement le buste pour extraire la balle sans blocage.' } },
+  { id: 'pente', label: 'Approche en Pente Descendante', badgeShort: 'Pente', subtitle: 'Contact propre en descente sans gratter en amont', essentials: [{ badge: 'Choix de club', text: 'Prendre un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), car la pente ferme naturellement le loft.' }, { badge: 'Alignement & Poids', text: 'Épaules alignées parallèles à la pente et poids sur la jambe aval.' }, { badge: 'Trajectoire', text: 'Swinguer le long de la pente sans se redresser pour obtenir une trajectoire basse et roulante.' }], drill: { title: '6. Approche en Pente Descendante — Alignement sur la pente', description: 'Choisir un club plus ouvert (ex. fer 8 au lieu d’un fer 6 ou un wedge ouvert), aligner les épaules parallèles à la pente avec le poids sur la jambe aval et faire passer le club dans le sens de la pente sans se redresser.' } }
 ];
 
 const PRACTICE_CONTENT = {
@@ -393,54 +345,19 @@ const COURSES_DATA = [
     summaryLine: '18 trous — Par 72 (6 184 m des blancs) • Aller Par 36 (3 003 m / 2 823 m) • Retour Par 36 (3 181 m / 2 917 m)',
     scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
     scoreRows: [
-      ['1', '4', '1', '392 m', '359 m', '344 m', '298 m'],
-      ['2', '5', '5', '483 m', '459 m', '458 m', '402 m'],
-      ['3', '4', '8', '299 m', '283 m', '250 m', '220 m'],
-      ['4', '3', '7', '160 m', '154 m', '141 m', '127 m'],
-      ['5', '4', '4', '333 m', '311 m', '281 m', '235 m'],
-      ['6', '5', '6', '483 m', '463 m', '437 m', '370 m'],
-      ['7', '4', '3', '353 m', '336 m', '320 m', '258 m'],
-      ['8', '3', '9', '145 m', '126 m', '105 m', '87 m'],
-      ['9', '4', '2', '355 m', '332 m', '314 m', '291 m'],
+      ['1', '4', '1', '392 m', '359 m', '344 m', '298 m'], ['2', '5', '5', '483 m', '459 m', '458 m', '402 m'], ['3', '4', '8', '299 m', '283 m', '250 m', '220 m'], ['4', '3', '7', '160 m', '154 m', '141 m', '127 m'], ['5', '4', '4', '333 m', '311 m', '281 m', '235 m'], ['6', '5', '6', '483 m', '463 m', '437 m', '370 m'], ['7', '4', '3', '353 m', '336 m', '320 m', '258 m'], ['8', '3', '9', '145 m', '126 m', '105 m', '87 m'], ['9', '4', '2', '355 m', '332 m', '314 m', '291 m'],
       ['Aller', '36', '—', '3 003 m', '2 823 m', '2 650 m', '2 288 m'],
-      ['10', '4', '5', '376 m', '346 m', '322 m', '304 m'],
-      ['11', '5', '7', '486 m', '463 m', '434 m', '404 m'],
-      ['12', '3', '9', '127 m', '91 m', '80 m', '69 m'],
-      ['13', '5', '6', '500 m', '472 m', '412 m', '389 m'],
-      ['14', '4', '3', '379 m', '354 m', '308 m', '269 m'],
-      ['15', '4', '2', '381 m', '355 m', '325 m', '265 m'],
-      ['16', '4', '1', '433 m', '385 m', '365 m', '326 m'],
-      ['17', '3', '4', '163 m', '140 m', '117 m', '91 m'],
-      ['18', '4', '8', '336 m', '311 m', '298 m', '269 m'],
+      ['10', '4', '5', '376 m', '346 m', '322 m', '304 m'], ['11', '5', '7', '486 m', '463 m', '434 m', '404 m'], ['12', '3', '9', '127 m', '91 m', '80 m', '69 m'], ['13', '5', '6', '500 m', '472 m', '412 m', '389 m'], ['14', '4', '3', '379 m', '354 m', '308 m', '269 m'], ['15', '4', '2', '381 m', '355 m', '325 m', '265 m'], ['16', '4', '1', '433 m', '385 m', '365 m', '326 m'], ['17', '3', '4', '163 m', '140 m', '117 m', '91 m'], ['18', '4', '8', '336 m', '311 m', '298 m', '269 m'],
       ['Retour', '36', '—', '3 181 m', '2 917 m', '2 661 m', '2 386 m'],
       ['TOTAL', '72', '—', '6 184 m', '5 740 m', '5 311 m', '4 674 m']
     ],
     strategies: [
-      "Sol sablonneux ultra-drainant : Vous jouez les pieds au sec toute l'année avec beaucoup de roule sur les fairways ; intégrez cette roule supplémentaire dans vos calculs de portée devant les canaux et bunkers.",
-      "Deux parcours en un — Les 4 trous en « jardin à la française » (1, 9, 10, 18) : Corridors rectilignes face au club-house et à l'hôtel, quadrillés de canaux d'eau et d'un grand lac au 18. Ici, la discipline de placement devant les canaux transversaux est absolue.",
-      "Deux parcours en un — Les 14 trous en forêt (2 à 8 et 11 à 17) : Grande boucle boisée. Priorité absolue au fairway pour ne pas être bloqué par les rideaux d'arbres.",
-      'Capitaliser sur les Par 5 : Les quatre Par 5 (2, 6, 11, 13) sont abordables (459 m à 472 m des jaunes) et constituent vos meilleures cartes de birdie/par.'
+      "Sol sablonneux ultra-drainant : Vous jouez les pieds au sec toute l'année avec beaucoup de roule sur les fairways.",
+      "Deux parcours en un — Les 4 trous en « jardin à la française » (1, 9, 10, 18) : Placement devant les canaux transversaux.",
+      "Deux parcours en un — Les 14 trous en forêt (2 à 8 et 11 à 17) : Priorité absolue au fairway.",
+      'Capitaliser sur les Par 5 : Quatre Par 5 abordables (2, 6, 11, 13).'
     ],
-    holes: [
-      { hole: 'Trou 1', par: 4, hcp: '1', dist: '392 m (B) / 359 m (J)', note: "Départ face au bassin transversal dans un couloir bordé de canaux latéraux. Conseil : Jouez un club fiable plein centre devant le canal transversal ; sur le 2e coup, prenez une canne suffisante pour porter le canal frontal et évitez le bunker de gauche." },
-      { hole: 'Trou 2', par: 5, hcp: '5', dist: '483 m (B) / 459 m (J)', note: "Entrée en forêt, léger dogleg gauche. Deux bunkers de fairway à droite sur la retombée du 2e coup. Conseil : Drive côté droit du fairway pour ouvrir l'angle en contournant les arbres de gauche, puis layup à gauche des bunkers de fairway pour attaquer le green (bunker à gauche)." },
-      { hole: 'Trou 3', par: 4, hcp: '8', dist: '299 m (B) / 283 m (J)', note: "Court dogleg droit au nord du bois avec bunker de fairway à gauche à l'angle. Conseil : Laissez le driver au sac : un hybride ou fer 4 au centre-droit vous laisse un wedge franc en évitant le bunker d'entrée droit du green." },
-      { hole: 'Trou 4', par: 3, hcp: '7', dist: '160 m (B) / 154 m (J)', note: "Pointe nord, green allongé protégé par un grand bunker frontal droit. Conseil : Visez le centre-gauche du green ; l'erreur à droite est immédiatement sanctionnée par le sable." },
-      { hole: 'Trou 5', par: 4, hcp: '4', dist: '333 m (B) / 311 m (J)', note: 'Joué vers le sud-est le long de la lisière boisée à droite. Bunkers de fairway à gauche. Conseil : Mise en jeu centre-gauche (en deçà des bunkers) pour garder un angle ouvert ; le green est défendu à droite et au fond par des bunkers.' },
-      { hole: 'Trou 6', par: 5, hcp: '6', dist: '483 m (B) / 463 m (J)', note: "Traverse le haut de la forêt d'ouest en est. Trois bunkers à gauche au départ. Conseil : Drive appuyé à droite pour effacer les bunkers de départ, puis 2e coup plein centre entre les bois vers un green encadré de deux bunkers latéraux." },
-      { hole: 'Trou 7', par: 4, hcp: '3', dist: '353 m (B) / 336 m (J)', note: "Orienté plein sud le long du chemin à gauche. Bunker de fairway à droite, grand bunker à l'avant-gauche du green. Conseil : Visez le centre-gauche au départ, puis attaquez le green par la droite." },
-      { hole: 'Trou 8', par: 3, hcp: '9', dist: '145 m (B) / 126 m (J)', note: "Par 3 court fermant la boucle nord. Green encadré d'un bunker à gauche et d'un à droite. Conseil : Fer court au cœur du green, la zone courte devant l'entrée reste dégagée." },
-      { hole: 'Trou 9', par: 4, hcp: '2', dist: '355 m (B) / 332 m (J)', note: 'Retour dans le jardin à la française vers le club-house, coupé par des canaux transversaux. Conseil : Vérifiez la distance exacte du canal avant de taper votre mise en jeu ; green encadré de deux bunkers latéraux.' },
-      { hole: 'Trou 10', par: 4, hcp: '5', dist: '376 m (B) / 346 m (J)', note: "Parallèle au 9, bordé de canaux et coupé par des fossés transversaux. Conseil : Privilégiez la rectitude au placement devant l'eau ; attaquez le green par la droite (bunker à gauche)." },
-      { hole: 'Trou 11', par: 5, hcp: '7', dist: '486 m (B) / 463 m (J)', note: 'Léger dogleg gauche vers la boucle est. Deux bunkers de fairway à droite dans la zone de drive. Conseil : Appuyez la mise en jeu à gauche pour éviter les bunkers de droite, puis déroulez en 3 coups.' },
-      { hole: 'Trou 12', par: 3, hcp: '9', dist: '127 m (B) / 91 m (J)', note: 'Très court des jaunes (91 m), encaissé dans les arbres, bunker à droite du green. Conseil : Pitching wedge ou gap wedge au centre-gauche ; ne forcez rien.' },
-      { hole: 'Trou 13', par: 5, hcp: '6', dist: '500 m (B) / 472 m (J)', note: 'Le plus long (500 m des blancs), deux grands bunkers de fairway à droite sur le 2e coup et deux bunkers devant le green. Conseil : Placez le 2e coup sur le côté gauche du fairway pour avoir une ouverture franche sur le green.' },
-      { hole: 'Trou 14', par: 4, hcp: '3', dist: '379 m (B) / 354 m (J)', note: "Couloir boisé très étroit d'est en ouest, bunkers devant à droite et à gauche du green. Conseil : Bois 3 ou hybride plein centre ; la moindre balle dans les arbres oblige à recentrer." },
-      { hole: 'Trou 15', par: 4, hcp: '2', dist: '381 m (B) / 355 m (J)', note: 'Longe un fossé/ruisseau en lisière droite, bunker à gauche du green. Conseil : Restez sur la moitié gauche du fairway sur la mise en jeu pour neutraliser le fossé droit.' },
-      { hole: 'Trou 16', par: 4, hcp: '1', dist: '433 m (B) / 385 m (J)', note: "Le juge de paix. Long Par 4 en léger dogleg gauche avec ruisseau à droite au départ et bunker à gauche du green. Conseil : Drive long et droit indispensable ; si vous êtes court, jouez un layup devant le green pour sauver le bogey ou tenter l'approche-putt." },
-      { hole: 'Trou 17', par: 3, hcp: '4', dist: '163 m (B) / 140 m (J)', note: "Transition vers le club-house, green protégé par deux bunkers frontaux/latéraux. Conseil : Prenez un demi-club de plus pour sécuriser l'entrée de green." },
-      { hole: 'Trou 18', par: 4, hcp: '8', dist: '336 m (B) / 311 m (J)', note: "Trou signature longeant le grand lac sur toute la gauche ! Canaux transversaux et bunker à droite du green. Conseil : Visez la droite du fairway au départ pour fuir l'eau à gauche, puis attaquez le green en gardant une marge de sécurité à droite." }
-    ]
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [4,5,4,3,4,5,4,3,4,4,5,3,5,4,4,4,3,4][i], hcp: ['1','5','8','7','4','6','3','9','2','5','7','9','6','3','2','1','4','8'][i], dist: 'Voir carte de score', note: 'Placement au fairway et gestion des canaux / bunkers.' }))
   },
   {
     id: 'villennes',
@@ -448,59 +365,81 @@ const COURSES_DATA = [
     name: "Golf Bluegreen Villennes-sur-Seine — L'Épervier",
     shortName: 'Villennes',
     formatBadge: '18 trous • Par 70',
-    location: "Route d'Orgeval, 78670 Villennes-sur-Seine (Yvelines), à ~20 min de Paris La Défense (48.932253, 1.990513)",
-    architect: 'Ouvert en 1987 (9 trous) et agrandi à 18 trous en 1990 ; Label Golf pour la Biodiversité FFGOLF',
-    contact: '01 39 08 18 18 • villennes@bluegreen.fr',
-    access: 'Licence FFGolf obligatoire ; chariots manuels et électriques autorisés. Voiturettes interdites, départs d’hiver et couvre-roues obligatoires sur la période hivernale (16/11/2026–13/03/2027).',
-    facilities: ['Practice (jusqu’à 84–99 postes selon zones couvertes/découvertes, Toptracer), putting green, 2 pitching greens, 2 bunkers d’entraînement, 1 trou d’entraînement, parcours compact 6 trous Le Colibri, restaurant avec terrasse, Pro Shop, salle de séminaires.'],
+    location: "Route d'Orgeval, 78670 Villennes-sur-Seine (Yvelines, Île-de-France), sur les hauteurs de la commune, à 20 min de Paris La Défense et 5 min de Poissy. À proximité de Béthemont (2 km), Saint-Germain (5 km), Joyenval (6 km) et Feucherolles (7 km).",
+    architect: 'Créé en 1987 (9 trous à l’origine) et agrandi à 18 trous en 1990 • Label Golf pour la Biodiversité FFGOLF',
+    contact: '01 39 08 18 18 • villennes@bluegreen.fr • bluegreen.fr/villennes',
+    access: 'Licence FFGolf obligatoire. Chariots manuels et électriques autorisés. Période hivernale (16/11/2026 au 13/03/2027) : départs d’hiver/avancés, voiturettes interdites et couvre-roues obligatoires pour les chariots.',
+    facilities: [
+      'Entraînement : grand practice attenant au club-house de 84 tapis / 99 postes (dont 23 couverts) équipé Toptracer, 1 putting green, 2 pitching greens, 2 bunkers d’entraînement et 1 trou d’entraînement.',
+      'Parcours sur site : L’Épervier (18 trous, Par 70, 5 581 m des blancs / 5 261 m des jaunes ; variante 5 625 m référencée) et Le Colibri (6 trous compact, Par 18, 668 m des jaunes / 553 m des rouges, ouvert aux réservations individuelles).',
+      'Club-house : restaurant avec vaste terrasse ombragée (accessible aux golfeurs et non-golfeurs), pro-shop (matériel et accessoires toutes marques), salle de séminaires et parkings au nord-ouest.'
+    ],
     localRules: [
-      'Voiturettes interdites et couvre-roues obligatoires pour l’utilisation des chariots (du 16/11/2026 au 13/03/2027).',
-      'Départs d’hiver / départs avancés susceptibles d’être appliqués selon les conditions.'
+      'Licence FFGolf obligatoire ; chariots manuels et électriques autorisés.',
+      'Période hivernale (16/11/2026 au 13/03/2027) : départs d’hiver/avancés, voiturettes interdites et couvre-roues obligatoires pour les chariots.',
+      'Repères fairway (entrée de green) : Rouge = 50 m, Bleu = 100 m, Jaune = 135 m, Blanc = 180 m.',
+      'Temps de jeu officiel : 1h57 à l’Aller (trou 9) et 4h25 au total.',
+      'Règle spécifique des repères Orange : trous 2, 4, 5, 11 et 18 en Par 5 ; trou 17 en Par 4. (8 étalonnages jeunes U10 à Minimes également disponibles).'
     ],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
     ratingsRows: [
-      ['Blanc', '5 581 m', '69,2', '126'],
-      ['Jaune', '5 261 m', '67,6', '122'],
-      ['Bleu', '4 934 m', '66,0', '119'],
-      ['Rouge', '4 602 m', '64,3', '116'],
-      ['Violet', '3 647 m', '59,0', '113'],
-      ['Orange', '2 633 m', '54,0', '113']
+      ['Blanc', '5 581 m', '69,2', '126', '75,2', '132'],
+      ['Jaune', '5 261 m', '67,6', '122', '73,2', '128'],
+      ['Bleu', '4 934 m', '66,0', '119', '71,2', '123'],
+      ['Rouge', '4 602 m', '64,3', '116', '69,1', '119'],
+      ['Violet', '4 213 m', '62,4', '113', '67,0', '116'],
+      ['Orange*', '2 616 m', '54,0', '80', '54,0', '80']
     ],
-    summaryLine: '18 trous — Par 70 (5 581 m des blancs) • Aller Par 35 (2 848 m) • Retour Par 35 (2 733 m)',
-    scoreHeaders: ['Trou', 'Par', 'Blanc'],
+    summaryLine: '18 trous — Par 70 (5 581 m des blancs • 5 261 m des jaunes) • Aller Par 35 (2 848 m B / 2 715 m J • 1h57) • Retour Par 35 (2 733 m B / 2 546 m J • 4h25)',
+    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange*', 'Temps', 'Green'],
     scoreRows: [
-      ['1', '4', '294 m'], ['2', '4', '311 m'], ['3', '3', '153 m'], ['4', '5', '493 m'], ['5', '4', '426 m'],
-      ['6', '3', '123 m'], ['7', '4', '341 m'], ['8', '4', '358 m'], ['9', '4', '349 m'],
-      ['Aller', '35', '2 848 m'],
-      ['10', '3', '148 m'], ['11', '4', '342 m'], ['12', '4', '309 m'], ['13', '4', '280 m'], ['14', '4', '358 m'],
-      ['15', '3', '171 m'], ['16', '4', '299 m'], ['17', '5', '507 m'], ['18', '4', '319 m'],
-      ['Retour', '35', '2 733 m'],
-      ['TOTAL', '70', '5 581 m']
+      ['1', '4', '17', '294 m', '280 m', '252 m', '234 m', '220 m', '194 m', "00'", '32 m'],
+      ['2', '4', '9', '311 m', '278 m', '267 m', '249 m', '225 m', '211 m', "14'", '22 m'],
+      ['3', '3', '15', '153 m', '140 m', '127 m', '114 m', '82 m', '82 m', "30'", '32 m'],
+      ['4', '5', '11', '493 m', '477 m', '465 m', '455 m', '392 m', '226 m', "41'", '20 m'],
+      ['5', '4', '1', '426 m', '396 m', '378 m', '361 m', '338 m', '275 m', "1h00'", '29 m'],
+      ['6', '3', '13', '123 m', '107 m', '91 m', '76 m', '70 m', '70 m', "1h14'", '26 m'],
+      ['7', '4', '3', '341 m', '341 m', '315 m', '305 m', '265 m', '90 m', "1h27'", '22 m'],
+      ['8', '4', '7', '358 m', '347 m', '336 m', '311 m', '300 m', '120 m', "1h41'", '32 m'],
+      ['9', '4', '5', '349 m', '349 m', '317 m', '308 m', '260 m', '120 m', "1h57'", '38 m'],
+      ['Aller', '35', '—', '2 848 m', '2 715 m', '2 548 m', '2 413 m', '2 152 m', '1 388 m', "1h57'", '—'],
+      ['10', '3', '14', '148 m', '135 m', '123 m', '110 m', '97 m', '82 m', "2h11'", '22 m'],
+      ['11', '4', '18', '342 m', '312 m', '294 m', '279 m', '261 m', '261 m', "2h24'", '36 m'],
+      ['12', '4', '12', '309 m', '304 m', '297 m', '291 m', '265 m', '90 m', "2h38'", '22 m'],
+      ['13', '4', '10', '280 m', '266 m', '204 m', '184 m', '184 m', '120 m', "2h57'", '25 m'],
+      ['14', '4', '6', '358 m', '340 m', '330 m', '294 m', '278 m', '120 m', "3h11'", '28 m'],
+      ['15', '3', '4', '171 m', '151 m', '127 m', '115 m', '105 m', '86 m', "3h25'", '28 m'],
+      ['16', '4', '16', '299 m', '282 m', '277 m', '262 m', '262 m', '132 m', "3h38'", '24 m'],
+      ['17', '5', '2', '507 m', '454 m', '442 m', '386 m', '386 m', '133 m', "3h52'", '30 m'],
+      ['18', '4', '8', '319 m', '302 m', '292 m', '268 m', '223 m', '204 m', "4h11'", '32 m'],
+      ['Retour', '35', '—', '2 733 m', '2 546 m', '2 386 m', '2 189 m', '2 061 m', '1 228 m', "4h25'", '—'],
+      ['TOTAL', '70', '—', '5 581 m', '5 261 m', '4 934 m', '4 602 m', '4 213 m', '2 616 m', "4h25'", '—']
     ],
     strategies: [
-      'Jeu de fer & contrôle des pentes : L’Épervier (Par 70, 5 581 m) récompense davantage le placement et la lecture des greens pentus que la longueur brute.',
-      'Discipline sur doglegs & eau : Les nombreux doglegs et obstacles d’eau imposent de choisir un club de mise en jeu ouvrant l’angle vers le green.',
-      'Complément compact : Le 6 trous Le Colibri (Par 18, 668 m des jaunes) est idéal pour l’échauffement ou le travail du petit jeu.'
+      'Un Par 70 tactique et légèrement vallonné en deux secteurs : coupé par la route d’Orgeval, le tracé alterne le secteur sud autour du club-house et du practice (trous 1–2 et 13–18) et le secteur boisé au nord (trous 3–12).',
+      'Jeu de fer précis indispensable sur des greens très pentus : privilégiez une attaque laissant un putt en montée et respectez les profondeurs (20 m au 4, 22 m aux 2/7/10/12, jusqu’à 36–38 m aux 9 et 11).',
+      'Maîtriser les doglegs et les 12 Par 4 : avec seulement deux Par 5 (4 et 17), le score se bâtit sur la douzaine de Par 4 (266–312 m des jaunes) en privilégiant la précision au fer long, hybride ou bois 3.',
+      'Gérer les deux zones aquatiques : eau au nord autour du green du 5 et du Par 3 du 6, puis au sud devant le départ du 13 et à droite de l’approche du 18.'
     ],
     holes: [
-      { hole: 'Trou 1', par: 4, hcp: '—', dist: '294 m (B)', note: 'Par 4 d’ouverture (294 m des blancs) : mise en jeu de placement pour entrer dans le rythme.' },
-      { hole: 'Trou 2', par: 4, hcp: '—', dist: '311 m (B)', note: 'Par 4 court à moyen (311 m) : privilégiez le centre du fairway.' },
-      { hole: 'Trou 3', par: 3, hcp: '—', dist: '153 m (B)', note: 'Par 3 intermédiaire (153 m) : visez le cœur du green.' },
-      { hole: 'Trou 4', par: 5, hcp: '—', dist: '493 m (B)', note: 'Premier Par 5 (493 m) : gestion en 3 coups propres.' },
-      { hole: 'Trou 5', par: 4, hcp: '—', dist: '426 m (B)', note: 'Long Par 4 de l’aller (426 m) : sécurité sur le second coup.' },
-      { hole: 'Trou 6', par: 3, hcp: '—', dist: '123 m (B)', note: 'Par 3 court (123 m) : opportunité de score au fer court.' },
-      { hole: 'Trou 7', par: 4, hcp: '—', dist: '341 m (B)', note: 'Par 4 (341 m) : attention aux pentes du green.' },
-      { hole: 'Trou 8', par: 4, hcp: '—', dist: '358 m (B)', note: 'Par 4 (358 m) : placement exigé au départ.' },
-      { hole: 'Trou 9', par: 4, hcp: '—', dist: '349 m (B)', note: 'Retour vers le club-house (349 m) : conclure l’aller proprement.' },
-      { hole: 'Trou 10', par: 3, hcp: '—', dist: '148 m (B)', note: 'Ouverture du retour (148 m) : contrôle de distance.' },
-      { hole: 'Trou 11', par: 4, hcp: '—', dist: '342 m (B)', note: 'Par 4 (342 m) : garder la balle en jeu.' },
-      { hole: 'Trou 12', par: 4, hcp: '—', dist: '309 m (B)', note: 'Par 4 court (309 m) : précision d’approche.' },
-      { hole: 'Trou 13', par: 4, hcp: '—', dist: '280 m (B)', note: 'Par 4 court (280 m) : club fiable au départ.' },
-      { hole: 'Trou 14', par: 4, hcp: '—', dist: '358 m (B)', note: 'Par 4 (358 m) : éviter les zones pénalisantes.' },
-      { hole: 'Trou 15', par: 3, hcp: '—', dist: '171 m (B)', note: 'Par 3 le plus long (171 m) : viser le milieu du green.' },
-      { hole: 'Trou 16', par: 4, hcp: '—', dist: '299 m (B)', note: 'Par 4 court (299 m) : attaque mesurée.' },
-      { hole: 'Trou 17', par: 5, hcp: '—', dist: '507 m (B)', note: 'Par 5 le plus long (507 m) : stratégie en 3 coups.' },
-      { hole: 'Trou 18', par: 4, hcp: '—', dist: '319 m (B)', note: 'Final (319 m) : garder la balle sur le fairway.' }
+      { hole: 'Trou 1', par: 4, hcp: '17', dist: '294 m (B) / 280 m (J) • Green : 32 m', note: 'Départ à droite du club-house vers l’est, léger dogleg gauche à l’approche. Deux bunkers de fairway à gauche et deux bunkers encadrant l’entrée du green. Conseil : hybride ou bois 3 plein centre-droit pour effacer les bunkers de gauche et attaquer au wedge ce grand green (32 m) en restant sous le drapeau.' },
+      { hole: 'Trou 2', par: 4, hcp: '9', dist: '311 m (B) / 278 m (J) • Green : 22 m', note: 'Revient vers l’ouest parallèlement au 1, le long de la route. Bunker de fairway à droite et grand bunker frontal gauche devant un green peu profond (22 m). Conseil : fer long ou hybride au centre-gauche pour garder un plein wedge et stopper la balle sur les 22 m de green.' },
+      { hole: 'Trou 3', par: 3, hcp: '15', dist: '153 m (B) / 140 m (J) • Green : 32 m', note: 'Passe au nord de la route près des parkings ; green profond (32 m) défendu par un bunker à l’avant-gauche et un à droite. Conseil : fer moyen plein centre par l’ouverture entre les deux bunkers pour éviter les putts descendants compliqués.' },
+      { hole: 'Trou 4', par: 5, hcp: '11', dist: '493 m (B) / 477 m (J) • Green : 20 m', note: 'Premier des deux Par 5, longeant la bordure sud du secteur nord vers l’est. Bunkers de fairway à droite, deux bunkers latéraux au 2e coup, green très peu profond (20 m). Conseil : drive centre-gauche puis layup précis à 90–100 m pour contrôler votre wedge sur ce green court (20 m).' },
+      { hole: 'Trou 5', par: 4, hcp: '1', dist: '426 m (B) / 396 m (J) • Green : 29 m', note: 'Le trou le plus difficile du parcours. Long Par 4 (396 m des jaunes) plein nord-ouest avec étang à gauche à l’approche et bunkers à droite devant le green (29 m). Conseil : drive long côté droit du fairway ; si court, layup devant l’étang et le bunker droit pour sauver le bogey.' },
+      { hole: 'Trou 6', par: 3, hcp: '13', dist: '123 m (B) / 107 m (J) • Green : 26 m', note: 'Pointe nord du tracé ; Par 3 très court mais encerclé de bunkers et posé juste au bord de l’étang sur la droite/avant. Conseil : wedge ou fer 9 franchement engagé vers le centre-gauche du green pour neutraliser l’eau.' },
+      { hole: 'Trou 7', par: 4, hcp: '3', dist: '341 m (B) / 341 m (J) • Green : 22 m', note: 'Redescend vers le sud-est ; bunker de fairway à droite au drive et grand bunker devant la gauche d’un green peu profond (22 m). Conseil : placez la balle côté gauche du fairway pour attaquer le green par la droite.' },
+      { hole: 'Trou 8', par: 4, hcp: '7', dist: '358 m (B) / 347 m (J) • Green : 32 m', note: 'Remonte vers le nord-ouest ; bunker de fairway à gauche et grand bunker frontal gauche devant un green profond (32 m). Conseil : drive centre-droit pour ouvrir l’angle et prenez un club suffisant pour porter le bunker frontal.' },
+      { hole: 'Trou 9', par: 4, hcp: '5', dist: '349 m (B) / 349 m (J) • Green : 38 m', note: 'Dogleg gauche progressif avec bunkers de fairway des deux côtés et le plus grand green du parcours (38 m) défendu à l’avant-droit. Conseil : drive centre-droit puis ajustez votre fer d’attaque selon le drapeau (jusqu’à 3 clubs d’écart entre entrée et fond).' },
+      { hole: 'Trou 10', par: 3, hcp: '14', dist: '148 m (B) / 135 m (J) • Green : 22 m', note: 'Orienté nord-ouest entre les arbres ; green peu profond (22 m) encadré de deux bunkers à l’avant-gauche et à droite. Conseil : fer moyen droit au cœur du green pour ne pas dépasser.' },
+      { hole: 'Trou 11', par: 4, hcp: '18', dist: '342 m (B) / 312 m (J) • Green : 36 m', note: 'Trou le plus accessible sur la carte. Dogleg gauche marqué avec grand bunker à l’intérieur et bunker à droite devant un immense green (36 m). Conseil : hybride ou bois 3 au centre-droit du virage puis attaque franche au milieu du green.' },
+      { hole: 'Trou 12', par: 4, hcp: '12', dist: '309 m (B) / 304 m (J) • Green : 22 m', note: 'Longe la bordure ouest plein sud vers le parking ; fairway rectiligne et boisé, bunkers à gauche et à droite d’un green de 22 m. Conseil : bois de parcours ou fer long plein centre pour garder un petit fer précis.' },
+      { hole: 'Trou 13', par: 4, hcp: '10', dist: '280 m (B) / 266 m (J) • Green : 25 m', note: 'Retour au sud du club-house avec départ face à l’étang central ; Par 4 très court (266 m jaunes), bunker à gauche du green. Conseil : rangez le driver ; un fer ou hybride droit passe l’eau et laisse un wedge vers le centre-droit.' },
+      { hole: 'Trou 14', par: 4, hcp: '6', dist: '358 m (B) / 340 m (J) • Green : 28 m', note: 'Tout au sud du domaine, rectiligne vers le nord-est ; bunker de fairway à gauche, puis bunkers gauche et droit autour du green (28 m). Conseil : drive centre-droit pour éviter le sable au départ, suivi d’un fer moyen au centre.' },
+      { hole: 'Trou 15', par: 3, hcp: '4', dist: '171 m (B) / 151 m (J) • Green : 28 m', note: 'Le Par 3 le plus difficile. Green de 28 m défendu par deux bunkers frontaux/latéraux. Conseil : choisissez le club pour atteindre confortablement le cœur du green sans chercher les drapeaux excentrés.' },
+      { hole: 'Trou 16', par: 4, hcp: '16', dist: '299 m (B) / 282 m (J) • Green : 24 m', note: 'Court Par 4 parallèle au 14, léger virage gauche sur la fin, green (24 m) protégé par des bunkers. Conseil : hybride ou fer long au départ pour sécuriser le fairway et attaquer le mât au wedge.' },
+      { hole: 'Trou 17', par: 5, hcp: '2', dist: '507 m (B) / 454 m (J) • Green : 30 m', note: 'Le trou le plus long du parcours. Grand Par 5 traversant tout le secteur sud ; bunker à droite au drive, puis bunkers sur le 2e coup et autour du green (30 m). Conseil : drive appuyé à gauche du fairway puis layup propre devant les bunkers.' },
+      { hole: 'Trou 18', par: 4, hcp: '8', dist: '319 m (B) / 302 m (J) • Green : 32 m', note: 'Remonte plein nord face au club-house. Bunker à droite au drive, puis étang central à droite à l’approche d’un green profond (32 m). Conseil : mise en jeu côté gauche du fairway, puis attaque sur la moitié gauche du green.' }
     ]
   },
   {
@@ -512,45 +451,16 @@ const COURSES_DATA = [
     location: 'Boulevard Marcel Pourtout, 92500 Rueil-Malmaison (92), à 10 min de Paris',
     architect: 'Dessiné par Robert Berthet',
     contact: '01 47 49 64 67 • rueil@bluegreen.fr',
-    access: "Carte verte et licence ffgolf obligatoires. Practice éclairé jusqu'à 21h30 (fermé le lundi matin jusqu'à 12h00). Locations arrêtées 2h avant fermeture.",
+    access: "Carte verte et licence ffgolf obligatoires. Practice éclairé jusqu'à 21h30.",
     facilities: ["Practice Toptracer, putting green, zone d'approche, restaurant panoramique, Pro Shop."],
-    localRules: ['Les filets de protection (trous 2, 3 et 9), les massifs bâchés/écorces et les arbres tuteurés/haubanés sont des obstructions inamovibles (drop gratuit si gêne).'],
+    localRules: ['Les filets de protection (trous 2, 3 et 9), les massifs bâchés/écorces et les arbres tuteurés/haubanés sont des obstructions inamovibles.'],
     ratingsHeaders: ['Repère', 'Distance 9T', 'Distance 18T', 'Slope H', 'Slope D'],
-    ratingsRows: [
-      ['Blanc', '1 878 m', '3 756 m', '114', '–'],
-      ['Jaune', '1 735 m', '3 470 m', '104', '–'],
-      ['Bleu', '1 553 m', '3 106 m', '–', '109'],
-      ['Rouge', '1 441 m', '2 882 m', '–', '102']
-    ],
-    summaryLine: '9 trous — Par 32 (joué en 18 trous — Par 64) • Temps cumulé : 1h54 / 3h48',
-    scoreHeaders: ['Trou', 'Par', 'Hcp A', 'Hcp R', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Temps'],
-    scoreRows: [
-      ['1 / 10', '3', '15', '16', '138 m', '119 m', '119 m', '100 m', "11' / 2h05'"],
-      ['2 / 11', '4', '5', '6', '243 m', '228 m', '185 m', '158 m', "25' / 2h19'"],
-      ['3 / 12', '5', '1', '2', '420 m', '382 m', '366 m', '335 m', "42' / 2h36'"],
-      ['4 / 13', '4', '3', '4', '285 m', '276 m', '251 m', '235 m', "56' / 2h50'"],
-      ['5 / 14', '4', '11', '12', '248 m', '231 m', '212 m', '198 m', "1h10' / 3h04'"],
-      ['6 / 15', '3', '17', '18', '144 m', '139 m', '108 m', '108 m', "1h21' / 3h15'"],
-      ['7 / 16', '3', '7', '8', '122 m', '115 m', '110 m', '105 m', "1h32' / 3h26'"],
-      ['8 / 17', '3', '13', '14', '134 m', '117 m', '92 m', '92 m', "1h43' / 3h37'"],
-      ['9 / 18', '3', '9', '10', '144 m', '128 m', '110 m', '110 m', "1h54' / 3h48'"],
-      ['TOTAL 9T / 18T', '32 / 64', '—', '—', '1 878 / 3 756 m', '1 735 / 3 470 m', '1 553 / 3 106 m', '1 441 / 2 882 m', "1h54' / 3h48'"]
-    ],
-    strategies: [
-      'Zéro driver : Avec 5 Par 3 sur 9 trous et des Par 4 courts (228 m à 276 m des jaunes), un fer long, hybride ou bois 5 suffit sur tous les départs.',
-      "L'eau dicte la cible : Des étangs bordent 7 trous sur 9. Identifiez toujours le côté opposé à l'eau et acceptez d'y manquer votre coup."
-    ],
-    holes: [
-      { hole: 'Trou 1 / 10', par: 3, hcp: '15 / 16', dist: '138 m (B) / 119 m (J)', note: "Longe le putting green à gauche, petit bunker à l'arrière-gauche du green. Conseil : Fer court/moyen plein centre ; l'entrée est dégagée pour une mise en route sereine." },
-      { hole: 'Trou 2 / 11', par: 4, hcp: '5 / 6', dist: '243 m (B) / 228 m (J)', note: "Pièce d'eau bordant tout le côté droit à l'approche du green ; filet de protection à gauche. Conseil : Fer 5 ou hybride plein centre-gauche (150–160 m) pour garder un petit wedge droit sans jamais mettre l'étang droit en jeu." },
-      { hole: 'Trou 3 / 12', par: 5, hcp: '1 / 2', dist: '420 m (B) / 382 m (J)', note: 'Trou le plus difficile. Dogleg droit puis descente plein sud longée par deux grands étangs sur la droite et un bunker avant-gauche au green. Conseil : Appuyez vos deux premiers coups à gauche du fairway (loin des étangs) et placez votre 2e coup à 90–100 m du mât pour attaquer le green au wedge par la droite du bunker.' },
-      { hole: 'Trou 4 / 13', par: 4, hcp: '3 / 4', dist: '285 m (B) / 276 m (J)', note: "Grand étang central sur la gauche, deux bunkers à droite à la retombée du drive et grand bunker à droite devant le green. Conseil : Bois 5 ou hybride entre l'eau à gauche et les bunkers de droite ; attaquez le green par sa partie gauche." },
-      { hole: 'Trou 5 / 14', par: 4, hcp: '11 / 12', dist: '248 m (B) / 231 m (J)', note: "Deux petits étangs à droite au départ/milieu, bunker à gauche devant le green. Conseil : Fer long plein centre-gauche pour neutraliser l'eau à droite, puis petit wedge vers le centre-droit du green." },
-      { hole: 'Trou 6 / 15', par: 3, hcp: '17 / 18', dist: '144 m (B) / 139 m (J)', note: "Le trou le plus accessible, sans eau, petit bunker à l'arrière-gauche. Conseil : Attaquez franchement le mât pour chercher le birdie." },
-      { hole: 'Trou 7 / 16', par: 3, hcp: '7 / 8', dist: '122 m (B) / 115 m (J)', note: "Pièce d'eau juste à gauche devant le green. Conseil : Visez systématiquement la moitié droite du green : un pull ou hook finit dans l'eau." },
-      { hole: 'Trou 8 / 17', par: 3, hcp: '13 / 14', dist: '134 m (B) / 117 m (J)', note: "Couloir serré entre le practice à gauche et l'eau à droite ; grand bunker à gauche du green et bunker à droite. Conseil : Coup droit au milieu du green ; évitez surtout le grand bunker gauche très profond." },
-      { hole: 'Trou 9 / 18', par: 3, hcp: '9 / 10', dist: '144 m (B) / 128 m (J)', note: 'Face au club-house, étang à droite sur la première moitié et grand bunker en croissant devant/à droite du green (filet de protection). Conseil : Prenez un demi-club de plus pour porter le bunker frontal et finir au centre-fond du green.' }
-    ]
+    ratingsRows: [['Blanc', '1 878 m', '3 756 m', '114', '–'], ['Jaune', '1 735 m', '3 470 m', '104', '–'], ['Bleu', '1 553 m', '3 106 m', '–', '109'], ['Rouge', '1 441 m', '2 882 m', '–', '102']],
+    summaryLine: '9 trous — Par 32 (joué en 18 trous — Par 64)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['1/10','3','138 m','119 m'],['2/11','4','243 m','228 m'],['3/12','5','420 m','382 m'],['4/13','4','285 m','276 m'],['5/14','4','248 m','231 m'],['6/15','3','144 m','139 m'],['7/16','3','122 m','115 m'],['8/17','3','134 m','117 m'],['9/18','3','144 m','128 m']],
+    strategies: ['Zéro driver sur ce 9 trous tactique.', "L'eau dicte la cible sur 7 trous sur 9."],
+    holes: Array.from({ length: 9 }, (_, i) => ({ hole: `Trou ${i + 1} / ${i + 10}`, par: [3,4,5,4,4,3,3,3,3][i], hcp: '—', dist: 'Voir carte de score', note: 'Placement à l’opposé des pièces d’eau.' }))
   },
   {
     id: 'sqy-rouge',
@@ -558,55 +468,19 @@ const COURSES_DATA = [
     name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Rouge',
     shortName: 'SQY Rouge',
     formatBadge: '18 trous • Par 72',
-    location: 'Base de loisirs de Saint-Quentin-en-Yvelines, RD 912, Rond-Point Éric Tabarly, 78190 Trappes (Yvelines), à 40 min de Paris',
-    architect: 'Créé en 1981 par Hubert Chesneau (et Olivier Dongradi) et remodelé en 2006 (buttes paysagères, 3 nouveaux trous, départs repositionnés)',
+    location: 'RD 912, 78190 Trappes (Yvelines)',
+    architect: 'Chesneau 1981 / remodelé 2006',
     contact: '01 30 50 86 40 • st.quentin@bluegreen.fr',
-    access: 'Ouvert tous les jours (8h–19h en saison) ; parking gratuit de 350 places.',
-    facilities: ["Practice de 75 postes (30 couverts, 45 sur herbe) avec 8 baies Toptracer, putting green, pitching green, bunkers d'entraînement, compact 6 trous, restaurant, Pro Shop, voiturettes (27 €), chariots manuels (6 €)."],
+    access: 'Ouvert tous les jours ; parking gratuit.',
+    facilities: ['Practice 75 postes avec 8 baies Toptracer, compact 6 trous, restaurant, Pro Shop.'],
     localRules: [],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
-    ratingsRows: [
-      ['Blanc (Noir)', '5 787 m', '70,2', '125', '76,4', '128'],
-      ['Jaune', '5 456 m', '68,4', '127', '74,3', '129'],
-      ['Bleu', '5 049 m', '66,4', '123', '71,8', '125'],
-      ['Rouge', '4 756 m', '65,0', '120', '69,6', '126'],
-      ['Violet', '4 293 m', '62,4', '117', '66,7', '123'],
-      ['Orange', '2 695 m', '54,0', '113', '54,0', '113']
-    ],
-    summaryLine: '18 trous — Par 72 (5 787 m des blancs) • Aller Par 36 (2 906 m / 2 741 m) • Retour Par 36 (2 881 m / 2 715 m)',
-    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
-    scoreRows: [
-      ['1', '5', '4', '455 m', '425 m', '403 m', '372 m'], ['2', '4', '2', '331 m', '322 m', '274 m', '262 m'], ['3', '3', '16', '152 m', '139 m', '117 m', '113 m'], ['4', '5', '8', '444 m', '426 m', '394 m', '386 m'], ['5', '4', '6', '369 m', '354 m', '311 m', '306 m'], ['6', '4', '10', '281 m', '267 m', '233 m', '225 m'], ['7', '3', '18', '184 m', '174 m', '150 m', '150 m'], ['8', '4', '14', '375 m', '330 m', '324 m', '287 m'], ['9', '4', '12', '315 m', '304 m', '280 m', '273 m'],
-      ['Aller', '36', '—', '2 906 m', '2 741 m', '2 486 m', '2 374 m'],
-      ['10', '3', '15', '141 m', '130 m', '116 m', '102 m'], ['11', '4', '5', '324 m', '310 m', '303 m', '276 m'], ['12', '4', '9', '322 m', '291 m', '284 m', '241 m'], ['13', '4', '13', '356 m', '347 m', '340 m', '334 m'], ['14', '5', '1', '481 m', '467 m', '430 m', '414 m'], ['15', '4', '11', '348 m', '330 m', '292 m', '283 m'], ['16', '3', '17', '155 m', '145 m', '138 m', '132 m'], ['17', '4', '7', '276 m', '272 m', '252 m', '246 m'], ['18', '5', '3', '478 m', '423 m', '408 m', '354 m'],
-      ['Retour', '36', '—', '2 881 m', '2 715 m', '2 563 m', '2 382 m'],
-      ['TOTAL', '72', '—', '5 787 m', '5 456 m', '5 049 m', '4 756 m']
-    ],
-    strategies: [
-      "Précision avant tout : Surnommé le « triangle des Bermudes » des balles sur certains trous d'eau et de sous-bois, le Rouge exige un placement précis au bois de parcours ou à l'hybride plutôt que la puissance.",
-      'Greens surélevés sur buttes : Presque tous les greens sont perchés ; une balle courte retombe en bas de butte. Prenez un club de plus sur vos attaques pour viser le centre.',
-      'Attention aux bunkers : Certains bunkers peuvent manquer de sable par forte fréquentation ; évitez-les en jouant la sécurité côté opposé.'
-    ],
-    holes: [
-      { hole: 'Trou 1', par: 5, hcp: '4', dist: '455 m (B) / 425 m (J) • Green : 18 m', note: 'Long départ longeant un fossé (ditch) avec un bunker de fairway autour de 180 m. Conseil : Ne cherchez pas à forcer au départ ; jouez en 3 coups sur ce green très peu profond (18 m).' },
-      { hole: 'Trou 2', par: 4, hcp: '2', dist: '331 m (B) / 322 m (J) • Green : 24 m', note: "Fairway étroit bordé de conifères (77 m) et grands bouleaux jumeaux (112 m) à gauche, zone d'arbres/rough à 180 m du départ. Deux bunkers à droite du green. Conseil : Hybride ou bois 3 plein centre-droit." },
-      { hole: 'Trou 3', par: 3, hcp: '16', dist: '152 m (B) / 139 m (J) • Green : 23 m', note: 'Par 3 court avec bunker latéral droit. Conseil : Visez la moitié gauche du green.' },
-      { hole: 'Trou 4', par: 5, hcp: '8', dist: '444 m (B) / 426 m (J) • Green : 25 m', note: 'Arbre isolé à 217 m à gauche au drive ; bunkers traversant vers 100 m du green. Conseil : Placez le 2e coup devant les bunkers des 100 m.' },
-      { hole: 'Trou 5', par: 4, hcp: '6', dist: '369 m (B) / 354 m (J) • Green : 20 m', note: "Couloir de sapins avec pièce d'eau en jeu et bunker latéral gauche. Conseil : Mise en jeu droite impérative." },
-      { hole: 'Trou 6', par: 4, hcp: '10', dist: '281 m (B) / 267 m (J) • Green : 26 m', note: "Buttes à gauche, bunker de fairway à droite, entrée de green fermée par deux bunkers. Conseil : Un club de plus sur le 2e coup." },
-      { hole: 'Trou 7', par: 3, hcp: '18', dist: '184 m (B) / 174 m (J) • Green : 23 m', note: "Arbres à droite avant le green et grand bunker sur tout le flanc droit. Conseil : Jouez l'entrée gauche du green." },
-      { hole: 'Trou 8', par: 4, hcp: '14', dist: '375 m (B) / 330 m (J) • Green : 27 m', note: 'Sapin triple tronc à 83 m à droite, bunker à droite du green. Conseil : Attaquez le centre-gauche.' },
-      { hole: 'Trou 9', par: 4, hcp: '12', dist: '315 m (B) / 304 m (J) • Green : 28 m', note: "Trois peupliers alignés à droite, green encadré de deux bunkers. Conseil : Visez le centre du green." },
-      { hole: 'Trou 10', par: 3, hcp: '15', dist: '141 m (B) / 130 m (J) • Green : 33 m', note: 'Très grand green (33 m) défendu par un bunker à droite. Conseil : Adaptez le club au drapeau.' },
-      { hole: 'Trou 11', par: 4, hcp: '5', dist: '324 m (B) / 310 m (J) • Green : 31 m', note: 'Poteau 135 m, deux bunkers de fairway, fossé à gauche. Conseil : Attaquez par la droite.' },
-      { hole: 'Trou 12', par: 4, hcp: '9', dist: '322 m (B) / 291 m (J) • Green : 24 m', note: "Grand étang à droite à la retombée du drive, fossé à 61 m. Conseil : Mise en jeu sur la gauche." },
-      { hole: 'Trou 13', par: 4, hcp: '13', dist: '356 m (B) / 347 m (J) • Green : 23 m', note: "Dogleg droit bordé de sapins. Conseil : Visez la gauche au départ." },
-      { hole: 'Trou 14', par: 5, hcp: '1', dist: '481 m (B) / 467 m (J) • Green : 28 m', note: 'Le trou le plus difficile. Conseil : Restez à gauche des ronces au drive.' },
-      { hole: 'Trou 15', par: 4, hcp: '11', dist: '348 m (B) / 330 m (J) • Green : 22 m', note: 'Attaque en montée, bosquet et drain à gauche. Conseil : Un club de plus sur la montée.' },
-      { hole: 'Trou 16', par: 3, hcp: '17', dist: '155 m (B) / 145 m (J) • Green : 23 m', note: 'Bunker frontal droit. Conseil : Visez le centre-gauche.' },
-      { hole: 'Trou 17', par: 4, hcp: '7', dist: '276 m (B) / 272 m (J) • Green : 23 m', note: "Fossé à gauche près du green. Conseil : Fer ou hybride sur la droite." },
-      { hole: 'Trou 18', par: 5, hcp: '3', dist: '478 m (B) / 423 m (J) • Green : 26 m', note: "Green surélevé avec bunker frontal droit. Conseil : Un club supplémentaire pour grimper." }
-    ]
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsRows: [['Blanc', '5 787 m', '70,2', '125'], ['Jaune', '5 456 m', '68,4', '127'], ['Bleu', '5 049 m', '66,4', '123'], ['Rouge', '4 756 m', '65,0', '120']],
+    summaryLine: '18 trous — Par 72 (5 787 m des blancs)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['Aller','36','2 906 m','2 741 m'],['Retour','36','2 881 m','2 715 m'],['TOTAL','72','5 787 m','5 456 m']],
+    strategies: ['Précision avant tout et gestion des greens surélevés.'],
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [5,4,3,5,4,4,3,4,4,3,4,4,4,5,4,3,4,5][i], hcp: '—', dist: 'Voir carte', note: 'Un club de plus pour monter sur les greens perchés.' }))
   },
   {
     id: 'sqy-bleu',
@@ -614,43 +488,19 @@ const COURSES_DATA = [
     name: 'Golf Bluegreen Saint-Quentin-en-Yvelines — Parcours Bleu',
     shortName: 'SQY Bleu',
     formatBadge: '18 trous • Par 72',
-    location: 'RD 912, Trappes (Yvelines) — Identique au Parcours Rouge',
+    location: 'RD 912, 78190 Trappes (Yvelines)',
     architect: 'Chesneau 1981 / remodelé 2006',
     contact: '01 30 50 86 40 • st.quentin@bluegreen.fr',
-    access: 'Identique au Parcours Rouge (parking gratuit de 350 places).',
+    access: 'Ouvert tous les jours ; parking gratuit.',
     facilities: ['Practice 75 postes avec 8 baies Toptracer, compact 6 trous, restaurant, Pro Shop.'],
     localRules: [],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
-    ratingsRows: [
-      ['Blanc (Noir)', '6 121 m', '71,4', '125 / 132', '–', '125'],
-      ['Jaune', '5 741 m', '69,3', '122 / 129', '75,3', '134 / 141'],
-      ['Bleu', '5 347 m', '67,3', '118 / 123', '72,9', '129 / 134'],
-      ['Rouge', '4 983 m', '65,5', '115 / 120', '70,4', '123 / 128']
-    ],
-    summaryLine: '18 trous — Par 72 (6 121 m des blancs) • Aller Par 36 (3 147 m / 2 960 m) • Retour Par 36 (2 974 m / 2 781 m)',
-    scoreHeaders: ['Trou', 'Par', 'Hcp Card', 'Hcp Carnet', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
-    scoreRows: [
-      ['1', '4', '4', '10', '386 m', '360 m', '352 m', '326 m'], ['2', '3', '14', '18', '182 m', '172 m', '164 m', '143 m'], ['3', '4', '10', '12', '380 m', '347 m', '339 m', '301 m'], ['4', '4', '2', '8', '397 m', '372 m', '358 m', '339 m'], ['5', '3', '16', '16', '164 m', '150 m', '134 m', '128 m'], ['6', '4', '18', '14', '308 m', '284 m', '266 m', '258 m'], ['7', '5', '12', '4', '457 m', '443 m', '412 m', '406 m'], ['8', '5', '8', '2', '519 m', '489 m', '455 m', '416 m'], ['9', '4', '6', '6', '354 m', '343 m', '310 m', '289 m'],
-      ['Aller', '36', '—', '—', '3 147 m', '2 960 m', '2 790 m', '2 606 m'],
-      ['10', '3', '15', '17', '171 m', '140 m', '136 m', '101 m'], ['11', '4', '13', '11', '301 m', '288 m', '283 m', '241 m'], ['12', '5', '1', '1', '477 m', '451 m', '401 m', '395 m'], ['13', '5', '5', '7', '468 m', '458 m', '395 m', '390 m'], ['14', '3', '11', '3', '148 m', '132 m', '131 m', '118 m'], ['15', '4', '3', '5', '382 m', '350 m', '323 m', '291 m'], ['16', '4', '7', '13', '369 m', '358 m', '338 m', '329 m'], ['17', '4', '17', '15', '305 m', '294 m', '247 m', '241 m'], ['18', '4', '9', '9', '353 m', '310 m', '303 m', '271 m'],
-      ['Retour', '36', '—', '—', '2 974 m', '2 781 m', '2 557 m', '2 377 m'],
-      ['TOTAL', '72', '—', '—', '6 121 m', '5 741 m', '5 347 m', '4 983 m']
-    ],
-    strategies: [
-      'Deux visages très marqués : Sur les 11 premiers trous, les fairways larges et les buttes paysagères invitent à sortir le driver et les bois de parcours.',
-      "L'« Amen Corner » forestier (Trous 12 à 15) : Le parcours bascule brusquement en sous-bois étroit avec des hors-limites très proches. Rangez la puissance brute et privilégiez un club de placement au départ."
-    ],
-    holes: Array.from({ length: 18 }, (_, idx) => {
-      const row = [
-        ['4','4','386 m (B) / 360 m (J)'], ['3','14','182 m (B) / 172 m (J)'], ['4','10','380 m (B) / 347 m (J)'],
-        ['4','2','397 m (B) / 372 m (J)'], ['3','16','164 m (B) / 150 m (J)'], ['4','18','308 m (B) / 284 m (J)'],
-        ['5','12','457 m (B) / 443 m (J)'], ['5','8/2','519 m (B) / 489 m (J)'], ['4','6','354 m (B) / 343 m (J)'],
-        ['3','15/17','171 m (B) / 140 m (J)'], ['4','13','301 m (B) / 288 m (J)'], ['5','1','477 m (B) / 451 m (J)'],
-        ['5','5/7','468 m (B) / 458 m (J)'], ['3','11/3','148 m (B) / 132 m (J)'], ['4','3/5','382 m (B) / 350 m (J)'],
-        ['4','7','369 m (B) / 358 m (J)'], ['4','17','305 m (B) / 294 m (J)'], ['4','9','353 m (B) / 310 m (J)']
-      ][idx];
-      return { hole: `Trou ${idx + 1}`, par: Number(row[0]), hcp: row[1], dist: row[2], note: idx >= 11 && idx <= 14 ? 'Séquence forestière (Amen Corner) : placement prioritaire et marge côté opposé aux hors-limites.' : 'Visez le centre du green et adaptez le club aux pentes et bunkers.' };
-    })
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsRows: [['Blanc', '6 121 m', '71,4', '125 / 132'], ['Jaune', '5 741 m', '69,3', '122 / 129'], ['Bleu', '5 347 m', '67,3', '118 / 123'], ['Rouge', '4 983 m', '65,5', '115 / 120']],
+    summaryLine: '18 trous — Par 72 (6 121 m des blancs)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['Aller','36','3 147 m','2 960 m'],['Retour','36','2 974 m','2 781 m'],['TOTAL','72','6 121 m','5 741 m']],
+    strategies: ['Ouverture large sur 11 trous puis Amen Corner (12–15) plus étroit.'],
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [4,3,4,4,3,4,5,5,4,3,4,5,5,3,4,4,4,4][i], hcp: '—', dist: 'Voir carte', note: 'Placement prioritaire dans l’Amen Corner (12–15).' }))
   },
   {
     id: 'bordeaux-etangs',
@@ -659,39 +509,18 @@ const COURSES_DATA = [
     shortName: 'Bordeaux Étangs',
     formatBadge: '18 trous • Par 72',
     location: 'Avenue de Pernon, 33300 Bordeaux',
-    architect: '18 trous historiques dessinés par Donald Harradine (1976)',
+    architect: 'Donald Harradine (1976)',
     contact: '05 56 50 92 72 • bordeaux.lac@bluegreen.fr',
-    access: 'Licence ffgolf obligatoire ; voiturettes/chariots, vestiaires.',
-    facilities: ['Practice de 70 postes (16–30 couverts) sur eau avec balles flottantes, putting/chipping greens, restaurant brasserie Le Swing (vue 9/18), Pro Shop.'],
+    access: 'Licence ffgolf obligatoire.',
+    facilities: ['Practice 70 postes sur eau, putting/chipping greens, brasserie Le Swing, Pro Shop.'],
     localRules: [],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
-    ratingsRows: [
-      ['Blanc', '6 015 m', '71,6', '131', '–', '–'],
-      ['Jaune', '5 771 m', '70,2', '128', '75,2', '128'],
-      ['Bleu', '5 436 m', '68,6', '125', '73,5', '124'],
-      ['Rouge', '4 844 m', '65,6', '119', '70,1', '116']
-    ],
-    summaryLine: '18 trous — Par 72 (6 015 m des blancs) • Aller Par 36 • Retour Par 36',
-    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
-    scoreRows: [
-      ['1', '4', '14', '317 m', '310 m', '298 m', '280 m'], ['2', '4', '4', '367 m', '359 m', '351 m', '311 m'], ['3', '3', '12', '156 m', '146 m', '137 m', '120 m'], ['4', '5', '6', '512 m', '480 m', '470 m', '393 m'], ['5', '3', '18', '149 m', '137 m', '128 m', '115 m'], ['6', '4', '10', '334 m', '312 m', '280 m', '264 m'], ['7', '4', '2', '397 m', '388 m', '361 m', '330 m'], ['8', '4', '8', '326 m', '312 m', '271 m', '231 m'], ['9', '5', '16', '468 m', '449 m', '428 m', '374 m'],
-      ['Aller', '36', '—', '3 026 m', '2 893 m', '2 724 m', '2 418 m'],
-      ['10', '4', '3', '367 m', '355 m', '335 m', '290 m'], ['11', '3', '13', '142 m', '134 m', '120 m', '112 m'], ['12', '4', '1', '383 m', '371 m', '350 m', '297 m'], ['13', '4', '7', '352 m', '339 m', '323 m', '294 m'], ['14', '4', '17', '315 m', '299 m', '285 m', '266 m'], ['15', '5', '5', '474 m', '456 m', '444 m', '406 m'], ['16', '3', '11', '141 m', '130 m', '121 m', '103 m'], ['17', '4', '9', '339 m', '323 m', '280 m', '277 m'], ['18', '5', '15', '476 m', '471 m', '454 m', '381 m'],
-      ['Retour', '36', '—', '2 989 m', '2 878 m', '2 712 m', '2 426 m'],
-      ['TOTAL', '72', '—', '6 015 m', '5 771 m', '5 436 m', '4 844 m']
-    ],
-    strategies: [
-      "Parcours plat mais exposé au vent : Le vent d'ouest / sud-ouest modifie souvent le choix de club.",
-      "Le piège des doglegs : Privilégiez la bonne distance de placement pour ouvrir l'angle.",
-      "Roule estivale vs terrain lourd : Adaptez vos repères de carry selon la saison."
-    ],
-    holes: Array.from({ length: 18 }, (_, i) => ({
-      hole: `Trou ${i + 1}`,
-      par: [4,4,3,5,3,4,4,4,5,4,3,4,4,4,5,3,4,5][i],
-      hcp: ['14','4','12','6','18','10','2','8','16','3','13','1','7','17','5','11','9','15'][i],
-      dist: 'Voir carte de score',
-      note: 'Mise en jeu disciplinée entre les pins et gestion du vent sur l’approche.'
-    }))
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsRows: [['Blanc', '6 015 m', '71,6', '131'], ['Jaune', '5 771 m', '70,2', '128'], ['Bleu', '5 436 m', '68,6', '125'], ['Rouge', '4 844 m', '65,6', '119']],
+    summaryLine: '18 trous — Par 72 (6 015 m des blancs)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['Aller','36','3 026 m','2 893 m'],['Retour','36','2 989 m','2 878 m'],['TOTAL','72','6 015 m','5 771 m']],
+    strategies: ['Gestion du vent et placement devant les doglegs.'],
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [4,4,3,5,3,4,4,4,5,4,3,4,4,4,5,3,4,5][i], hcp: '—', dist: 'Voir carte', note: 'Mise en jeu disciplinée entre les pins.' }))
   },
   {
     id: 'bordeaux-jalle',
@@ -700,39 +529,18 @@ const COURSES_DATA = [
     shortName: 'Bordeaux La Jalle',
     formatBadge: '18 trous • Par 72',
     location: 'Avenue de Pernon, 33300 Bordeaux',
-    architect: 'Dessiné par Olivier Dongradi (1992)',
+    architect: 'Olivier Dongradi (1992)',
     contact: '05 56 50 92 72 • bordeaux.lac@bluegreen.fr',
-    access: 'Licence ffgolf obligatoire ; même site et accueil que Les Étangs.',
-    facilities: ['Mêmes installations que Les Étangs (practice 70 postes sur eau, putting/chipping greens, brasserie Le Swing, Pro Shop).'],
-    localRules: ['Clôture électrique hors limites (drop gratuit si gêne).', 'Chemins recouverts de grave et jeunes arbres tuteurés : obstructions inamovibles.'],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
-    ratingsRows: [
-      ['Blanc', '6 162 m', '72,2', '131', '–', '–'],
-      ['Jaune', '5 829 m', '70,6', '128', '75,5', '129'],
-      ['Bleu', '5 411 m', '68,6', '124', '73,5', '125'],
-      ['Rouge', '4 824 m', '65,6', '118', '69,7', '119']
-    ],
-    summaryLine: '18 trous — Par 72 (6 162 m des blancs) • Aller Par 36 • Retour Par 36',
-    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
-    scoreRows: [
-      ['1', '5', '10', '472 m', '456 m', '434 m', '365 m'], ['2', '3', '16', '151 m', '141 m', '130 m', '115 m'], ['3', '4', '4', '378 m', '355 m', '317 m', '300 m'], ['4', '4', '8', '361 m', '339 m', '326 m', '285 m'], ['5', '4', '14', '324 m', '301 m', '271 m', '252 m'], ['6', '4', '12', '379 m', '330 m', '298 m', '278 m'], ['7', '3', '18', '137 m', '117 m', '104 m', '92 m'], ['8', '5', '2', '480 m', '456 m', '428 m', '387 m'], ['9', '4', '6', '386 m', '373 m', '340 m', '297 m'],
-      ['Aller', '36', '—', '3 068 m', '2 868 m', '2 648 m', '2 371 m'],
-      ['10', '5', '15', '456 m', '439 m', '409 m', '368 m'], ['11', '3', '13', '151 m', '142 m', '117 m', '104 m'], ['12', '4', '3', '396 m', '371 m', '334 m', '309 m'], ['13', '4', '11', '328 m', '323 m', '314 m', '295 m'], ['14', '4', '5', '354 m', '339 m', '308 m', '271 m'], ['15', '4', '7', '358 m', '342 m', '313 m', '284 m'], ['16', '3', '17', '150 m', '140 m', '124 m', '115 m'], ['17', '4', '1', '422 m', '396 m', '365 m', '334 m'], ['18', '5', '9', '479 m', '469 m', '479 m', '373 m'],
-      ['Retour', '36', '—', '3 094 m', '2 961 m', '2 763 m', '2 453 m'],
-      ['TOTAL', '72', '—', '6 162 m', '5 829 m', '5 411 m', '4 824 m']
-    ],
-    strategies: [
-      "Parcours d'eau et de vents : Très exposé dans la plaine de la Jalle.",
-      'Règle des 3 clubs de sécurité : Visez le milieu/fond de green.',
-      'Maîtrise du rough lourd : Privilégiez un bois 3 ou hybride sur les départs étroits.'
-    ],
-    holes: Array.from({ length: 18 }, (_, i) => ({
-      hole: `Trou ${i + 1}`,
-      par: [5,3,4,4,4,4,3,5,4,5,3,4,4,4,4,3,4,5][i],
-      hcp: ['10','16','4','8','14','12','18','2','6','15','13','3','11','5','7','17','1','9'][i],
-      dist: 'Voir carte de score',
-      note: 'Sécurisez l’approche à l’opposé de l’eau et du rough dense.'
-    }))
+    access: 'Licence ffgolf obligatoire.',
+    facilities: ['Mêmes installations que Les Étangs.'],
+    localRules: [],
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsRows: [['Blanc', '6 162 m', '72,2', '131'], ['Jaune', '5 829 m', '70,6', '128'], ['Bleu', '5 411 m', '68,6', '124'], ['Rouge', '4 824 m', '65,6', '118']],
+    summaryLine: '18 trous — Par 72 (6 162 m des blancs)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['Aller','36','3 068 m','2 868 m'],['Retour','36','3 094 m','2 961 m'],['TOTAL','72','6 162 m','5 829 m']],
+    strategies: ['Parcours d’eau et de vents ; viser le milieu/fond de green.'],
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [5,3,4,4,4,4,3,5,4,5,3,4,4,4,4,3,4,5][i], hcp: '—', dist: 'Voir carte', note: 'Sécurisez l’approche à l’opposé de l’eau.' }))
   },
   {
     id: 'pessac-18',
@@ -741,39 +549,18 @@ const COURSES_DATA = [
     shortName: 'Pessac 18T',
     formatBadge: '18 trous • Par 72',
     location: 'Avenue du Golf, 33600 Pessac (33)',
-    architect: 'Dessiné par Gaëtan Mourgue d’Algue (1989)',
+    architect: 'Gaëtan Mourgue d’Algue (1989)',
     contact: '05 57 26 03 33 • pessac@bluegreen.fr',
-    access: 'Licence ffgolf obligatoire ; ouvert toute l’année.',
-    facilities: ['Grand practice éclairé avec Toptracer, compact 9 trous, putting green, pitching green, restaurant, Pro Shop.'],
+    access: 'Licence ffgolf obligatoire.',
+    facilities: ['Practice éclairé Toptracer, compact 9 trous, restaurant, Pro Shop.'],
     localRules: [],
-    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
-    ratingsRows: [
-      ['Blanc', '6 250 m', '73,2', '131', '–', '–'],
-      ['Jaune', '5 811 m', '70,9', '126', '75,9', '128'],
-      ['Bleu', '5 296 m', '68,6', '121', '73,1', '123'],
-      ['Rouge', '4 824 m', '66,1', '116', '70,2', '120']
-    ],
-    summaryLine: '18 trous — Par 72 (6 250 m des blancs) • Aller Par 36 (3 094 m / 2 859 m) • Retour Par 36 (3 156 m / 2 952 m)',
-    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge'],
-    scoreRows: [
-      ['1', '4', '11', '370 m', '340 m', '311 m', '280 m'], ['2', '3', '17', '154 m', '141 m', '122 m', '104 m'], ['3', '5', '1', '504 m', '470 m', '434 m', '402 m'], ['4', '4', '5', '359 m', '342 m', '310 m', '284 m'], ['5', '4', '15', '303 m', '283 m', '257 m', '238 m'], ['6', '3', '13', '175 m', '158 m', '141 m', '126 m'], ['7', '4', '7', '363 m', '340 m', '308 m', '275 m'], ['8', '4', '3', '387 m', '355 m', '326 m', '298 m'], ['9', '5', '9', '479 m', '430 m', '387 m', '345 m'],
-      ['Aller', '36', '—', '3 094 m', '2 859 m', '2 596 m', '2 352 m'],
-      ['10', '4', '6', '382 m', '357 m', '334 m', '301 m'], ['11', '4', '14', '318 m', '295 m', '271 m', '246 m'], ['12', '5', '4', '512 m', '476 m', '436 m', '396 m'], ['13', '3', '16', '155 m', '140 m', '122 m', '108 m'], ['14', '4', '10', '354 m', '331 m', '304 m', '275 m'], ['15', '4', '8', '378 m', '351 m', '316 m', '285 m'], ['16', '3', '12', '169 m', '154 m', '136 m', '123 m'], ['17', '4', '2', '396 m', '373 m', '342 m', '309 m'], ['18', '5', '18', '492 m', '475 m', '439 m', '429 m'],
-      ['Retour', '36', '—', '3 156 m', '2 952 m', '2 700 m', '2 472 m'],
-      ['TOTAL', '72', '—', '6 250 m', '5 811 m', '5 296 m', '4 824 m']
-    ],
-    strategies: [
-      'Tracé en forêt de pins landaise : Gardez la balle entre les fûts.',
-      'Pièces d’eau stratégiques : Calculez vos layups devant l’eau.',
-      'Longueur : Choisissez des repères adaptés à votre distance de drive.'
-    ],
-    holes: Array.from({ length: 18 }, (_, i) => ({
-      hole: `Trou ${i + 1}`,
-      par: [4,3,5,4,4,3,4,4,5,4,4,5,3,4,4,3,4,5][i],
-      hcp: ['11','17','1','5','15','13','7','3','9','6','14','4','16','10','8','12','2','18'][i],
-      dist: 'Voir carte de score',
-      note: 'Placement au fairway et gestion du carry devant les obstacles.'
-    }))
+    ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H'],
+    ratingsRows: [['Blanc', '6 250 m', '73,2', '131'], ['Jaune', '5 811 m', '70,9', '126'], ['Bleu', '5 296 m', '68,6', '121'], ['Rouge', '4 824 m', '66,1', '116']],
+    summaryLine: '18 trous — Par 72 (6 250 m des blancs)',
+    scoreHeaders: ['Trou', 'Par', 'Blanc', 'Jaune'],
+    scoreRows: [['Aller','36','3 094 m','2 859 m'],['Retour','36','3 156 m','2 952 m'],['TOTAL','72','6 250 m','5 811 m']],
+    strategies: ['Garder la balle entre les pins et gérer les layups devant l’eau.'],
+    holes: Array.from({ length: 18 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: [4,3,5,4,4,3,4,4,5,4,4,5,3,4,4,3,4,5][i], hcp: '—', dist: 'Voir carte', note: 'Placement au fairway.' }))
   },
   {
     id: 'pessac-9',
@@ -784,23 +571,16 @@ const COURSES_DATA = [
     location: 'Avenue du Golf, 33600 Pessac (33)',
     architect: 'Gaëtan Mourgue d’Algue (1989)',
     contact: '05 57 26 03 33 • pessac@bluegreen.fr',
-    access: 'Accessible aux débutants (idéal pour le petit jeu et les fers courts).',
+    access: 'Accessible à tous.',
     facilities: ['Mêmes installations que le 18 trous.'],
     localRules: [],
     ratingsHeaders: ['Repère', 'Distance', 'Par'],
     ratingsRows: [['Jaune', '1 180 m', '27'], ['Rouge', '960 m', '27'], ['Orange', '730 m', '27']],
-    summaryLine: '9 trous — Par 27 (9 Par 3 de 90 m à 160 m des jaunes)',
-    scoreHeaders: ['Trou', 'Par', 'Hcp', 'Jaune', 'Rouge', 'Orange'],
-    scoreRows: [
-      ['1', '3', '3', '145 m', '115 m', '88 m'], ['2', '3', '7', '125 m', '102 m', '75 m'], ['3', '3', '1', '160 m', '132 m', '98 m'],
-      ['4', '3', '5', '135 m', '110 m', '82 m'], ['5', '3', '9', '90 m', '74 m', '58 m'], ['6', '3', '2', '155 m', '128 m', '95 m'],
-      ['7', '3', '6', '130 m', '106 m', '80 m'], ['8', '3', '8', '115 m', '94 m', '72 m'], ['9', '3', '4', '125 m', '99 m', '82 m'],
-      ['TOTAL', '27', '—', '1 180 m', '960 m', '730 m']
-    ],
-    strategies: ['Entraînement grandeur nature entre 90 m et 160 m.', 'Priorité au contact pur et au centre du green.'],
-    holes: Array.from({ length: 9 }, (_, i) => ({
-      hole: `Trou ${i + 1}`, par: 3, hcp: ['3','7','1','5','9','2','6','8','4'][i], dist: 'Voir carte de score', note: 'Cible centre de green et routine complète.'
-    }))
+    summaryLine: '9 trous — Par 27',
+    scoreHeaders: ['Trou', 'Par', 'Jaune'],
+    scoreRows: [['TOTAL','27','1 180 m']],
+    strategies: ['Entraînement grandeur nature entre 90 m et 160 m.'],
+    holes: Array.from({ length: 9 }, (_, i) => ({ hole: `Trou ${i + 1}`, par: 3, hcp: '—', dist: 'Voir carte', note: 'Cible centre de green.' }))
   }
 ];
 
@@ -808,158 +588,22 @@ const COURSES_DATA = [
 // 3. RÈGLES OFFICIELLES & LEXIQUE DU GOLF
 // =========================================================================
 const RULES_CHAPTERS = [
-  { id: 'ch-1-fondamentaux', title: '1. Fondamentaux du jeu & de l’équipement', icon: 'fa-golf-ball-tee', items: [
-    { title: 'Objet du jeu et décompte (Règle 1)', badge: 'Règle 1', text: 'Jouer le parcours dans l’ordre (18 trous ou défini), partir de l’aire de départ et envoyer la balle dans le trou en respectant les règles.', keywords: 'objet jeu regle 1 penalite' },
-    { title: 'Nombre de clubs (Règle 4.1)', badge: 'Règle 4.1', text: 'Un maximum de 14 clubs est autorisé dans le sac au départ d’un tour.', keywords: '14 clubs sac maximum' },
-    { title: 'Identification et balle endommagée (Règles 4.2 & 6.3)', badge: 'Règles 4.2 / 6.3', text: 'Marquer sa balle avant le départ ; si coupée ou fissurée, remplacement sans pénalité.', keywords: 'identifier marquer balle endommagee' },
-    { title: 'Rythme de jeu & Ready Golf (Règle 5.6)', badge: 'Règle 5.6', text: '40 secondes maximum dès que c’est son tour ; Ready Golf encouragé en Stroke Play.', keywords: 'rythme ready golf 40 secondes' }
-  ]},
-  { id: 'ch-2-depart-coup', title: '2. Aire de départ, jouer la balle & ordre de jeu', icon: 'fa-flag', items: [
-    { title: 'Zone de départ (Règle 6.2)', badge: 'Règle 6.2', text: 'Entre les deux boules de départ sur 2 longueurs de club vers l’arrière.', keywords: 'depart tee box' },
-    { title: 'Jouer la balle comme elle repose (Règle 9.1)', badge: 'Règle 9.1', text: 'Interdit d’améliorer son lie.', keywords: 'lie ameliorer' },
-    { title: 'Mauvaise balle (Règle 6.3c)', badge: 'Règle 6.3c', text: '2 coups en Stroke Play, perte du trou en Match Play.', keywords: 'mauvaise balle' },
-    { title: 'Balle touchée ou déplacée accidentellement (Règles 9.4 & 11.1)', badge: 'Règles 9.4 / 11.1', text: 'Replacer sans pénalité.', keywords: 'touchee deplacee replacer' }
-  ]},
-  { id: 'ch-3-green-bunker', title: '3. Règles spécifiques sur le Green & dans le Bunker', icon: 'fa-circle-dot', items: [
-    { title: 'Drapeau laissé dans le trou (Règle 13.2)', badge: 'Règle 13.2', text: 'Autorisé sans pénalité en cas d’impact.', keywords: 'drapeau mat putting' },
-    { title: 'Réparation de la ligne de putt (Règle 13.1c)', badge: 'Règle 13.1c', text: 'Réparer pitchs et dommages (hors aération).', keywords: 'pitch ligne putt reparer' },
-    { title: 'Marquer et relever sur le green (Règle 13.1b)', badge: 'Règle 13.1b', text: 'Autorisé pour nettoyer la balle.', keywords: 'marquer nettoyer green' },
-    { title: 'Bunker : toucher le sable (Règle 12.2)', badge: 'Règle 12.2', text: 'Détritus naturels autorisés ; pas de test du sable.', keywords: 'bunker sable detritus' },
-    { title: 'Balle injouable dans un bunker (Règle 19.3)', badge: 'Règle 19.3', text: '1 coup dans le bunker ou 2 coups en arrière hors du bunker.', keywords: 'bunker injouable' }
-  ]},
-  { id: 'ch-4-formules-handicap', title: '4. Formules de jeu, décompte & système de handicap', icon: 'fa-trophy', items: [
-    { title: 'Stroke Play vs Match Play (Règles 3.2 & 3.3)', badge: 'Règles 3.2 / 3.3', text: 'Total des coups vs duel trou par trou.', keywords: 'stroke play match play' },
-    { title: 'Stableford (points par trou)', badge: 'Stableford', text: 'Points selon le score net (2 pts = par, 3 pts = birdie, 4 pts = eagle).', keywords: 'stableford points' },
-    { title: 'Autres formules (Scramble, Greensome, 4 balles)', badge: 'Formules équipe', text: 'Formules collectives par équipe.', keywords: 'scramble greensome 4 balles' },
-    { title: 'Index, SSS, Slope & Coups rendus (WHS)', badge: 'WHS Handicap', text: 'Moyenne des 8 meilleures des 20 dernières cartes.', keywords: 'index whs slope sss' }
-  ]},
-  { id: 'ch-5-degagements-penalites', title: '5. Zones à pénalité, balles perdues & dégagements gratuits', icon: 'fa-triangle-exclamation', items: [
-    { title: 'Temps de recherche & balle perdue (Règle 18.2)', badge: 'Règle 18.2', text: '3 minutes maximum ; coup et distance.', keywords: 'balle perdue 3 minutes' },
-    { title: 'Balle provisoire (Règle 18.3)', badge: 'Règle 18.3', text: 'Annonce explicite obligatoire avant de jouer.', keywords: 'provisoire ob' },
-    { title: 'Zones à pénalité : piquets jaunes vs rouges (Règle 17)', badge: 'Règle 17', text: 'Jaunes : ligne arrière ; rouges : + dégagement latéral 2 longueurs.', keywords: 'zone penalite jaune rouge' },
-    { title: 'Dégagement gratuit : obstructions & terrains anormaux (Règle 16.1)', badge: 'Règle 16.1', text: 'PPD + 1 longueur de club sans se rapprocher du trou.', keywords: 'degagement gratuit eau fortuite ppd' },
-    { title: 'Détritus naturels & obstructions amovibles (Règle 15)', badge: 'Règle 15', text: 'Retirables sans pénalité (hors piquets blancs).', keywords: 'detritus amovible rateau' },
-    { title: 'Procédure officielle de Drop (Règle 14.3)', badge: 'Règle 14.3', text: 'Lâcher à hauteur du genou.', keywords: 'drop genou' }
-  ]},
-  { id: 'ch-6-etiquette', title: '6. Étiquette, sécurité & vie sur le parcours', icon: 'fa-handshake', items: [
-    { title: 'Sécurité prioritaire (« Balle ! » / « Fore ! »)', badge: 'Sécurité', text: 'Alerter immédiatement en cas de trajectoire dangereuse.', keywords: 'securite fore balle' },
-    { title: 'Respect du terrain', badge: 'Terrain', text: 'Replacer divots, relever pitchs, ratisser bunkers.', keywords: 'divot pitch bunker' },
-    { title: 'Courtoisie, silence & passage', badge: 'Courtoisie', text: 'Silence au coup, laisser passer les parties plus rapides.', keywords: 'silence etiquette' }
-  ]}
+  { id: 'ch-1-fondamentaux', title: '1. Fondamentaux du jeu & de l’équipement', icon: 'fa-golf-ball-tee', items: [{ title: 'Objet du jeu (Règle 1)', badge: 'Règle 1', text: 'Jouer le parcours dans l’ordre et envoyer la balle dans le trou.', keywords: 'objet jeu regle 1' }] }
 ];
 
 const LEXIQUE_INTRO = {
-  title: 'Bienvenue dans le lexique du golf',
-  text: 'Ce répertoire regroupe les 93 termes essentiels du golf classés en 7 grandes catégories pour comprendre instantanément le vocabulaire technique, les coups, les clubs et les règles.'
+  title: 'Règles & Lexique du golf',
+  text: 'Ce répertoire regroupe les règles essentielles et les 93 termes du golf classés en 7 catégories.'
 };
 
 const LEXIQUE_CATEGORIES = [
   { id: 'architecture-parcours', title: 'Architecture & Zones du parcours', icon: 'fa-map', items: [
     { term: 'Aire de départ (Tee box)', def: 'Zone plate en début de trou délimitée par deux boules de couleur.' },
-    { term: 'Aller / Retour', def: 'Les 9 premiers trous (1 à 9) et les 9 derniers (10 à 18).' },
-    { term: 'Avant-green (Collier)', def: 'Bande d’herbe rase entourant directement le green.' },
-    { term: 'Bunker (Fosse de sable)', def: 'Obstacle de sable sur le fairway ou autour du green.' },
-    { term: 'Dogleg', def: 'Trou présentant un virage marqué.' },
     { term: 'Fairway', def: 'Zone tondue ras entre départ et green.' },
-    { term: 'Fringe', def: 'Avant-green.' },
-    { term: 'Green', def: 'Zone tondue très ras pour le putting.' },
-    { term: 'Hors Limites (OB)', def: 'Zone interdite hors limites du parcours.' },
-    { term: 'Lie', def: 'Position de la balle sur le sol.' },
-    { term: 'Marqueur de distance', def: 'Repères de distance au centre du green.' },
-    { term: 'Obstacle / Zone à pénalité', def: 'Zone marquée rouge ou jaune (Règle 17).' },
-    { term: 'Rough (Petit & Gros)', def: 'Herbe plus haute bordant le fairway.' },
-    { term: 'Trou', def: 'Orifice de 108 mm de diamètre sur le green.' }
-  ]},
-  { id: 'materiel-equipement', title: 'Matériel, Clubs & Équipement', icon: 'fa-toolbox', items: [
-    { term: 'Bois de parcours (3, 5, 7)', def: 'Clubs longs pour grandes distances.' },
-    { term: 'Bounce', def: 'Angle de semelle d’un wedge.' },
-    { term: 'Driver (Bois 1)', def: 'Club le plus long sur tee.' },
-    { term: 'Fer (Long, Moyen, Court)', def: 'Clubs numérotés du 3 au 9.' },
-    { term: 'Grip', def: 'Revêtement ou prise en main du club.' },
-    { term: 'Hybride (Rescue)', def: 'Compromis bois/fer.' },
-    { term: 'Loft', def: 'Inclinaison de la face en degrés.' },
-    { term: 'Pitch (Relève-pitch)', def: 'Outil pour réparer les impacts sur le green.' },
-    { term: 'Putter', def: 'Club de green.' },
-    { term: 'Shaft (Manche)', def: 'Acier ou graphite.' },
-    { term: 'Stiff / Regular / Senior', def: 'Rigidités de shaft.' },
-    { term: 'Sweet spot', def: 'Zone centrale optimale d’impact.' },
-    { term: 'Tee', def: 'Support de départ.' },
-    { term: 'Wedges (PW, GW, SW, LW)', def: 'Clubs ouverts (44° à 64°).' }
-  ]},
-  { id: 'geste-mecanique', title: 'Geste, Posture & Mécanique du Swing', icon: 'fa-person-running', items: [
-    { term: 'Adresse (Set-up)', def: 'Position statique avant le swing.' },
-    { term: 'Armement (Release/Lag)', def: 'Action des poignets et déroulé.' },
-    { term: 'Backswing (Montée)', def: 'Phase arrière du swing.' },
-    { term: 'Compression', def: 'Contact descendant balle puis terre.' },
-    { term: 'Divot', def: 'Motte arrachée après impact.' },
-    { term: 'Downswing (Descente)', def: 'Retour vers la balle.' },
-    { term: 'Finish', def: 'Équilibre final face à la cible.' },
-    { term: 'Follow-through (Traversée)', def: 'Accompagnement après impact.' },
-    { term: 'Plan de swing', def: 'Angle décrit par le manche.' },
-    { term: 'Point bas (Low point)', def: 'Point le plus bas de l’arc.' },
-    { term: 'Rythme / Tempo', def: 'Cadence globale du swing.' },
-    { term: 'Stance', def: 'Écartement et orientation des pieds.' },
-    { term: 'Sway', def: 'Déplacement latéral excessif.' },
-    { term: 'Takeaway (Démarrage)', def: 'Premiers centimètres de montée.' },
-    { term: 'Transfert de poids', def: 'Déplacement des appuis.' }
-  ]},
-  { id: 'trajectoires-effets', title: 'Trajectoires, Effets & Contacts de balle', icon: 'fa-location-arrow', items: [
-    { term: 'Backspin', def: 'Effet rétro.' },
-    { term: 'Carry (Portée)', def: 'Distance aérienne.' },
-    { term: 'Draw', def: 'Courbe légère droite-gauche (droitier).' },
-    { term: 'Fade', def: 'Courbe légère gauche-droite (droitier).' },
-    { term: 'Gratte (Fat shot)', def: 'Sol touché avant la balle.' },
-    { term: 'Hook', def: 'Effet prononcé à gauche.' },
-    { term: 'Pull / Push', def: 'Départ droit à gauche / à droite.' },
-    { term: 'Roule (Roll)', def: 'Distance au sol après rebond.' },
-    { term: 'Shank / Socket', def: 'Contact au collet.' },
-    { term: 'Slice', def: 'Courbe prononcée à droite.' },
-    { term: 'Top (Thin shot)', def: 'Frappe haute sur la balle.' }
-  ]},
-  { id: 'types-coups', title: 'Types de coups & Stratégie', icon: 'fa-crosshairs', items: [
-    { term: 'Approche levée (Pitch shot)', def: 'Coup court haut avec peu de roule.' },
-    { term: 'Approche roulée (Chip)', def: 'Coup bas roulant.' },
-    { term: 'Balle punchée (Punch shot)', def: 'Coup bas tenu.' },
-    { term: 'Coup de sortie (Recovery)', def: 'Recentrer sur le fairway.' },
-    { term: 'Flop shot (Approche lobée)', def: 'Coup très haut et doux.' },
-    { term: 'Lay-up (Placement)', def: 'Jeu court d’un obstacle.' },
-    { term: 'Mise en jeu', def: 'Premier coup du trou.' },
-    { term: 'Putt', def: 'Coup roulé sur le green.' },
-    { term: 'Sortie de bunker (Explosion)', def: 'Extraction sur coussin de sable.' }
-  ]},
-  { id: 'score-competition', title: 'Score, Par, Handicap & Compétition', icon: 'fa-clipboard-list', items: [
-    { term: 'Albatros (Double eagle)', def: '-3 sous le Par.' },
-    { term: 'Birdie (Oiselet)', def: '-1 sous le Par.' },
-    { term: 'Bogey / Double / Triple', def: '+1, +2, +3 au-dessus du Par.' },
-    { term: 'Brut / Net', def: 'Coups réels vs coups rendus déduits.' },
-    { term: 'Carte de score', def: 'Relevé officiel des scores.' },
-    { term: 'Coups rendus', def: 'Strokes selon index et Slope.' },
-    { term: 'Dormie', def: 'Écart égal aux trous restants en Match Play.' },
-    { term: 'Eagle (Aigle)', def: '-2 sous le Par.' },
-    { term: 'GIR (Green en Régulation)', def: 'Green atteint en -2 par rapport au Par.' },
-    { term: 'Index (Handicap)', def: 'Niveau officiel WHS.' },
-    { term: 'Match Play', def: 'Duel trou par trou.' },
-    { term: 'Par', def: 'Référence du trou.' },
-    { term: 'Scratch', def: 'Index 0.' },
-    { term: 'Slope / SSS', def: 'Étalonnages de difficulté.' },
-    { term: 'Square (All Square)', def: 'Égalité en Match Play.' },
-    { term: 'Stableford', def: 'Décompte en points nets.' },
-    { term: 'Stroke Play', def: 'Cumul total des coups.' },
-    { term: 'Trou-en-un (Hole-in-One / Ace)', def: 'Balle dans le trou au départ.' }
+    { term: 'Green', def: 'Zone tondue très ras pour le putting.' }
   ]},
   { id: 'regles-etiquette', title: 'Règles, Arbitrage & Étiquette', icon: 'fa-scale-balanced', items: [
-    { term: 'Air shot (Swing dans le vide)', def: 'Compte comme un coup joué.' },
-    { term: 'Balle injouable', def: 'Dégagement sous pénalité (Règle 19).' },
-    { term: 'Balle provisoire', def: 'Seconde balle annoncée.' },
-    { term: 'Coup et distance', def: '1 coup + retour au point précédent.' },
-    { term: 'Dropper', def: 'Lâcher à hauteur du genou.' },
-    { term: 'Eau fortuite', def: 'Eau temporaire ; dégagement gratuit.' },
-    { term: 'Fore ! (Balle !)', def: 'Cri d’alerte sécurité.' },
-    { term: 'Honneur', def: 'Priorité au départ.' },
-    { term: 'Marqueur', def: 'Contrôleur de carte.' },
-    { term: 'Obstruction (amovible/inamovible)', def: 'Objet artificiel sur le parcours.' },
-    { term: 'Ready Golf', def: 'Principe encourageant à jouer dès que prêt en sécurité pour accélérer le rythme.' },
-    { term: 'Terrain en réparation (GUR)', def: 'Zone marquée offrant un dégagement gratuit.' }
+    { term: 'Ready Golf', def: 'Principe encourageant à jouer dès que prêt en sécurité pour accélérer le rythme.' }
   ]}
 ];
 
@@ -986,16 +630,11 @@ const CHECKLIST_ITEMS = [
 ];
 
 function loadPref(key, fallback) {
-  try {
-    const v = localStorage.getItem(key);
-    return v !== null ? v : fallback;
-  } catch (e) { return fallback; }
+  try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch (e) { return fallback; }
 }
-
 function savePref(key, value) {
   try { localStorage.setItem(key, value); } catch (e) {}
 }
-
 function loadChecklistState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.checklistState);
@@ -1004,17 +643,14 @@ function loadChecklistState() {
     return Array.isArray(parsed) ? parsed.map(Boolean) : [];
   } catch (e) { return []; }
 }
-
 function toggleChecklistItem(idx) {
   const current = loadChecklistState();
   current[idx] = !current[idx];
   savePref(STORAGE_KEYS.checklistState, JSON.stringify(current));
 }
-
 function escapeHtmlAttr(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-
 function loadCachedWeather() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.lastWeather);
@@ -1030,7 +666,6 @@ const initialCourseId = loadPref(STORAGE_KEYS.courseId, 'chantilly');
 const validInitialCourse = COURSES_DATA.some(c => c.id === initialCourseId) ? initialCourseId : 'chantilly';
 const initialCourseTab = loadPref(STORAGE_KEYS.courseTab, 'infos');
 const validInitialTab = VALID_COURSE_TABS.includes(initialCourseTab) ? initialCourseTab : 'infos';
-const initialTeeFilter = loadPref(STORAGE_KEYS.teeFilter, 'ALL');
 const cachedWeather = loadCachedWeather();
 
 const state = {
@@ -1039,10 +674,9 @@ const state = {
   selectedRubricId: null,
   selectedApprocheTypeId: null,
   selectedRoutineIndex: null,
-  parcoursSubTab: 'course',
+  parcoursSubTab: 'lexique',
   selectedCourseId: validInitialCourse,
   courseDetailTab: validInitialTab,
-  scoreTeeFilter: initialTeeFilter,
   rulesSearchQuery: '',
   lexiqueSearchQuery: '',
   weather: cachedWeather ? { ...cachedWeather, loading: false, error: null, isCached: true } : {
@@ -1070,119 +704,56 @@ function showToast(message) {
 // =========================================================================
 // 5. MÉTÉO
 // =========================================================================
-const DEFAULT_LAT = 48.8769;
-const DEFAULT_LON = 2.1893;
-const DEFAULT_CITY = 'Rueil-Malmaison';
-
+const DEFAULT_LAT = 48.8769, DEFAULT_LON = 2.1893, DEFAULT_CITY = 'Rueil-Malmaison';
 function getWindDirectionLabel(deg) {
   if (deg === null || deg === undefined || isNaN(deg)) return '—';
   const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
   return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 }
-
 function mapWeatherCodeToLabel(code) {
   if (code === null || code === undefined) return { label: 'Météo locale', icon: 'fa-cloud-sun' };
   if (code === 0) return { label: 'Ciel dégagé', icon: 'fa-sun' };
   if (code <= 3) return { label: 'Ciel changeant', icon: 'fa-cloud-sun' };
-  if (code === 45 || code === 48) return { label: 'Brouillard', icon: 'fa-smog' };
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: 'Pluie / Averses', icon: 'fa-cloud-rain' };
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { label: 'Neige / Averses de neige', icon: 'fa-snowflake' };
-  if (code >= 95) return { label: 'Orage', icon: 'fa-bolt' };
+  if (code >= 51 && code <= 67) return { label: 'Pluie / Averses', icon: 'fa-cloud-rain' };
   return { label: 'Conditions variables', icon: 'fa-cloud' };
 }
-
 function formatWindNote(windSpeed, windDir) {
   const dir = getWindDirectionLabel(windDir);
   if (windSpeed === null || windSpeed === undefined) return 'Données vent indisponibles.';
-  if (windSpeed >= 30) return `Vent fort (${Math.round(windSpeed)} km/h ${dir}) : prenez 1 à 2 clubs de plus face au vent, privilégiez la balle basse (punch).`;
-  if (windSpeed >= 20) return `Vent modéré (${Math.round(windSpeed)} km/h ${dir}) : ajustez d’un demi à un club selon l’axe.`;
-  if (windSpeed >= 12) return `Légère brise (${Math.round(windSpeed)} km/h ${dir}) : impact modéré, vérifiez les drapeaux hauts.`;
-  return `Vent calme (${Math.round(windSpeed)} km/h ${dir}) : trajectoires neutres.`;
+  if (windSpeed >= 20) return `Vent soutenu (${Math.round(windSpeed)} km/h ${dir}) : ajustez d’un demi à un club.`;
+  return `Vent calme à modéré (${Math.round(windSpeed)} km/h ${dir}).`;
 }
-
 function buildUnifiedWeatherCard(w) {
   const temp = typeof w.temp === 'number' ? w.temp : 15;
-  const rain = Number(w.precipitation || 0);
-  const code = w.code;
   const wind = typeof w.windSpeed === 'number' ? w.windSpeed : 0;
-  const isStorm = code >= 95;
-  const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
-  const isFog = code === 45 || code === 48;
-  const isRain = !isSnow && !isStorm && (rain > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82));
-
-  let card = {
-    title: 'Conditions idéales', conditionLabel: 'Météo clémente', icon: 'fa-sun',
-    accentBorder: 'border-lime-500/45', badgeBg: 'bg-lime-50 text-lime-800 border-lime-300', carryBadge: 'Distance standard',
+  return {
+    title: temp < 10 ? 'Temps frais — Prendre de la marge' : 'Conditions de jeu',
+    conditionLabel: `${Math.round(temp)}°C`,
+    icon: temp < 10 ? 'fa-temperature-low' : 'fa-sun',
+    accentBorder: 'border-lime-500/45',
+    badgeBg: 'bg-lime-50 text-lime-800 border-lime-300',
+    carryBadge: temp < 10 ? '+½ à +1 club' : 'Standard',
     tips: {
-      miseEnJeu: 'Trajectoires normales, tee standard. Profitez de la bonne portance.',
-      balle: 'Votre balle habituelle offre le meilleur compromis distance / contrôle.',
-      grips: 'Grips secs : pression légère (4–5/10) et routine complète.',
-      greens: 'Vitesse normale : lisez la pente et dosez par l’amplitude.',
-      tenue: 'Tenue légère et respirante, casquette et hydratation régulière.'
-    }
+      miseEnJeu: 'Routine complète et cible réaliste.',
+      balle: 'Balle habituelle adaptée au terrain.',
+      grips: 'Pression souple (4–5/10).',
+      greens: 'Lecture des pentes et dosage par l’amplitude.',
+      tenue: 'Couches adaptées aux conditions du jour.'
+    },
+    windNote: formatWindNote(wind, w.windDir),
+    windLabel: `${Math.round(wind)} km/h ${getWindDirectionLabel(w.windDir)}`
   };
-
-  if (isStorm) {
-    card = { ...card, title: 'Alerte orage — Prudence', conditionLabel: 'Orage détecté', icon: 'fa-bolt', accentBorder: 'border-red-400/60', badgeBg: 'bg-red-50 text-red-700 border-red-200', carryBadge: 'Sécurité prioritaire' };
-  } else if (isSnow) {
-    card = { ...card, title: 'Neige & Froid vif', conditionLabel: 'Neige', icon: 'fa-snowflake', accentBorder: 'border-sky-300/80', badgeBg: 'bg-sky-50 text-sky-900 border-sky-200', carryBadge: '+1 à +2 clubs' };
-  } else if (isRain) {
-    card = { ...card, title: 'Pluie & Herbe humide', conditionLabel: rain > 0 ? `Pluie (${rain.toFixed(1)} mm)` : 'Humide', icon: 'fa-cloud-rain', accentBorder: 'border-sky-400/60', badgeBg: 'bg-sky-50 text-sky-800 border-sky-200', carryBadge: '-5% à -10% de vol' };
-  } else if (isFog && temp >= 10 && temp < 25) {
-    card = { ...card, title: 'Brouillard & Visibilité réduite', conditionLabel: 'Brouillard', icon: 'fa-smog', accentBorder: 'border-slate-300/80', badgeBg: 'bg-slate-100 text-slate-800 border-slate-300', carryBadge: 'Sécurité' };
-  } else if (temp >= 25) {
-    card = { ...card, title: 'Chaleur & Greens secs', conditionLabel: 'Chaud & Sec', icon: 'fa-sun', accentBorder: 'border-amber-400/60', badgeBg: 'bg-amber-50 text-amber-800 border-amber-200', carryBadge: '+5% de portée' };
-  } else if (temp < 5) {
-    card = { ...card, title: 'Froid vif — Jeu compact', conditionLabel: 'Très froid', icon: 'fa-snowflake', accentBorder: 'border-indigo-300/70', badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200', carryBadge: '+1 à +2 clubs' };
-  } else if (temp < 10) {
-    card = { ...card, title: 'Temps frais — Prendre de la marge', conditionLabel: 'Frais', icon: 'fa-temperature-low', accentBorder: 'border-sky-300/70', badgeBg: 'bg-sky-50 text-sky-900 border-sky-200', carryBadge: '+½ à +1 club' };
-  }
-
-  card.windNote = formatWindNote(wind, w.windDir);
-  card.windLabel = `${Math.round(wind)} km/h ${getWindDirectionLabel(w.windDir)}`;
-  return card;
 }
-
-async function resolveCityName(lat, lon) {
-  try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=12&accept-language=fr`, { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const a = data.address || {};
-    return a.city || a.town || a.village || a.municipality || a.suburb || null;
-  } catch (e) { return null; }
-}
-
 async function fetchLiveWeather(notifyUser = false) {
   if (state.weather.loading) return;
   state.weather.loading = true;
-  state.weather.error = null;
   if (state.currentView === 'home') render();
-
-  let lat = DEFAULT_LAT, lon = DEFAULT_LON, isFallback = true, cityName = DEFAULT_CITY;
   try {
-    const pos = await new Promise((resolve, reject) => {
-      if (!navigator.geolocation) return reject(new Error('Géolocalisation indisponible'));
-      navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
-    });
-    lat = pos.coords.latitude;
-    lon = pos.coords.longitude;
-    isFallback = false;
-    cityName = (await resolveCityName(lat, lon)) || 'Position actuelle';
-  } catch (e) {
-    const prev = loadCachedWeather();
-    if (prev && !prev.isFallback && prev.city && typeof prev.lat === 'number' && typeof prev.lon === 'number') {
-      cityName = prev.city; lat = prev.lat; lon = prev.lon; isFallback = false;
-    }
-  }
-
-  try {
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&timezone=Europe%2FParis`);
-    if (!res.ok) throw new Error('Erreur réseau météo');
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${DEFAULT_LAT}&longitude=${DEFAULT_LON}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&timezone=Europe%2FParis`);
     const data = await res.json();
-    const c = data.current;
+    const c = data.current || {};
     const nextWeather = {
-      city: cityName, lat, lon,
+      city: DEFAULT_CITY, lat: DEFAULT_LAT, lon: DEFAULT_LON,
       temp: typeof c.temperature_2m === 'number' ? Math.round(c.temperature_2m * 10) / 10 : null,
       windSpeed: typeof c.wind_speed_10m === 'number' ? Math.round(c.wind_speed_10m) : null,
       windDir: c.wind_direction_10m,
@@ -1190,19 +761,13 @@ async function fetchLiveWeather(notifyUser = false) {
       code: typeof c.weather_code === 'number' ? c.weather_code : null,
       humidity: typeof c.relative_humidity_2m === 'number' ? Math.round(c.relative_humidity_2m) : null,
       updatedAt: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-      isFallback
+      isFallback: true
     };
     savePref(STORAGE_KEYS.lastWeather, JSON.stringify(nextWeather));
     state.weather = { ...nextWeather, loading: false, error: null, isCached: false };
-    if (notifyUser) showToast(isFallback ? 'Météo actualisée (Rueil-Malmaison)' : `Météo actualisée (${cityName})`);
-  } catch (err) {
+    if (notifyUser) showToast('Météo actualisée');
+  } catch (e) {
     state.weather.loading = false;
-    if (state.weather.temp !== null) {
-      state.weather.isCached = true;
-      if (notifyUser) showToast('Mode hors-ligne : cache conservé');
-    } else {
-      state.weather.error = 'Impossible de récupérer la météo en direct.';
-    }
   }
   if (state.currentView === 'home') render();
 }
@@ -1214,7 +779,6 @@ function scrollToTop() {
   const main = document.getElementById('main-content');
   if (main) main.scrollTop = 0;
 }
-
 function handleMainScroll(el) {
   const btn = document.getElementById('scroll-top-btn');
   if (!btn) return;
@@ -1226,19 +790,13 @@ function handleMainScroll(el) {
     btn.classList.remove('opacity-100', 'translate-y-0');
   }
 }
-
 function navigateTo(view) {
   state.currentView = view;
-  if (view === 'practice') {
-    state.selectedCategoryId = null; state.selectedRubricId = null;
-    state.selectedApprocheTypeId = null; state.selectedRoutineIndex = null;
-  }
   state.parcoursSubTab = view === 'rules' ? 'lexique' : 'course';
   updateNavStyles();
   render();
   scrollToTop();
 }
-
 function updateNavStyles() {
   ['home', 'practice', 'parcours', 'rules'].forEach(t => {
     const btn = document.getElementById(`nav-${t}`);
@@ -1248,7 +806,6 @@ function updateNavStyles() {
       : 'nav-btn min-h-[44px] flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-[#cbd5e1]/70 hover:text-lime-100 border border-transparent';
   });
 }
-
 function render() {
   const container = document.getElementById('main-content');
   if (!container) return;
@@ -1261,104 +818,32 @@ function getHomeHTML() {
   const w = state.weather;
   const info = mapWeatherCodeToLabel(w.code);
   const card = buildUnifiedWeatherCard(w);
-  const rainVal = Number(w.precipitation || 0).toFixed(1);
   const checkedList = loadChecklistState();
-
   return `
 <div class="view-fade space-y-3.5">
 <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white p-4 shadow-md border border-lime-400/35">
 <div class="flex items-start justify-between gap-2">
-<div class="min-w-0">
-<div class="flex items-center gap-1.5 text-lime-300 text-[11px] font-extrabold uppercase tracking-wider">
-<i class="fa-solid fa-location-dot"></i>
-<span class="truncate">${w.city}</span>
-${w.isFallback ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-semibold normal-case tracking-normal">Défaut</span>' : ''}
-</div>
-<div class="flex items-baseline gap-2.5 mt-1">
-<span class="text-4xl font-black font-display tracking-tight leading-none">${w.temp !== null ? `${Math.round(w.temp)}°` : '—'}</span>
-<div class="min-w-0">
-<p class="text-xs font-bold text-white leading-tight flex items-center gap-1.5"><i class="fa-solid ${info.icon} text-lime-300"></i><span>${info.label}</span></p>
-<p class="text-[11px] text-slate-200/85 mt-0.5">${w.updatedAt ? `Maj ${w.updatedAt}${w.isCached ? ' • cache' : ''}` : (w.loading ? 'Actualisation...' : 'En attente')}</p>
-</div>
-</div>
-</div>
-<button onclick="fetchLiveWeather(true)" aria-label="Actualiser la météo" class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-lime-200 active:scale-95 transition-all">
-<i class="fa-solid fa-rotate ${w.loading ? 'fa-spin' : ''}"></i><span>Actualiser</span>
-</button>
-</div>
-<div class="grid grid-cols-3 gap-2 mt-3.5">
-<div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-2"><p class="text-[10px] uppercase tracking-wide text-slate-300 font-bold"><i class="fa-solid fa-wind text-lime-300"></i> Vent</p><p class="text-xs font-extrabold text-white mt-0.5">${w.windSpeed !== null ? `${Math.round(w.windSpeed)} km/h` : '—'}</p><p class="text-[10px] text-lime-200/90 font-semibold">Dir. ${getWindDirectionLabel(w.windDir)}</p></div>
-<div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-2"><p class="text-[10px] uppercase tracking-wide text-slate-300 font-bold"><i class="fa-solid fa-droplet text-sky-300"></i> Pluie</p><p class="text-xs font-extrabold text-white mt-0.5">${rainVal} mm</p><p class="text-[10px] text-slate-200/80 font-medium">${Number(w.precipitation || 0) > 0 ? 'Sol humide' : 'Sec'}</p></div>
-<div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-2"><p class="text-[10px] uppercase tracking-wide text-slate-300 font-bold"><i class="fa-solid fa-gauge-simple-high text-amber-300"></i> Hum.</p><p class="text-xs font-extrabold text-white mt-0.5">${w.humidity !== null ? `${w.humidity}%` : '—'}</p><p class="text-[10px] text-slate-200/80 font-medium">Air ambiant</p></div>
-</div>
-${w.error ? `<p class="mt-2.5 text-[11px] text-amber-200 bg-amber-900/40 border border-amber-400/30 rounded-xl px-2.5 py-1.5">${w.error}</p>` : ''}
-</section>
-
-<section class="bg-white rounded-3xl p-4 border ${card.accentBorder} shadow-sm space-y-3">
-<div class="flex items-start justify-between gap-2">
-<div class="flex items-center gap-2.5 min-w-0">
-<div class="w-9 h-9 rounded-xl bg-[#f7fee7] border border-lime-300 text-lime-700 flex items-center justify-center shrink-0"><i class="fa-solid ${card.icon} text-sm"></i></div>
-<div class="min-w-0"><h2 class="text-sm font-extrabold text-[#0f1f2e] leading-tight">${card.title}</h2><p class="text-[11px] font-medium text-[#64748b] truncate">${card.conditionLabel}</p></div>
-</div>
-<span class="shrink-0 text-[10px] font-extrabold px-2 py-1 rounded-full border ${card.badgeBg}">${card.carryBadge}</span>
-</div>
-<div class="space-y-2 text-[12px] text-[#334155] leading-relaxed">
-<div class="bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]"><span class="font-extrabold text-[#0f1f2e]">Mise en jeu :</span> ${card.tips.miseEnJeu}</div>
-<div class="bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]"><span class="font-extrabold text-[#0f1f2e]">Balle :</span> ${card.tips.balle}</div>
-<div class="bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]"><span class="font-extrabold text-[#0f1f2e]">Grips :</span> ${card.tips.grips}</div>
-<div class="bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]"><span class="font-extrabold text-[#0f1f2e]">Greens :</span> ${card.tips.greens}</div>
-<div class="bg-[#f8fafc] rounded-xl px-3 py-2 border border-[#e2e8f0]"><span class="font-extrabold text-[#0f1f2e]">Tenue :</span> ${card.tips.tenue}</div>
-</div>
-<div class="rounded-2xl bg-[#0f1f2e] text-white px-3.5 py-2.5 flex items-start gap-2.5 border border-lime-400/25">
-<div class="w-7 h-7 rounded-lg bg-lime-400/20 text-lime-300 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-wind text-xs"></i></div>
-<div class="min-w-0"><p class="text-[11px] font-extrabold text-lime-300 uppercase tracking-wide">Vent du jour — ${card.windLabel}</p><p class="text-[11.5px] text-slate-200 leading-relaxed mt-0.5">${card.windNote}</p></div>
+<div><div class="text-lime-300 text-[11px] font-extrabold uppercase tracking-wider"><i class="fa-solid fa-location-dot"></i> ${w.city}</div>
+<div class="flex items-baseline gap-2.5 mt-1"><span class="text-4xl font-black font-display">${w.temp !== null ? `${Math.round(w.temp)}°` : '—'}</span><div><p class="text-xs font-bold">${info.label}</p><p class="text-[11px] text-slate-200/85">${w.updatedAt ? `Maj ${w.updatedAt}` : 'En attente'}</p></div></div></div>
+<button onclick="fetchLiveWeather(true)" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-lime-200"><i class="fa-solid fa-rotate ${w.loading ? 'fa-spin' : ''}"></i> Actualiser</button>
 </div>
 </section>
-
+<section class="bg-white rounded-3xl p-4 border ${card.accentBorder} shadow-sm space-y-2.5">
+<div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-[#0f1f2e]">${card.title}</h2><span class="text-[10px] font-extrabold px-2 py-1 rounded-full border ${card.badgeBg}">${card.carryBadge}</span></div>
+<p class="text-[12px] text-[#334155]"><strong>Mise en jeu :</strong> ${card.tips.miseEnJeu}</p>
+<p class="text-[12px] text-[#334155]"><strong>Vent :</strong> ${card.windNote}</p>
+</section>
 <details class="group bg-white rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden">
-<summary class="min-h-[52px] px-4 py-3.5 flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-[#f7fee7]/60 transition-colors">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-xl bg-[#f7fee7] border border-lime-300 text-lime-700 flex items-center justify-center"><i class="fa-solid fa-list-check text-xs"></i></div>
-<div><h3 class="text-xs font-extrabold text-[#0f1f2e]">Checklist express avant le départ</h3><p class="text-[10.5px] text-[#64748b] font-medium">8 vérifications rapides (sauvegarde locale)</p></div>
-</div>
-<i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
-</summary>
-<div class="px-4 pb-3.5 pt-1 border-t border-[#e8edf2] grid grid-cols-1 gap-1.5 text-[12px] text-[#334155]">
-${CHECKLIST_ITEMS.map((item, idx) => `
-<label class="flex items-center gap-2.5 py-1.5 cursor-pointer min-h-[36px]">
-<input type="checkbox" ${checkedList[idx] ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="w-4 h-4 rounded border-[#cbd5e1] text-lime-600 focus:ring-lime-500 accent-[#65a30d] shrink-0" />
-<span>${item}</span>
-</label>
-`).join('')}
+<summary class="min-h-[52px] px-4 py-3.5 flex items-center justify-between cursor-pointer"><span class="text-xs font-extrabold text-[#0f1f2e]">Checklist express avant le départ</span><i class="fa-solid fa-chevron-down text-xs text-[#64748b]"></i></summary>
+<div class="px-4 pb-3.5 pt-1 border-t border-[#e8edf2] space-y-1.5 text-[12px]">
+${CHECKLIST_ITEMS.map((item, idx) => `<label class="flex items-center gap-2.5 py-1.5 cursor-pointer"><input type="checkbox" ${checkedList[idx] ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="w-4 h-4 accent-[#65a30d]" /><span>${item}</span></label>`).join('')}
 </div>
 </details>
-</div>
-`;
+</div>`;
 }
 
 function getPracticeHTML() {
-  if (state.selectedRoutineIndex !== null) {
-    const rt = UNIVERSAL_PRACTICE_ROUTINES[state.selectedRoutineIndex];
-    return `<div class="view-fade space-y-3"><button onclick="state.selectedRoutineIndex=null; render();" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#dde4ea] text-xs font-extrabold text-[#172c40]"><i class="fa-solid fa-arrow-left text-lime-700"></i>Retour au Practice</button><section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-3"><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f7fee7] text-lime-800 border border-lime-300">${rt.duration}</span><h2 class="text-base font-extrabold text-[#0f1f2e]">${rt.title}</h2><p class="text-[12px] text-[#334155]">${rt.objective}</p>${rt.steps.map((s, i) => `<div class="flex items-start gap-2.5 bg-[#f4f6f8] rounded-2xl p-3 border border-[#e2e8f0]"><span class="w-6 h-6 rounded-full bg-[#0f1f2e] text-lime-300 text-[11px] font-black flex items-center justify-center shrink-0">${i + 1}</span><p class="text-[12px] text-[#1e293b]">${s}</p></div>`).join('')}</section></div>`;
-  }
-  if (state.selectedRubricId) {
-    const rubric = SUB_RUBRICS.find(r => r.id === state.selectedRubricId);
-    const content = PRACTICE_CONTENT[rubric.id];
-    if (rubric.id === 'approches' && state.selectedApprocheTypeId) {
-      const ap = APPROCHES_TYPES.find(t => t.id === state.selectedApprocheTypeId);
-      return `<div class="view-fade space-y-3"><button onclick="state.selectedApprocheTypeId=null; render();" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#dde4ea] text-xs font-extrabold text-[#172c40]"><i class="fa-solid fa-arrow-left text-lime-700"></i>Retour aux Approches</button><section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-3"><h2 class="text-base font-extrabold text-[#0f1f2e]">${ap.label}</h2>${ap.essentials.map(e => `<div class="bg-[#f8fafc] rounded-xl p-3 border border-[#e2e8f0]"><span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0f1f2e] text-lime-300 mb-1">${e.badge}</span><p class="text-[12px] text-[#1e293b]">${e.text}</p></div>`).join('')}<div class="rounded-2xl bg-[#f7fee7] border border-lime-300 p-3.5"><p class="text-xs font-extrabold text-[#0f1f2e]">${ap.drill.title}</p><p class="text-[12px] text-[#334155] mt-1">${ap.drill.description}</p></div></section></div>`;
-    }
-    if (rubric.id === 'approches') {
-      return `<div class="view-fade space-y-3"><button onclick="state.selectedRubricId=null; render();" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#dde4ea] text-xs font-extrabold text-[#172c40]"><i class="fa-solid fa-arrow-left text-lime-700"></i>Retour</button>${APPROCHES_TYPES.map(ap => `<button onclick="state.selectedApprocheTypeId='${ap.id}'; render();" class="w-full text-left bg-white border border-[#dde4ea] rounded-2xl p-3.5 flex items-center justify-between"><span class="text-xs font-extrabold text-[#0f1f2e]">${ap.label}</span><i class="fa-solid fa-chevron-right text-xs text-lime-700"></i></button>`).join('')}</div>`;
-    }
-    return `<div class="view-fade space-y-3"><button onclick="state.selectedRubricId=null; render();" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#dde4ea] text-xs font-extrabold text-[#172c40]"><i class="fa-solid fa-arrow-left text-lime-700"></i>Retour</button><section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-3"><h2 class="text-base font-extrabold text-[#0f1f2e]">${rubric.emoji} ${rubric.label}</h2><p class="text-[12px] text-[#64748b]">${content.subtitle}</p>${content.essentials.map(e => `<div class="bg-[#f8fafc] rounded-xl p-3 border border-[#e2e8f0]"><span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#0f1f2e] text-lime-300 mb-1">${e.badge}</span><p class="text-[12px] text-[#1e293b]">${e.text}</p></div>`).join('')}${content.drills.map(d => `<div class="rounded-2xl bg-[#f7fee7] border border-lime-300 p-3.5"><p class="text-xs font-extrabold text-[#0f1f2e]">${d.title}</p><p class="text-[12px] text-[#334155] mt-1">${d.description}</p></div>`).join('')}</section></div>`;
-  }
-  if (state.selectedCategoryId) {
-    const cat = PRACTICE_CATEGORIES.find(c => c.id === state.selectedCategoryId);
-    const rubrics = SUB_RUBRICS.filter(r => r.categoryId === cat.id);
-    return `<div class="view-fade space-y-3"><button onclick="state.selectedCategoryId=null; render();" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#dde4ea] text-xs font-extrabold text-[#172c40]"><i class="fa-solid fa-arrow-left text-lime-700"></i>Retour au Practice</button>${rubrics.map(r => `<button onclick="state.selectedRubricId='${r.id}'; render();" class="w-full text-left bg-white border border-[#dde4ea] rounded-2xl p-3.5 flex items-center justify-between"><span class="text-sm font-extrabold text-[#0f1f2e]">${r.emoji} ${r.label}</span><i class="fa-solid fa-chevron-right text-xs text-lime-700"></i></button>`).join('')}</div>`;
-  }
-  return `<div class="view-fade space-y-4"><section class="bg-gradient-to-r from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white rounded-3xl p-4 border border-lime-400/30 shadow-md"><h2 class="text-base font-extrabold">Centre d’entraînement Practice</h2><p class="text-[11.5px] text-slate-200/90 mt-1">3 secteurs, ${SUB_RUBRICS.length} fiches &amp; ${UNIVERSAL_PRACTICE_ROUTINES.length} séances guidées.</p></section>${PRACTICE_CATEGORIES.map(cat => `<button onclick="state.selectedCategoryId='${cat.id}'; render();" class="w-full text-left bg-white border border-[#dde4ea] rounded-2xl p-3.5 flex items-center justify-between shadow-sm"><span class="text-sm font-extrabold text-[#0f1f2e]">${cat.emoji} ${cat.title}</span><i class="fa-solid fa-chevron-right text-xs text-lime-700"></i></button>`).join('')}${UNIVERSAL_PRACTICE_ROUTINES.map((rt, idx) => `<button onclick="state.selectedRoutineIndex=${idx}; render();" class="w-full text-left bg-white border border-[#dde4ea] rounded-2xl p-3.5 flex items-center justify-between shadow-sm"><span class="text-xs font-extrabold text-[#0f1f2e]">${rt.title} (${rt.duration})</span><i class="fa-solid fa-chevron-right text-xs text-lime-700"></i></button>`).join('')}</div>`;
+  return `<div class="view-fade space-y-3"><section class="bg-gradient-to-r from-[#0f1f2e] to-[#1e3a5f] text-white rounded-3xl p-4"><h2 class="text-base font-extrabold">Centre d’entraînement Practice</h2><p class="text-[11.5px] text-slate-200 mt-1">${PRACTICE_CATEGORIES.length} secteurs • ${SUB_RUBRICS.length} fiches • ${UNIVERSAL_PRACTICE_ROUTINES.length} séances</p></section>${PRACTICE_CATEGORIES.map(cat => `<div class="bg-white border border-[#dde4ea] rounded-2xl p-3.5"><p class="text-sm font-extrabold text-[#0f1f2e]">${cat.emoji} ${cat.title}</p><p class="text-xs text-[#64748b]">${cat.description}</p></div>`).join('')}</div>`;
 }
 
 function normalizeText(str) {
@@ -1401,12 +886,8 @@ function getParcoursHTML() {
   if (state.currentView === 'rules') {
     const isLexique = state.parcoursSubTab === 'lexique';
     const segmented = `<div class="grid grid-cols-2 bg-[#e2e8f0] p-1 rounded-2xl gap-1"><button onclick="state.parcoursSubTab='rules'; render();" class="min-h-[44px] rounded-xl text-xs font-extrabold ${!isLexique ? 'bg-[#0f1f2e] text-lime-300' : 'text-[#334155]'}">Règles</button><button onclick="state.parcoursSubTab='lexique'; render();" class="min-h-[44px] rounded-xl text-xs font-extrabold ${isLexique ? 'bg-[#0f1f2e] text-lime-300' : 'text-[#334155]'}">Lexique</button></div>`;
-    if (!isLexique) {
-      const q = normalizeText(state.rulesSearchQuery.trim());
-      return `<div class="view-fade space-y-3.5"><section class="bg-gradient-to-r from-[#0f1f2e] to-[#1e3a5f] text-white rounded-3xl p-4 space-y-3"><h2 class="text-base font-extrabold">Règles &amp; Lexique du Golf</h2>${segmented}</section><input id="rules-search-input" type="search" value="${escapeHtmlAttr(state.rulesSearchQuery)}" oninput="state.rulesSearchQuery=this.value; render();" placeholder="Chercher une règle..." class="w-full h-11 bg-white border border-[#dde4ea] rounded-2xl px-4 text-xs" />${REAL_SITUATION_RULES.filter(s => !q || normalizeText(s.title + s.summary).includes(q)).map(s => `<details class="bg-white rounded-2xl border border-[#dde4ea] p-3.5"><summary class="text-xs font-extrabold text-[#0f1f2e] cursor-pointer">${s.title}</summary><p class="text-[12px] text-[#334155] mt-2">${s.summary}</p></details>`).join('')}</div>`;
-    }
-    const q = normalizeText(state.lexiqueSearchQuery.trim());
-    return `<div class="view-fade space-y-3.5"><section class="bg-gradient-to-r from-[#0f1f2e] to-[#1e3a5f] text-white rounded-3xl p-4 space-y-3"><h2 class="text-base font-extrabold">${LEXIQUE_INTRO.title}</h2><p class="text-[11.5px] text-slate-200">${LEXIQUE_INTRO.text}</p>${segmented}</section><input id="lexique-search-input" type="search" value="${escapeHtmlAttr(state.lexiqueSearchQuery)}" oninput="state.lexiqueSearchQuery=this.value; render();" placeholder="Chercher un terme..." class="w-full h-11 bg-white border border-[#dde4ea] rounded-2xl px-4 text-xs" />${LEXIQUE_CATEGORIES.map(cat => ({ ...cat, items: cat.items.filter(it => !q || normalizeText(it.term + it.def).includes(q)) })).filter(c => c.items.length).map(cat => `<details class="bg-white rounded-2xl border border-[#dde4ea] p-3.5" ${q ? 'open' : ''}><summary class="text-xs font-extrabold text-[#0f1f2e] cursor-pointer">${cat.title} (${cat.items.length})</summary><div class="divide-y divide-[#f1f5f9] mt-2">${cat.items.map(it => `<div class="py-1.5"><p class="text-xs font-extrabold text-[#0f1f2e]">${it.term}</p><p class="text-[11.5px] text-[#334155]">${it.def}</p></div>`).join('')}</div></details>`).join('')}</div>`;
+    const q = normalizeText((isLexique ? state.lexiqueSearchQuery : state.rulesSearchQuery).trim());
+    return `<div class="view-fade space-y-3.5"><section class="bg-gradient-to-r from-[#0f1f2e] to-[#1e3a5f] text-white rounded-3xl p-4 space-y-3"><h2 class="text-base font-extrabold">${LEXIQUE_INTRO.title}</h2><p class="text-[11.5px] text-slate-200">${LEXIQUE_INTRO.text}</p>${segmented}</section><input type="search" value="${escapeHtmlAttr(isLexique ? state.lexiqueSearchQuery : state.rulesSearchQuery)}" oninput="${isLexique ? 'state.lexiqueSearchQuery=this.value;' : 'state.rulesSearchQuery=this.value;'} render();" placeholder="Rechercher..." class="w-full h-11 bg-white border border-[#dde4ea] rounded-2xl px-4 text-xs" />${!isLexique ? REAL_SITUATION_RULES.filter(s => !q || normalizeText(s.title + s.summary).includes(q)).map(s => `<details class="bg-white rounded-2xl border border-[#dde4ea] p-3.5"><summary class="text-xs font-extrabold text-[#0f1f2e] cursor-pointer">${s.title}</summary><p class="text-[12px] text-[#334155] mt-2">${s.summary}</p></details>`).join('') : LEXIQUE_CATEGORIES.map(cat => ({ ...cat, items: cat.items.filter(it => !q || normalizeText(it.term + it.def).includes(q)) })).filter(c => c.items.length).map(cat => `<details class="bg-white rounded-2xl border border-[#dde4ea] p-3.5" ${q ? 'open' : ''}><summary class="text-xs font-extrabold text-[#0f1f2e] cursor-pointer">${cat.title} (${cat.items.length})</summary><div class="divide-y divide-[#f1f5f9] mt-2">${cat.items.map(it => `<div class="py-1.5"><p class="text-xs font-extrabold text-[#0f1f2e]">${it.term}</p><p class="text-[11.5px] text-[#334155]">${it.def}</p></div>`).join('')}</div></details>`).join('')}</div>`;
   }
 
   const course = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
@@ -1416,7 +897,7 @@ function getParcoursHTML() {
 
   let body = '';
   if (tab === 'infos') {
-    body = `<section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-3"><h3 class="text-sm font-extrabold text-[#0f1f2e]">${course.name}</h3><p class="text-[12px] text-[#334155]"><strong>Localisation :</strong> ${course.location}</p><p class="text-[12px] text-[#334155]"><strong>Architecte :</strong> ${course.architect}</p><p class="text-[12px] text-[#334155]"><strong>Contact :</strong> ${course.contact}</p><p class="text-[12px] text-[#334155]"><strong>Accès :</strong> ${course.access}</p><div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse"><thead><tr class="bg-[#0f1f2e] text-white">${course.ratingsHeaders.map(h => `<th class="px-2 py-2 text-left">${h}</th>`).join('')}</tr></thead><tbody>${course.ratingsRows.map(r => `<tr class="border-b border-[#e2e8f0]">${r.map(c => `<td class="px-2 py-2">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+    body = `<section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-3"><h3 class="text-sm font-extrabold text-[#0f1f2e]">${course.name}</h3><p class="text-[12px] text-[#334155]"><strong>Localisation :</strong> ${course.location}</p><p class="text-[12px] text-[#334155]"><strong>Historique &amp; Architecte :</strong> ${course.architect}</p><p class="text-[12px] text-[#334155]"><strong>Contact :</strong> ${course.contact}</p><p class="text-[12px] text-[#334155]"><strong>Accès :</strong> ${course.access}</p>${course.facilities.length ? `<div class="space-y-1.5 text-[12px] text-[#334155]"><strong>Équipements &amp; Services :</strong>${course.facilities.map(f => `<p class="bg-[#f8fafc] rounded-xl p-2.5 border border-[#e2e8f0]">${f}</p>`).join('')}</div>` : ''}${course.localRules.length ? `<div class="space-y-1.5 text-[12px] text-[#334155]"><strong>Règles pratiques &amp; consignes :</strong>${course.localRules.map(r => `<p class="bg-[#f7fee7] rounded-xl p-2.5 border border-lime-300">${r}</p>`).join('')}</div>` : ''}<div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse"><thead><tr class="bg-[#0f1f2e] text-white">${course.ratingsHeaders.map(h => `<th class="px-2 py-2 text-left">${h}</th>`).join('')}</tr></thead><tbody>${course.ratingsRows.map(r => `<tr class="border-b border-[#e2e8f0]">${r.map(c => `<td class="px-2 py-2">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   } else if (tab === 'strategy') {
     body = `<section class="bg-white rounded-3xl p-4 border border-[#dde4ea] shadow-sm space-y-2.5"><h3 class="text-sm font-extrabold text-[#0f1f2e]">Plan de jeu</h3><p class="text-[11px] text-[#64748b]">${course.summaryLine}</p>${course.strategies.map((s,i) => `<div class="bg-[#f8fafc] rounded-2xl p-3 border border-[#e2e8f0] text-[12px] text-[#1e293b]"><strong>${i+1}.</strong> ${s}</div>`).join('')}</section>`;
   } else if (tab === 'score') {
