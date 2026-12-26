@@ -417,7 +417,7 @@
         essentials: [
           { badge: 'Position balle', text: 'Placez la balle au centre des pieds (légèrement en avant du centre pour le fer 6, au centre exact pour les fers 7, 8 et 9), avec les mains très légèrement en avant de la balle.' },
           { badge: 'Posture & Alignement', text: 'Stance de la largeur des épaules, buste incliné depuis les hanches avec le dos droit et le menton dégagé. Grip relâché (4 à 5 sur 10) et alignement strictement parallèle des pieds, hanches et épaules.' },
-          { badge: 'Dynamique & Impact', text: 'Compression balle-terre (-3° à -4°), point bas 10 à 15 cm après la balle. Axe centré et reprise d’appui sur le pied avant pour laisser le club tomber naturellement et préserver le retard d’armement.' }
+          { badge: 'Dynamique & Impact', text: 'Compression balle-terre (-3° à -4°), point bas 10 à 15 cm après la balle. Axe centré et reprise d’appui sur le pied avant pour laisser le club tomber naturellement et préserver le retard d’armement (sensation de frappe à 7h).' }
         ],
         drills: [
           { title: 'Le drill du couvre-club derrière la balle', description: 'Posez un couvre-club (ou une serviette pliée) à 2 ou 3 longueurs de tête de club derrière la balle et frappez la balle en descendant sans toucher l’obstacle derrière.' },
@@ -445,7 +445,7 @@
           { badge: 'Longs vs Courts', text: 'Tête et regard immobiles après l’impact ; traversée équivalente à la montée. Longs putts (10-12 m) : pointe qui se referme très légèrement. Putts courts (< 1 m) : guidage direct, axe fixe.' }
         ],
         drills: [
-          { title: 'Le drill des 3 amplitudes de dosage', description: 'Alignez 3 balles et jouez-les au même rythme avec 3 amplitudes distinctes (intérieur du pied droit, pointe du pied droit, au-delà du pied droit) pour étalonner vos distances. Puis déplacez-vous au niveau de chaque balle pour rejouer vers le point de départ avec l’amplitude correspondante.' },
+          { title: 'Le drill des 3 amplitudes de dosage (aller-retour)', description: 'Alignez 3 balles et jouez-les au même rythme avec 3 amplitudes distinctes (intérieur du pied droit, pointe du pied droit, au-delà du pied droit) pour étalonner vos distances. Puis déplacez-vous au niveau de chaque balle pour rejouer vers le point de départ avec l’amplitude correspondante.' },
           { title: 'Le drill de la poussée (putts courts)', description: 'À 80 cm du trou, poussez directement la balle dans le trou sans élan en gardant la colonne immobile, puis réintégrez un léger élan avec la même sensation.' },
           { title: 'Le drill du cercle de tees', description: 'Formez un cercle d’une longueur de club autour d’un trou, jouez 5 balles à 3 ou 4 longueurs de club, et réduisez le cercle d’un grip dès que les 5 balles sont dedans.' }
         ]
@@ -473,7 +473,7 @@
         drills: [
           { title: 'Les 3 balles et lecture du divot', description: 'Jouez la balle du milieu et vérifiez que le divot commence au niveau de la balle ou juste après.' },
           { title: 'Le tee devant la balle', description: 'Plantez un tee quelques centimètres devant la balle pour frapper la balle puis brosser le tee.' },
-          { title: 'Gestion de la profondeur du point bas (4 situations)', description: 'Enchaînez 4 balles : tee haut sans toucher le tee, tee bas sans toucher, sol ras avec le plus petit divot possible, puis coup standard dans le sol.' }
+          { title: 'Gestion de la profondeur du point bas (4 hauteurs)', description: 'Enchaînez 4 balles : tee haut sans toucher le tee, tee bas sans toucher, sol ras avec le plus petit divot possible, puis coup standard dans le sol.' }
         ]
       },
       'bunkers': {
@@ -1367,18 +1367,19 @@
       allCaddyHolesExpanded: false,
       weather: cachedWeather ? {
         ...cachedWeather,
+        hourlySlots: Array.isArray(cachedWeather.hourlySlots) ? cachedWeather.hourlySlots : [],
         loading: false,
         errorMsg: cachedWeather.updatedAt ? `Cache • ${cachedWeather.updatedAt}` : ''
       } : {
         city: 'Rueil-Malmaison',
         region: 'Île-de-France',
         temp: 16,
-        condition: 'Conditions tempérées idéales',
-        icon: 'fa-sun',
+        condition: 'Conditions tempérées idéales (11–22 °C)',
+        icon: 'fa-cloud-sun',
         precipitation: 0,
         humidity: 58,
-        wind: 8,
         weatherCode: 1,
+        hourlySlots: [],
         isFallback: true,
         updatedAt: '',
         errorMsg: '',
@@ -1401,7 +1402,7 @@
     }
 
     // =========================================================================
-    // 5. MÉTÉO LOCALE UNIVERSELLE
+    // 5. MÉTÉO LOCALE UNIVERSELLE (SANS AUCUN CONSEIL LIÉ AU VENT)
     // =========================================================================
     function mapWeatherCodeToLabel(code, temp, precipitation) {
       const isThunder = code === 95 || code === 96 || code === 99;
@@ -1413,35 +1414,72 @@
       return { label: 'Conditions tempérées idéales (11–22 °C)', icon: 'fa-cloud-sun' };
     }
 
-    function formatClubDelta(total) {
-      if (total === 0) return 'Club standard';
-      if (total > 0) return `+${total} club${total > 1 ? 's' : ''}`;
-      const abs = Math.abs(total);
-      return `-${abs} club${abs > 1 ? 's' : ''}`;
+    function extractHourlySlots(hourly) {
+      if (!hourly || !Array.isArray(hourly.time)) return [];
+      const nowMs = Date.now();
+      const slots = [];
+      for (let i = 0; i < hourly.time.length && slots.length < 6; i++) {
+        const tMs = Date.parse(hourly.time[i]);
+        if (Number.isNaN(tMs) || tMs < nowMs - 30 * 60 * 1000) continue;
+        const code = Array.isArray(hourly.weather_code) ? Number(hourly.weather_code[i] ?? 0) : 0;
+        const precip = Array.isArray(hourly.precipitation) ? Number(hourly.precipitation[i] ?? 0) : 0;
+        const prob = Array.isArray(hourly.precipitation_probability) ? Number(hourly.precipitation_probability[i] ?? 0) : 0;
+        const temp = Array.isArray(hourly.temperature_2m) ? Math.round(Number(hourly.temperature_2m[i] ?? 16)) : 16;
+        const hh = String(hourly.time[i]).slice(11, 16) || '—';
+        const isThunder = code === 95 || code === 96 || code === 99;
+        const isRain = precip > 0.1 || (code >= 51 && code <= 82);
+        slots.push({
+          time: hh,
+          temp,
+          precip,
+          prob,
+          code,
+          isThunder,
+          isRain,
+          status: isThunder ? 'Orage' : (isRain ? 'Pluie' : 'Sec')
+        });
+      }
+      return slots;
     }
 
     function buildUnifiedWeatherCard(w) {
       const temp = Number(w.temp);
-      const wind = Number(w.wind || 0);
       const rain = Number(w.precipitation || 0);
-      const isThunder = w.weatherCode === 95 || w.weatherCode === 96 || w.weatherCode === 99 || w.condition.toLowerCase().includes('orage');
-      const isRain = rain > 0 || (w.weatherCode >= 51 && w.weatherCode <= 82) || w.condition.toLowerCase().includes('pluie');
+      const humidity = Number(w.humidity ?? 58);
+      const condLower = String(w.condition || '').toLowerCase();
+      const isThunder = w.weatherCode === 95 || w.weatherCode === 96 || w.weatherCode === 99 || condLower.includes('orage');
+      const isRain = rain > 0 || (w.weatherCode >= 51 && w.weatherCode <= 82) || condLower.includes('pluie');
       const isCold = temp < 10;
       const isHot = temp >= 23;
-      const isWindy = wind > 20;
 
       if (isThunder) {
         return {
+          isThunder: true,
           title: 'Alerte Orage — Arrêt du jeu immédiat',
           subtitle: 'Sécurité prioritaire sur le parcours',
+          expressDelta: 'JEU STOP',
+          rollLabel: 'Arrêt foudre',
           icon: 'fa-bolt',
           themeBg: 'bg-rose-50', themeBorder: 'border-rose-300', themeText: 'text-rose-950', accentPill: 'bg-rose-900 text-white',
           badges: [
             { text: `${temp} °C`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
-            { text: `💨 ${Math.round(wind)} km/h`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
-            { text: 'Danger foudre', cls: 'bg-rose-900 text-white border-rose-900' }
+            { text: 'Danger foudre', cls: 'bg-rose-900 text-white border-rose-900' },
+            { text: `Humidité ${humidity}%`, cls: 'bg-rose-100 text-rose-900 border-rose-200' }
           ],
-          windTitle: '', windLines: [],
+          playWindow: {
+            summary: 'Interruption immédiate — Aucun départ ni entraînement extérieur.',
+            detail: 'Éloignez-vous des arbres isolés, points hauts, mâts, clôtures métalliques et plans d’eau. Attendez la levée officielle de l’alerte au club-house.'
+          },
+          terrainLecture: {
+            surface: 'Sol détrempé & glissant',
+            carry: 'Carry non pertinent (sécurité)',
+            dew: humidity >= 80 ? 'Saturation / flaques' : 'Humidité élevée',
+            tip: 'À la reprise après l’orage, vérifiez la règle locale d’eau fortuite (Règle 16.1) et la balle enfoncée (Règle 16.3).'
+          },
+          contextualShortcuts: [
+            { label: 'Règles : Orage & Sécurité', action: "navigateTo('rules')", icon: 'fa-shield-halved' },
+            { label: 'Réflexe : Eau fortuite', action: "navigateTo('rules')", icon: 'fa-water' }
+          ],
           compartments: [
             { icon: 'fa-triangle-exclamation', iconBg: 'bg-rose-900 text-white', title: 'Consigne immédiate', tag: 'Priorité absolue', text: 'Interruption immédiate de la partie : éloignez-vous des arbres isolés, points hauts, mâts, clôtures métalliques et plans d’eau.' },
             { icon: 'fa-house-chimney', iconBg: 'bg-rose-100 text-rose-900', title: 'Mise à l’abri', tag: 'Attendre le signal', text: 'Regagnez le club-house ou un abri clos et attendez la levée officielle de l’alerte avant de reprendre le jeu.' }
@@ -1450,36 +1488,64 @@
         };
       }
 
-      const tempOffset = isCold ? 1 : (isHot ? -1 : 0);
+      const expressDelta = isCold ? '+1 club' : (isHot ? '-½ à -1 club' : 'Club standard');
       const groundLabel = isRain ? 'Greens souples' : (isHot ? 'Sol sec • Roule +++' : (isCold ? 'Sol ferme / frais' : 'Sol équilibré'));
+      const rollLabel = isRain ? 'Faible' : (isHot ? 'Très forte' : (isCold ? 'Modérée' : 'Normale'));
       const badges = [
         { text: isCold ? `${temp} °C • +1 club` : (isHot ? `${temp} °C • -½ à -1 club` : `${temp} °C • neutre`), cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-lime-100 text-lime-900 border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]') },
-        { text: `💨 ${Math.round(wind)} km/h`, cls: isWindy ? 'bg-lime-100 text-lime-900 border-lime-300' : 'bg-white text-[#0f1f2e] border-[#dde4ea]' },
-        { text: isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel, cls: isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#0f1f2e] border-[#dde4ea]' }
+        { text: isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel, cls: isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#0f1f2e] border-[#dde4ea]' },
+        { text: `💧 Humidité ${humidity}%`, cls: humidity >= 80 ? 'bg-sky-50 text-sky-900 border-sky-200' : 'bg-white text-[#0f1f2e] border-[#dde4ea]' }
       ];
 
-      let windTitle = `Vent léger (${Math.round(wind)} km/h)`;
-      let windLines = [];
-      if (wind < 10) {
-        windLines = ['Vent léger : aucun ajustement latéral majeur à prévoir.'];
-      } else if (wind <= 20) {
-        windTitle = `Gestion du vent (${Math.round(wind)} km/h)`;
-        windLines = [
-          `↑ Face : ${formatClubDelta(tempOffset + 1)}. Swing fluide plutôt que de forcer.`,
-          `↓ Dos : ${formatClubDelta(tempOffset - 1)}. Anticipez la roule supplémentaire.`,
-          `↔ Travers : ${formatClubDelta(tempOffset)} + dérive. Compensez la visée côté opposé.`
-        ];
-      } else {
-        windTitle = `Vent fort (${Math.round(wind)} km/h)`;
-        windLines = [
-          `↑ Face : ${formatClubDelta(tempOffset + 1)} à ${formatClubDelta(tempOffset + 2)}. Swing à 80 % et balle plus basse.`,
-          `↓ Dos : ${formatClubDelta(tempOffset - 1)} à ${formatClubDelta(tempOffset - 2)}. Visez l’entrée du green.`,
-          `↔ Travers : ${formatClubDelta(tempOffset)} + forte dérive. Sécurisez les départs.`
-        ];
+      const slots = Array.isArray(w.hourlySlots) ? w.hourlySlots : [];
+      const drySlot = slots.find(s => !s.isThunder && !s.isRain);
+      const thunderSlot = slots.find(s => s.isThunder);
+      let playWindowSummary = 'Créneau jouable sur les prochaines heures.';
+      let playWindowDetail = 'Surveillez l’évolution du ciel avant le départ et gardez un rythme fluide (40 s max par coup).';
+      if (thunderSlot) {
+        playWindowSummary = `Fenêtre de sécurité : risque d’orage signalé vers ${thunderSlot.time}.`;
+        playWindowDetail = 'Privilégiez une séance courte au putting green ou anticipez votre retour au club-house avant l’orage.';
+      } else if (isRain && drySlot) {
+        playWindowSummary = `Accompagnement pluie : créneau plus sec envisagé vers ${drySlot.time}.`;
+        playWindowDetail = 'Si vous jouez sous la pluie, gardez deux gants en rotation et essuyez systématiquement face et grip.';
+      } else if (isRain) {
+        playWindowSummary = 'Précipitations en cours : prévoyez équipement pluie & serviette sèche.';
+        playWindowDetail = 'Le carry prime sur la roule ; évitez les zones basses sujettes à l’eau fortuite.';
+      } else if (slots.length > 0) {
+        playWindowSummary = `Fenêtre sèche confirmée (${slots[0].time} → ${slots[slots.length - 1].time}).`;
+        playWindowDetail = 'Conditions favorables pour enchaîner échauffement, parcours et petit jeu.';
       }
 
+      const dewLevel = humidity >= 85 ? 'Rosée marquée / herbe saturée' : (humidity >= 70 ? 'Légère humidité / rosée possible' : 'Surface saine');
+      const terrainLecture = {
+        surface: isRain ? 'Fairways souples & ralentis' : (isHot ? 'Fairways secs & très roulants' : (isCold ? 'Sol ferme / réponse fraîche' : 'Fairways équilibrés')),
+        carry: isCold ? 'Air froid : perte de carry (~+1 club)' : (isHot ? 'Air chaud : carry franc (-½ à -1 club)' : (isRain ? 'Air humide : carry à sécuriser' : 'Carry nominal')),
+        dew: dewLevel,
+        tip: isRain ? 'Surveillez les flyers dans le rough mouillé : la balle sort plus haut avec moins de spin.' : (isHot ? 'Les approches roulées et le bump-and-run gagnent en efficacité sur sol sec.' : 'Lisez le divot (exercice des 3 balles) pour calibrer la profondeur du point bas.')
+      };
+
+      const contextualShortcuts = isRain
+        ? [
+            { label: 'Drill : Rough épais & pivot', action: "selectRubric('lies-difficiles')", icon: 'fa-seedling' },
+            { label: 'Routine : Avant départ', action: "selectRoutine(0)", icon: 'fa-stopwatch' }
+          ]
+        : isCold
+          ? [
+              { label: 'Routine : Avant départ (échauffement)', action: "selectRoutine(0)", icon: 'fa-fire' },
+              { label: 'Drill : Centrage & pause au sommet', action: "selectRubric('driver')", icon: 'fa-golf-ball-tee' }
+            ]
+          : isHot
+            ? [
+                { label: 'Approches : Roulée & dosage', action: "selectRubric('approches')", icon: 'fa-flag-checkered' },
+                { label: 'Putting : 3 amplitudes', action: "selectRubric('putting')", icon: 'fa-circle-dot' }
+              ]
+            : [
+                { label: 'Séance complète (1h15–1h30)', action: "selectRoutine(1)", icon: 'fa-clipboard-list' },
+                { label: 'Ouvrir mon parcours', action: "navigateTo('parcours')", icon: 'fa-map-location-dot' }
+              ];
+
       const compartments = [
-        { icon: 'fa-location-arrow', iconBg: 'bg-[#0f1f2e] text-lime-300', title: 'Distances & Trajectoires', tag: isCold ? '+1 club' : (isHot ? '-½ à -1 club' : 'Standard'), text: isRain ? 'Air humide : jouez le carry avec un club supplémentaire et favorisez les trajectoires tendues.' : (isCold ? 'Air froid : +1 club sur les pleins coups sans forcer.' : (isHot ? 'Air chaud : -½ à -1 club sur les fers.' : 'Air tempéré : distances habituelles fiables.')) },
+        { icon: 'fa-location-arrow', iconBg: 'bg-[#0f1f2e] text-lime-300', title: 'Distances & Trajectoires', tag: expressDelta, text: isRain ? 'Air humide : jouez le carry avec un club supplémentaire et favorisez les trajectoires tendues.' : (isCold ? 'Air froid : +1 club sur les pleins coups sans forcer.' : (isHot ? 'Air chaud : -½ à -1 club sur les fers.' : 'Air tempéré : distances habituelles fiables.')) },
         { icon: 'fa-golf-ball-tee', iconBg: 'bg-[#3f6212] text-lime-200', title: 'Fairways, Roule & Rough', tag: groundLabel, text: isRain ? 'Peu de roule ; attention au flyer dans le rough mouillé.' : (isHot ? 'Roule accrue : sécurisez les zones de placement.' : 'Accroche équilibrée sur le fairway.') },
         { icon: 'fa-bullseye', iconBg: 'bg-[#1e3a5f] text-lime-200', title: 'Approches & Bunker', tag: isRain ? 'Carry & sable lourd' : 'Vol/roule normal', text: isRain ? 'Privilégiez le carry proche du drapeau ; accélération franche dans le sable lourd.' : 'Adaptez le choix de club au ratio vol/roule et à la profondeur du green.' },
         { icon: 'fa-flag', iconBg: 'bg-[#4d7c0f] text-white', title: 'Greens & Putting', tag: isRain ? 'Souples & lents' : (isHot ? 'Fermes & rapides' : 'Vitesse moyenne'), text: isRain ? 'Putts plus fermes jusqu’au trou.' : (isHot ? 'Restez sous le trou pour garder des putts en montée.' : 'Dosage au tempo constant.') },
@@ -1491,14 +1557,22 @@
         : (isCold ? ['Couches chaudes respirantes', 'Balle de secours au chaud', 'Échauffement prolongé'] : ['Balles, tees, relève-pitch et marque-balle', 'Eau et collation énergétique']);
 
       return {
+        isThunder: false,
         title: isRain ? 'Pluie & Herbe humide — Carry prioritaire' : (isCold ? 'Temps Froid — +1 club & rotation fluide' : (isHot ? 'Chaleur & Sol sec — Roule accrue' : 'Conditions tempérées — Plan de jeu')),
         subtitle: 'Équilibre idéal pour scorer proprement',
+        expressDelta,
+        rollLabel,
         icon: isRain ? 'fa-cloud-rain' : (isCold ? 'fa-snowflake' : (isHot ? 'fa-sun' : 'fa-cloud-sun')),
         themeBg: isRain ? 'bg-sky-50' : (isCold ? 'bg-indigo-50' : 'bg-[#f7fee7]'),
         themeBorder: isRain ? 'border-sky-300' : (isCold ? 'border-indigo-300' : 'border-[#d9f99d]'),
         themeText: isRain ? 'text-sky-950' : (isCold ? 'text-indigo-950' : 'text-[#3f6212]'),
         accentPill: isRain ? 'bg-sky-800 text-white' : (isCold ? 'bg-indigo-900 text-white' : 'bg-[#3f6212] text-lime-200'),
-        badges, windTitle, windLines, compartments, checklist
+        badges,
+        playWindow: { summary: playWindowSummary, detail: playWindowDetail },
+        terrainLecture,
+        contextualShortcuts,
+        compartments,
+        checklist
       };
     }
 
@@ -1532,7 +1606,7 @@
         geoError = 'Position GPS indisponible (repli actif)';
       }
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FParis`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&hourly=temperature_2m,precipitation,precipitation_probability,weather_code&forecast_days=1&timezone=Europe%2FParis`;
         const resp = await fetch(url);
         if (!resp.ok) throw new Error('Réponse météo invalide');
         const data = await resp.json();
@@ -1540,18 +1614,18 @@
         const temp = typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : 16;
         const precipitation = typeof cur.precipitation === 'number' ? cur.precipitation : 0;
         const humidity = typeof cur.relative_humidity_2m === 'number' ? Math.round(cur.relative_humidity_2m) : 58;
-        const wind = typeof cur.wind_speed_10m === 'number' ? Math.round(cur.wind_speed_10m) : 8;
         const code = typeof cur.weather_code === 'number' ? cur.weather_code : 1;
         const mapped = mapWeatherCodeToLabel(code, temp, precipitation);
+        const hourlySlots = extractHourlySlots(data.hourly);
         const updatedAt = formatTimeLabel();
-        const nextWeather = { city: cityName, temp, condition: mapped.label, icon: mapped.icon, precipitation, humidity, wind, weatherCode: code, isFallback, updatedAt, errorMsg: geoError, loading: false };
+        const nextWeather = { city: cityName, temp, condition: mapped.label, icon: mapped.icon, precipitation, humidity, weatherCode: code, hourlySlots, isFallback, updatedAt, errorMsg: geoError, loading: false };
         state.weather = nextWeather;
         savePref(STORAGE_KEYS.lastWeather, JSON.stringify(nextWeather));
         if (notifyUser) showToast(`Météo actualisée : ${cityName}`);
       } catch (err) {
         const prev = loadCachedWeather();
         if (prev) {
-          state.weather = { ...prev, loading: false, errorMsg: `Hors ligne • dernière météo à ${prev.updatedAt || 'inconnu'}` };
+          state.weather = { ...prev, hourlySlots: Array.isArray(prev.hourlySlots) ? prev.hourlySlots : [], loading: false, errorMsg: `Hors ligne • dernière météo à ${prev.updatedAt || 'inconnu'}` };
           if (notifyUser) showToast(`Hors ligne : météo de ${prev.updatedAt || 'cache'} conservée`);
         } else {
           state.weather.loading = false;
@@ -1652,14 +1726,18 @@
     }
 
     // =========================================================================
-    // 7. VUE ACCUEIL — MÉTÉO & CONSEILS
+    // 7. VUE ACCUEIL — MÉTÉO & CONSEILS (SANS AUCUN CONSEIL LIÉ AU VENT)
     // =========================================================================
     function getHomeHTML() {
       const w = state.weather;
       const card = buildUnifiedWeatherCard(w);
       const statusText = w.errorMsg ? w.errorMsg : (w.updatedAt ? `Mis à jour à ${w.updatedAt}` : 'Conditions en direct');
+      const activeCourse = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
+      const hourlySlots = Array.isArray(w.hourlySlots) ? w.hourlySlots : [];
+
       return `
         <div class="view-fade space-y-3.5 pb-2">
+          <!-- Carte Météo Héroïque + Bandeau Ajustement Express -->
           <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -1678,6 +1756,7 @@
                 <i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-lime-600' : ''}"></i><span>Actualiser</span>
               </button>
             </div>
+
             <div class="relative overflow-hidden bg-gradient-to-br from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
@@ -1691,36 +1770,50 @@
                 </div>
                 <div class="text-right space-y-1.5 shrink-0">
                   <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-lime-200">
-                    <i class="fa-solid fa-wind text-lime-300 text-[11px]"></i><span>${Math.round(w.wind || 0)} km/h</span>
+                    <i class="fa-solid fa-droplet text-sky-300 text-[11px]"></i><span>${Number(w.precipitation || 0).toFixed(1)} mm</span>
                   </div>
-                  <div class="text-[11px] font-medium text-[#e2e8f0]/90"><i class="fa-solid fa-droplet mr-1 text-sky-300"></i>${w.precipitation} mm • ${w.humidity}%</div>
+                  <div class="text-[11px] font-medium text-[#e2e8f0]/90">Humidité ${w.humidity}%</div>
                 </div>
               </div>
             </div>
+
             <div class="flex flex-wrap gap-1.5">
               ${card.badges.map(b => `<span class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-full border ${b.cls}">${b.text}</span>`).join('')}
             </div>
-            <div class="rounded-2xl p-3 border ${card.themeBg} ${card.themeBorder} flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl ${card.accentPill} flex items-center justify-center text-sm shrink-0"><i class="fa-solid ${card.icon}"></i></div>
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold ${card.themeText} leading-snug">${card.title}</div>
-                <div class="text-[11px] font-medium ${card.themeText} opacity-80 leading-snug mt-0.5">${card.subtitle}</div>
+
+            <!-- Bandeau Ajustement Express -->
+            <div class="rounded-2xl p-3 border ${card.themeBg} ${card.themeBorder} flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl ${card.accentPill} flex items-center justify-center text-sm shrink-0"><i class="fa-solid ${card.icon}"></i></div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold ${card.themeText} leading-snug">${card.title}</div>
+                  <div class="text-[11px] font-medium ${card.themeText} opacity-80 leading-snug mt-0.5">${card.subtitle}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[10.5px] font-black px-2 py-0.5 rounded-lg ${card.accentPill}">${card.expressDelta}</span>
+                <span class="block text-[9.5px] font-bold ${card.themeText} opacity-75 mt-0.5">Roule : ${card.rollLabel}</span>
               </div>
             </div>
           </div>
 
-          ${card.windLines.length > 0 ? `
-            <div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
-              <div class="flex items-center justify-between px-0.5">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]"><i class="fa-solid fa-wind mr-1.5 text-lime-600"></i>${card.windTitle}</span>
-                <span class="text-[10px] font-bold text-[#64748b]">Lecture directe</span>
-              </div>
-              <div class="bg-[#f4f6f8] rounded-2xl p-3 border border-[#dde4ea] space-y-1.5">
-                ${card.windLines.map(line => `<p class="text-xs font-semibold text-[#0f1f2e] leading-snug">${line}</p>`).join('')}
-              </div>
+          <!-- Raccourcis Contextuels « Selon la météo du jour » -->
+          <div class="bg-[#ffffff] rounded-2xl p-3 shadow-sm border border-[#dde4ea] space-y-2">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#1e3a5f]"><i class="fa-solid fa-bolt mr-1 text-lime-600"></i>Selon la météo du jour</span>
+              <button onclick="navigateTo('parcours')" class="text-[10px] font-extrabold text-[#3f6212] hover:underline truncate max-w-[140px]">${activeCourse.shortName} →</button>
             </div>
-          ` : ''}
+            <div class="grid grid-cols-2 gap-2">
+              ${card.contextualShortcuts.map(sc => `
+                <button onclick="${sc.action}" class="min-h-[42px] px-3 py-2 rounded-xl bg-[#f4f6f8] hover:bg-[#0f1f2e] text-[#0f1f2e] hover:text-lime-300 border border-[#dde4ea] text-[11px] font-bold flex items-center gap-2 text-left transition-all active:scale-95">
+                  <i class="fa-solid ${sc.icon} text-xs shrink-0 text-lime-600"></i>
+                  <span class="leading-tight">${sc.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
 
+          <!-- Plan de jeu par compartiment (5 compartiments) -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
               <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]"><i class="fa-solid fa-compass mr-1 text-lime-600"></i>Plan de jeu par compartiment</h2>
@@ -1740,6 +1833,49 @@
             `).join('')}
           </div>
 
+          <!-- Bloc Repliable : Fenêtre de jeu & risque d'orage -->
+          <details class="group bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea]">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[28px]">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-[#1e3a5f] text-lime-300 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-clock"></i></span>
+                <span class="text-xs font-extrabold text-[#0f1f2e]">Fenêtre de jeu & risque d’orage</span>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[11px] text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-[#e8edf2] space-y-2">
+              <p class="text-xs font-bold text-[#0f1f2e]">${card.playWindow.summary}</p>
+              <p class="text-[11.5px] text-[#172c40] leading-relaxed">${card.playWindow.detail}</p>
+              ${hourlySlots.length > 0 ? `
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  ${hourlySlots.map(s => `
+                    <div class="rounded-xl bg-[#f4f6f8] border border-[#dde4ea] px-2.5 py-2 text-center">
+                      <div class="text-[10.5px] font-extrabold text-[#0f1f2e]">${s.time} • ${s.temp}°</div>
+                      <div class="text-[10px] font-semibold ${s.isThunder ? 'text-rose-700' : (s.isRain ? 'text-sky-700' : 'text-[#3f6212]')}">${s.status} (${s.prob}%)</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </details>
+
+          <!-- Bloc Repliable : Lecture du terrain (sol, rosée, humidité, flyers) -->
+          <details class="group bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea]">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[28px]">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-[#3f6212] text-lime-200 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-layer-group"></i></span>
+                <span class="text-xs font-extrabold text-[#0f1f2e]">Lecture du terrain (sol, rosée & flyers)</span>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[11px] text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-[#e8edf2] space-y-1.5 text-xs text-[#172c40]">
+              <div class="flex items-center justify-between gap-2"><span class="font-bold text-[#64748b]">Surface :</span><span class="font-extrabold text-[#0f1f2e]">${card.terrainLecture.surface}</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="font-bold text-[#64748b]">Carry :</span><span class="font-extrabold text-[#0f1f2e]">${card.terrainLecture.carry}</span></div>
+              <div class="flex items-center justify-between gap-2"><span class="font-bold text-[#64748b]">Rosée / Humidité :</span><span class="font-extrabold text-[#0f1f2e]">${card.terrainLecture.dew}</span></div>
+              <p class="pt-1 text-[11.5px] leading-relaxed text-[#0f1f2e] bg-[#f7fee7] border border-[#d9f99d] rounded-xl p-2.5">${card.terrainLecture.tip}</p>
+            </div>
+          </details>
+
+          <!-- Checklist Express Repliable -->
           <details class="group bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea]">
             <summary class="flex items-center justify-between gap-2 cursor-pointer select-none min-h-[28px]">
               <div class="flex items-center gap-2">
@@ -1760,13 +1896,25 @@
     // 8. VUE PRACTICE
     // =========================================================================
     function selectSector(sectorId) { state.selectedSectorId = sectorId; state.practiceStep = 'clubs'; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; renderView('practice'); scrollToTop(); }
-    function openRoutinesList() { state.practiceStep = 'routines-list'; state.selectedSectorId = null; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; renderView('practice'); scrollToTop(); }
+    function openRoutinesList() { state.currentTab = 'practice'; state.practiceStep = 'routines-list'; state.selectedSectorId = null; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; syncNavButtons(); renderView('practice'); scrollToTop(); }
     function backToSectors() { state.practiceStep = 'sectors'; state.selectedSectorId = null; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; renderView('practice'); scrollToTop(); }
-    function selectRubric(rubricId) { const rubric = SUB_RUBRICS_13.find(r => r.id === rubricId); state.activeRubricId = rubricId; if (rubric && rubric.categoryId) state.selectedSectorId = rubric.categoryId; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; state.practiceStep = 'detail'; renderView('practice'); scrollToTop(); }
-    function selectRoutine(index) { state.selectedRoutineIndex = index; state.practiceStep = 'routine-detail'; renderView('practice'); scrollToTop(); }
+    function selectRubric(rubricId) { const rubric = SUB_RUBRICS_13.find(r => r.id === rubricId); state.currentTab = 'practice'; state.activeRubricId = rubricId; if (rubric && rubric.categoryId) state.selectedSectorId = rubric.categoryId; state.selectedRoutineIndex = null; state.approchesSelectedTypeId = null; state.practiceStep = 'detail'; syncNavButtons(); renderView('practice'); scrollToTop(); }
+    function selectRoutine(index) { state.currentTab = 'practice'; state.selectedRoutineIndex = index; state.practiceStep = 'routine-detail'; syncNavButtons(); renderView('practice'); scrollToTop(); }
     function backToClubs() { state.practiceStep = 'clubs'; state.approchesSelectedTypeId = null; renderView('practice'); scrollToTop(); }
     function selectApprocheType(typeId) { state.approchesSelectedTypeId = typeId; renderView('practice'); scrollToTop(); }
     function resetApprocheSelection() { state.approchesSelectedTypeId = null; renderView('practice'); scrollToTop(); }
+
+    function syncNavButtons() {
+      const activeNavId = (state.currentTab === 'parcours' && state.parcoursSubTab === 'rules') ? 'nav-rules' : `nav-${state.currentTab}`;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.id === activeNavId;
+        btn.classList.toggle('text-lime-300', isActive);
+        btn.classList.toggle('bg-[#172c40]', isActive);
+        btn.classList.toggle('border-lime-400/35', isActive);
+        btn.classList.toggle('text-[#cbd5e1]/70', !isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+      });
+    }
 
     function renderSectorSwitcherHTML(currentRubric) {
       const siblings = SUB_RUBRICS_13.filter(r => r.categoryId === currentRubric.categoryId);
