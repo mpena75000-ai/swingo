@@ -1526,21 +1526,21 @@
 
       const contextualShortcuts = isRain
         ? [
-            { label: 'Drill : Rough épais & pivot', action: "selectRubric('lies-difficiles')", icon: 'fa-seedling' },
-            { label: 'Routine : Avant départ', action: "selectRoutine(0)", icon: 'fa-stopwatch' }
+            { label: 'Avant parcours (25–30 min)', action: 'selectRoutine(0)', icon: 'fa-clipboard-list' },
+            { label: 'Ouvrir mon parcours', action: "navigateTo('parcours')", icon: 'fa-map-location-dot' }
           ]
         : isCold
           ? [
-              { label: 'Routine : Avant départ (échauffement)', action: "selectRoutine(0)", icon: 'fa-fire' },
-              { label: 'Drill : Centrage & pause au sommet', action: "selectRubric('driver')", icon: 'fa-golf-ball-tee' }
+              { label: 'Avant parcours (25–30 min)', action: 'selectRoutine(0)', icon: 'fa-clipboard-list' },
+              { label: 'Ouvrir mon parcours', action: "navigateTo('parcours')", icon: 'fa-map-location-dot' }
             ]
           : isHot
             ? [
-                { label: 'Approches : Roulée & dosage', action: "selectRubric('approches')", icon: 'fa-flag-checkered' },
-                { label: 'Putting : 3 amplitudes', action: "selectRubric('putting')", icon: 'fa-circle-dot' }
+                { label: 'Spéciale Petit Jeu (45–60 min)', action: 'selectRoutine(3)', icon: 'fa-clipboard-list' },
+                { label: 'Ouvrir mon parcours', action: "navigateTo('parcours')", icon: 'fa-map-location-dot' }
               ]
             : [
-                { label: 'Séance complète (1h15–1h30)', action: "selectRoutine(1)", icon: 'fa-clipboard-list' },
+                { label: 'Séance complète (1h15–1h30)', action: 'selectRoutine(1)', icon: 'fa-clipboard-list' },
                 { label: 'Ouvrir mon parcours', action: "navigateTo('parcours')", icon: 'fa-map-location-dot' }
               ];
 
@@ -1794,22 +1794,6 @@
                 <span class="block text-[10.5px] font-black px-2 py-0.5 rounded-lg ${card.accentPill}">${card.expressDelta}</span>
                 <span class="block text-[9.5px] font-bold ${card.themeText} opacity-75 mt-0.5">Roule : ${card.rollLabel}</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Raccourcis Contextuels « Selon la météo du jour » -->
-          <div class="bg-[#ffffff] rounded-2xl p-3 shadow-sm border border-[#dde4ea] space-y-2">
-            <div class="flex items-center justify-between px-0.5">
-              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#1e3a5f]"><i class="fa-solid fa-bolt mr-1 text-lime-600"></i>Selon la météo du jour</span>
-              <button onclick="navigateTo('parcours')" class="text-[10px] font-extrabold text-[#3f6212] hover:underline truncate max-w-[140px]">${activeCourse.shortName} →</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              ${card.contextualShortcuts.map(sc => `
-                <button onclick="${sc.action}" class="min-h-[42px] px-3 py-2 rounded-xl bg-[#f4f6f8] hover:bg-[#0f1f2e] text-[#0f1f2e] hover:text-lime-300 border border-[#dde4ea] text-[11px] font-bold flex items-center gap-2 text-left transition-all active:scale-95">
-                  <i class="fa-solid ${sc.icon} text-xs shrink-0 text-lime-600"></i>
-                  <span class="leading-tight">${sc.label}</span>
-                </button>
-              `).join('')}
             </div>
           </div>
 
