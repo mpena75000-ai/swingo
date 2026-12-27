@@ -577,7 +577,7 @@ description: 'Avec le même wedge et un rythme identique, frapper des balles sur
 ]
 },
 'approches': {
-subtitle: 'Sélectionnez le type d’approche à travailler'
+subtitle: '6 types d’approche à travailler selon la situation'
 },
 'putting': {
 subtitle: 'Yeux au-dessus de la balle, rythme régulier & dosage aller/retour',
@@ -2484,16 +2484,6 @@ state.approchesSelectedTypeId = null;
 renderView('practice');
 scrollToTop();
 }
-function selectApprocheType(typeId) {
-state.approchesSelectedTypeId = typeId;
-renderView('practice');
-scrollToTop();
-}
-function resetApprocheSelection() {
-state.approchesSelectedTypeId = null;
-renderView('practice');
-scrollToTop();
-}
 function renderSectorSwitcherHTML(currentRubric) {
 const siblings = SUB_RUBRICS_13.filter(r => r.categoryId === currentRubric.categoryId);
 if (siblings.length < 2) return '';
@@ -2652,180 +2642,170 @@ class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:sca
 `;
 }
 const rubric = SUB_RUBRICS_13.find(r => r.id === state.activeRubricId) || SUB_RUBRICS_13[0];
-const data = PRACTICE_CONTENT[rubric.id] || PRACTICE_CONTENT['driver'];
-if (rubric.id === 'approches') {
-const selectedType = state.approchesSelectedTypeId
-? (APPROCHES_TYPES.find(t => t.id === state.approchesSelectedTypeId) || APPROCHES_TYPES[0])
-: null;
+const content = PRACTICE_CONTENT[rubric.id] || PRACTICE_CONTENT['driver'];
+const sector = PRACTICE_CATEGORIES.find(c => c.id === rubric.categoryId) || PRACTICE_CATEGORIES[0];
+const backLabel = sector ? sector.title : 'Practice';
+const isApproches = rubric.id === 'approches';
+const anchors = [
+{ id: 'sec-essentials', label: 'Essentiels' },
+{ id: 'sec-drills', label: isApproches ? '6 Types & Drills' : 'Drills' }
+];
 return `
 <div class="view-fade space-y-3.5">
-${renderBackButtonHTML(rubric.group, 'backToClubs()')}
+${renderBackButtonHTML(backLabel, 'backToClubs()')}
 ${renderSectorSwitcherHTML(rubric)}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
 <div class="flex items-center gap-3 min-w-0">
-<span class="text-2xl shrink-0">${rubric.emoji}</span>
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-2xl shrink-0">
+${rubric.emoji}
+</div>
 <div class="min-w-0">
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${rubric.group}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-tight">${rubric.label}</h3>
-<p class="text-[11px] text-[#64748b] mt-0.5">${selectedType ? selectedType.subtitle : data.subtitle}</p>
+<h2 class="text-lg font-bold text-[#0f1f2e] leading-tight truncate">${rubric.label}</h2>
+<p class="text-xs text-[#64748b] leading-snug mt-0.5">${content.subtitle}</p>
 </div>
 </div>
+<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#e2e8f0] text-[#1e3a5f] shrink-0">${rubric.club}</span>
 </div>
-<div class="grid grid-cols-2 gap-1.5">
-${APPROCHES_TYPES.map(t => {
-const isSelected = selectedType && selectedType.id === t.id;
-return `
-<button onclick="selectApprocheType('${t.id}')"
-class="min-h-[42px] px-2.5 py-2 rounded-xl text-left text-[11px] font-bold border transition-all active:scale-95 flex items-center justify-between gap-1.5 ${isSelected ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#f4f6f8] text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50'}">
-<span class="truncate">${t.label}</span>
-<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${isSelected ? 'bg-lime-400/20 text-lime-200' : 'bg-white text-[#64748b]'}">${t.badgeShort}</span>
-</button>
-`;
-}).join('')}
+${renderQuickAnchorsHTML(anchors)}
+${isApproches ? `
+<section id="sec-essentials" class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5 scroll-mt-3">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-compass mr-1 text-lime-600"></i>Règle d'or des approches
+</h3>
+<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#0f1f2e] leading-relaxed">
+<span class="font-extrabold">Prise de décision :</span> analyser d'abord l'environnement, le lie, la zone de réception et le ratio vol/roule pour choisir le bon club (putter, SW, fer moyen, hybride) avant de frapper.
 </div>
-${selectedType ? `
-<div class="flex items-center justify-between pt-1">
-<span class="text-[11px] font-extrabold text-[#3f6212]">Fiche active : ${selectedType.label}</span>
-<button onclick="resetApprocheSelection()" class="text-[11px] font-bold text-[#1e3a5f] hover:underline">
-Voir les 6 approches
-</button>
+</section>
+<section id="sec-drills" class="space-y-2.5 scroll-mt-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-dumbbell mr-1 text-lime-600"></i>6 Types d'approches & Exercices
+</h3>
+<span class="text-[10px] font-bold text-[#64748b]">Touchez pour déplier</span>
 </div>
-<div class="space-y-2.5 pt-1">
-${selectedType.essentials.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea]">
-<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] bg-[#ecfccb] px-2 py-0.5 rounded-md inline-block mb-1.5">${e.badge}</span>
-<p class="text-xs text-[#0f1f2e] leading-relaxed">${e.text}</p>
-</div>
-`).join('')}
-</div>
-<div class="space-y-2 pt-2 border-t border-[#e8edf2]">
-<div class="text-xs font-extrabold text-[#0f1f2e] flex items-center gap-1.5">
-<i class="fa-solid fa-dumbbell text-lime-600"></i>
-<span>Exercice clé</span>
-</div>
-<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 space-y-1">
-<div class="text-xs font-bold text-[#0f1f2e]">${selectedType.drill.title}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${selectedType.drill.description}</p>
-</div>
-</div>
-` : `
-<div class="space-y-2 pt-1">
 ${APPROCHES_TYPES.map((t, idx) => `
-<details class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[46px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer text-xs font-bold text-[#0f1f2e]">
-<span class="truncate">${idx + 1}. ${t.label}</span>
-<span class="text-[10px] font-extrabold text-[#3f6212] shrink-0">${t.badgeShort}</span>
+<details class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<summary class="min-h-[54px] px-4 py-3 cursor-pointer flex items-center justify-between gap-2.5 hover:bg-lime-50/50 transition-colors">
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e] leading-snug">${idx + 1}. ${t.label}</div>
+<div class="text-[11px] font-medium text-[#64748b] truncate mt-0.5">${t.subtitle}</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300">${t.badgeShort}</span>
+<i class="fa-solid fa-chevron-down text-xs text-[#64748b]"></i>
+</div>
 </summary>
-<div class="px-3.5 pb-3 pt-1 space-y-2 border-t border-[#e8edf2] bg-white">
+<div class="px-4 pb-4 pt-2 border-t border-[#e8edf2] space-y-2.5 bg-[#f4f6f8]/60">
+<div class="space-y-1.5">
 ${t.essentials.map(e => `
-<div class="text-xs text-[#172c40] leading-relaxed">
-<span class="font-extrabold text-[#3f6212]">${e.badge} :</span> ${e.text}
+<div class="bg-[#ffffff] rounded-xl p-2.5 border border-[#dde4ea] flex items-start gap-2.5">
+<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">${e.badge}</span>
+<p class="text-xs text-[#172c40] leading-relaxed">${e.text}</p>
 </div>
 `).join('')}
-<div class="rounded-xl bg-[#f7fee7] border border-[#d9f99d] p-2.5 text-xs text-[#0f1f2e] leading-relaxed">
-<span class="font-extrabold">Exercice clé — ${t.drill.title} :</span> ${t.drill.description}
+</div>
+<div class="rounded-xl bg-[#f7fee7] border border-[#d9f99d] p-3 space-y-1">
+<div class="text-xs font-extrabold text-[#3f6212]">🏋️ Exercice : ${t.drill.title}</div>
+<p class="text-xs text-[#0f1f2e] leading-relaxed">${t.drill.description}</p>
 </div>
 </div>
 </details>
 `).join('')}
+</section>
+` : `
+<section id="sec-essentials" class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5 scroll-mt-3">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-list-check mr-1 text-lime-600"></i>Fondamentaux clés
+</h3>
+<div class="space-y-2">
+${(content.essentials || []).map(e => `
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 flex items-start gap-2.5">
+<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">${e.badge}</span>
+<p class="text-xs text-[#172c40] leading-relaxed">${e.text}</p>
 </div>
+`).join('')}
+</div>
+</section>
+<section id="sec-drills" class="space-y-2.5 scroll-mt-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-dumbbell mr-1 text-lime-600"></i>Exercices (Drills)
+</h3>
+<span class="text-[10px] font-bold text-[#64748b]">Touchez pour déplier</span>
+</div>
+${(content.drills || []).map((d, i) => `
+<details class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<summary class="min-h-[52px] px-4 py-3 cursor-pointer flex items-center justify-between gap-2.5 hover:bg-lime-50/50 transition-colors">
+<div class="text-sm font-bold text-[#0f1f2e] leading-snug">${i + 1}. ${d.title}</div>
+<i class="fa-solid fa-chevron-down text-xs text-[#64748b] shrink-0"></i>
+</summary>
+<div class="px-4 pb-4 pt-2 border-t border-[#e8edf2] bg-[#f7fee7]/60">
+<p class="text-xs text-[#0f1f2e] leading-relaxed">${d.description}</p>
+</div>
+</details>
+`).join('')}
+</section>
 `}
-</div>
-</div>
-`;
-}
-return `
-<div class="view-fade space-y-3.5">
-${renderBackButtonHTML(rubric.group, 'backToClubs()')}
-${renderSectorSwitcherHTML(rubric)}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
-<div class="flex items-center gap-3 min-w-0">
-<span class="text-2xl shrink-0">${rubric.emoji}</span>
-<div class="min-w-0">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${rubric.group}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-tight">${rubric.label}</h3>
-<p class="text-[11px] text-[#64748b] mt-0.5">${data.subtitle}</p>
-</div>
-</div>
-<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#ecfccb] text-[#3f6212] shrink-0">${rubric.club}</span>
-</div>
-<div class="space-y-2.5">
-${(data.essentials || []).map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea]">
-<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] bg-[#ecfccb] px-2 py-0.5 rounded-md inline-block mb-1.5">${e.badge}</span>
-<p class="text-xs text-[#0f1f2e] leading-relaxed">${e.text}</p>
-</div>
-`).join('')}
-</div>
-${(data.drills && data.drills.length) ? `
-<div class="space-y-2 pt-2 border-t border-[#e8edf2]">
-<div class="text-xs font-extrabold text-[#0f1f2e] flex items-center gap-1.5">
-<i class="fa-solid fa-dumbbell text-lime-600"></i>
-<span>Exercices clés (Drills)</span>
-</div>
-${data.drills.map(d => `
-<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 space-y-1">
-<div class="text-xs font-bold text-[#0f1f2e]">${d.title}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${d.description}</p>
-</div>
-`).join('')}
-</div>
-` : ''}
-</div>
 </div>
 `;
 }
 
 // =========================================================================
-// 9. VUE PARCOURS — 9 PARCOURS GROUPÉS PAR RÉGION + BOTTOM SHEET + RÈGLES
+// 9. VUE PARCOURS (HUB 2 CARTES + 9 PARCOURS + 6 CHAPITRES RÈGLES + LEXIQUE)
 // =========================================================================
-function getCourseById(id) {
-return COURSES_DATA.find(c => c.id === id) || COURSES_DATA[0];
+function selectParcoursCard(cardType) {
+if (cardType === 'courses') {
+state.parcoursSubTab = 'courses';
+state.parcoursStep = 'detail';
+} else {
+state.parcoursSubTab = 'rules';
+state.rulesStep = 'menu';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
 }
-function getCoursesGroupedByRegion() {
-const map = new Map();
-COURSES_DATA.forEach(course => {
-const region = course.region || 'Autres régions';
-if (!map.has(region)) map.set(region, []);
-map.get(region).push(course);
-});
-return Array.from(map.entries()).map(([region, courses]) => ({ region, courses }));
+renderView('parcours');
+scrollToTop();
+}
+function backToParcoursHub() {
+state.parcoursStep = 'hub';
+state.rulesStep = 'menu';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+renderView('parcours');
+scrollToTop();
 }
 function openCoursePicker() {
 const modal = document.getElementById('course-picker-modal');
 const listEl = document.getElementById('course-picker-list');
 if (!modal || !listEl) return;
-const groups = getCoursesGroupedByRegion();
-listEl.innerHTML = groups.map(group => `
+const regions = [...new Set(COURSES_DATA.map(c => c.region))];
+listEl.innerHTML = regions.map(reg => {
+const courses = COURSES_DATA.filter(c => c.region === reg);
+return `
 <div class="space-y-2">
 <div class="flex items-center justify-between px-1">
-<span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
-<i class="fa-solid fa-location-dot mr-1 text-lime-600"></i>${group.region}
-</span>
-<span class="text-[10px] font-bold text-[#64748b]">${group.courses.length} parcours</span>
+<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">${reg}</span>
+<span class="text-[10px] font-bold text-[#3f6212]">${courses.length}</span>
 </div>
 <div class="space-y-1.5">
-${group.courses.map(c => {
-const isCurrent = c.id === state.selectedCourseId;
+${courses.map(c => {
+const active = c.id === state.selectedCourseId;
 return `
 <button onclick="pickCourseFromSheet('${c.id}')"
-class="w-full text-left rounded-2xl p-3 border transition-all active:scale-[0.99] flex items-center justify-between gap-3 ${isCurrent ? 'bg-[#0f1f2e] text-white border-lime-400 shadow-sm' : 'bg-white hover:bg-lime-50/70 text-[#0f1f2e] border-[#dde4ea]'}">
+class="w-full text-left rounded-2xl p-3 border transition-all active:scale-[0.99] flex items-center justify-between gap-2.5 ${active ? 'bg-[#0f1f2e] text-white border-lime-400/60 shadow-sm' : 'bg-[#ffffff] text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50/70'}">
 <div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="text-xs font-extrabold truncate">${c.name}</span>
-${isCurrent ? '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-lime-400 text-[#0f1f2e] shrink-0">Actif</span>' : ''}
+<div class="text-xs font-extrabold leading-snug truncate">${c.name}</div>
+<div class="text-[10px] font-semibold mt-0.5 ${active ? 'text-lime-200' : 'text-[#64748b]'}">${c.formatBadge}</div>
 </div>
-<div class="text-[10.5px] mt-0.5 truncate ${isCurrent ? 'text-lime-200/90' : 'text-[#64748b]'}">${c.formatBadge} • ${c.location}</div>
-</div>
-<i class="fa-solid ${isCurrent ? 'fa-check text-lime-300' : 'fa-chevron-right text-[#94a3b8]'} text-xs shrink-0"></i>
+<i class="fa-solid ${active ? 'fa-check text-lime-400' : 'fa-chevron-right text-[#94a3b8]'} text-xs shrink-0"></i>
 </button>
 `;
 }).join('')}
 </div>
 </div>
-`).join('');
+`;
+}).join('');
 modal.classList.remove('hidden');
 }
 function closeCoursePicker() {
@@ -2836,20 +2816,14 @@ function pickCourseFromSheet(courseId) {
 closeCoursePicker();
 selectCourse(courseId);
 }
-function openParcoursHub() {
-state.parcoursSubTab = 'courses';
-state.parcoursStep = 'hub';
-renderView('parcours');
-scrollToTop();
-}
 function selectCourse(courseId) {
-state.parcoursSubTab = 'courses';
 state.selectedCourseId = courseId;
-state.parcoursStep = 'detail';
 state.allCaddyHolesExpanded = false;
 savePref(STORAGE_KEYS.courseId, courseId);
 renderView('parcours');
 scrollToTop();
+const course = COURSES_DATA.find(c => c.id === courseId);
+if (course) showToast(`${course.shortName} sélectionné`);
 }
 function setCourseDetailTab(tab) {
 state.courseDetailTab = tab;
@@ -2857,204 +2831,139 @@ savePref(STORAGE_KEYS.courseTab, tab);
 renderView('parcours');
 scrollToTop();
 }
-function setScoreTeeFilter(tee) {
-state.scoreTeeFilter = tee;
-savePref(STORAGE_KEYS.teeFilter, tee);
+function setScoreTeeFilter(filter) {
+state.scoreTeeFilter = filter;
+savePref(STORAGE_KEYS.teeFilter, filter);
 renderView('parcours');
 }
 function toggleAllCaddyHoles() {
 state.allCaddyHolesExpanded = !state.allCaddyHolesExpanded;
 renderView('parcours');
 }
-function openRulesMenu() {
-state.currentTab = 'parcours';
-state.parcoursSubTab = 'rules';
-state.rulesSubView = 'regles';
-state.rulesStep = 'menu';
-state.selectedRuleChapterId = null;
-state.selectedLexiqueCategoryId = null;
-renderView('parcours');
-scrollToTop();
-}
-function switchRulesSubView(subView) {
-state.currentTab = 'parcours';
-state.parcoursSubTab = 'rules';
-state.rulesSubView = subView;
-state.rulesStep = 'menu';
-state.selectedRuleChapterId = null;
-state.selectedLexiqueCategoryId = null;
-renderView('parcours');
-scrollToTop();
-}
-function selectRuleChapter(chapterId) {
-state.currentTab = 'parcours';
-state.parcoursSubTab = 'rules';
-state.rulesSubView = 'regles';
-state.selectedRuleChapterId = chapterId;
-state.rulesStep = 'chapter-detail';
-renderView('parcours');
-scrollToTop();
-}
-function toggleAllRuleChapters() {
-state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
-renderView('parcours');
-}
-function onRulesSearchInput(value) {
-state.rulesSearchQuery = value || '';
-renderView('parcours');
-const input = document.getElementById('rules-search-input');
-if (input) {
-input.focus();
-const len = input.value.length;
-input.setSelectionRange(len, len);
-}
-}
-function clearRulesSearch() {
-state.rulesSearchQuery = '';
-renderView('parcours');
-}
-function selectLexiqueCategory(categoryId) {
-state.currentTab = 'parcours';
-state.parcoursSubTab = 'rules';
-state.rulesSubView = 'lexique';
-state.selectedLexiqueCategoryId = categoryId;
-state.rulesStep = 'lexique-detail';
-renderView('parcours');
-scrollToTop();
-}
-function setLexiqueCategoryFilter(catId) {
-state.lexiqueCategoryFilter = catId || 'ALL';
-renderView('parcours');
-}
-function toggleAllLexiqueCategories() {
-state.allLexiqueExpanded = !state.allLexiqueExpanded;
-renderView('parcours');
-}
-function onLexiqueSearchInput(value) {
-state.lexiqueSearchQuery = value || '';
-renderView('parcours');
-const input = document.getElementById('lexique-search-input');
-if (input) {
-input.focus();
-const len = input.value.length;
-input.setSelectionRange(len, len);
-}
-}
-function clearLexiqueSearch() {
-state.lexiqueSearchQuery = '';
-renderView('parcours');
-}
-function normalizeText(str) {
-return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
 function getParcoursHTML() {
-if (state.parcoursSubTab === 'rules') {
-return getRulesHTML();
-}
-const course = getCourseById(state.selectedCourseId);
-const groups = getCoursesGroupedByRegion();
-if (state.parcoursStep === 'hub') {
+if (state.parcoursSubTab === 'courses' && state.parcoursStep === 'hub') {
+const currentCourse = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
 return `
 <div class="view-fade space-y-3.5">
 <div>
-<h2 class="text-lg font-bold text-[#0f1f2e]">Parcours & Infos 🗺️</h2>
-<p class="text-xs text-[#64748b]">9 parcours groupés par région • Cartes de score & conseils caddy</p>
+<h2 class="text-lg font-bold text-[#0f1f2e]">Parcours & Règles 🗺️</h2>
+<p class="text-xs text-[#64748b]">Choisissez une rubrique pour accéder au contenu</p>
 </div>
-<div class="space-y-4">
-${groups.map(group => `
-<div class="space-y-2">
-<div class="flex items-center justify-between px-1">
-<h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
-<i class="fa-solid fa-location-dot mr-1 text-lime-600"></i>${group.region}
-</h3>
-<span class="text-[10px] font-bold text-[#64748b]">${group.courses.length} parcours</span>
+<div class="space-y-2.5">
+<button onclick="selectParcoursCard('courses')"
+class="w-full min-h-[72px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+🗺️
 </div>
-<div class="space-y-2">
-${group.courses.map(c => `
-<button onclick="selectCourse('${c.id}')"
-class="w-full min-h-[60px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
 <div class="min-w-0">
-<div class="text-sm font-bold text-[#0f1f2e] leading-snug">${c.name}</div>
-<div class="flex items-center gap-2 mt-1 flex-wrap">
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#ecfccb] text-[#3f6212]">${c.formatBadge}</span>
-<span class="text-[11px] text-[#64748b] truncate">${c.location}</span>
+<div class="text-sm font-bold text-[#0f1f2e]">Les Parcours que je joue</div>
+<p class="text-xs text-[#64748b] mt-0.5 truncate">9 parcours • Actif : ${currentCourse.shortName}</p>
 </div>
 </div>
 <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
 </button>
-`).join('')}
+<button onclick="selectParcoursCard('rules')"
+class="w-full min-h-[72px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+📖
+</div>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e]">Règles et étiquette</div>
+<p class="text-xs text-[#64748b] mt-0.5">6 chapitres officiels, drops & lexique complet</p>
 </div>
 </div>
-`).join('')}
-</div>
-</div>
-`;
-}
-const detailTab = state.courseDetailTab;
-return `
-<div class="view-fade space-y-3">
-<div class="flex items-center justify-between gap-2">
-${renderBackButtonHTML('Tous les parcours', 'openParcoursHub()')}
-<button onclick="openCoursePicker()"
-class="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-xl bg-[#0f1f2e] hover:bg-[#172c40] text-lime-300 border border-lime-400/35 shadow-sm text-[11px] font-extrabold transition-all active:scale-95">
-<i class="fa-solid fa-layer-group text-[10px]"></i>
-<span>Changer (${course.shortName})</span>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
 </button>
 </div>
-<!-- En-tête Parcours -->
-<div class="bg-gradient-to-br from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white rounded-3xl p-4 shadow-sm">
-<div class="flex items-center justify-between gap-2">
-<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-lime-200">${course.formatBadge}</span>
-<span class="text-[10px] font-semibold text-lime-100/80 truncate">${course.region}</span>
-</div>
-<h2 class="text-base font-bold mt-2 leading-snug">${course.name}</h2>
-<p class="text-[11px] text-[#e2e8f0]/90 mt-1 leading-relaxed">${course.location}</p>
-</div>
-<!-- Sous-onglets du parcours (4 onglets) -->
-<div class="grid grid-cols-4 gap-1 bg-[#e8edf2] p-1 rounded-2xl">
-<button onclick="setCourseDetailTab('infos')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${detailTab === 'infos' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b]'}">Infos</button>
-<button onclick="setCourseDetailTab('strategie')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${detailTab === 'strategie' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b]'}">Stratégie</button>
-<button onclick="setCourseDetailTab('score')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${detailTab === 'score' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b]'}">Score</button>
-<button onclick="setCourseDetailTab('caddy')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${detailTab === 'caddy' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b]'}">Trous (${course.holes.length})</button>
-</div>
-${getCourseDetailTabHTML(course, detailTab)}
 </div>
 `;
 }
-function getCourseDetailTabHTML(course, tab) {
-if (tab === 'infos') {
+if (state.parcoursSubTab === 'rules') {
+return getRulesHTML();
+}
+const course = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
+const courseAnchors = [
+{ id: 'sec-course-hero', label: 'Parcours' },
+{ id: 'sec-course-tabs', label: 'Onglets' },
+{ id: 'sec-course-content', label: 'Contenu' }
+];
 return `
-<div class="space-y-3">
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5 text-xs">
-<div><span class="font-bold text-[#0f1f2e]">Architecte / Domaine :</span> <span class="text-[#172c40]">${course.architect}</span></div>
-<div><span class="font-bold text-[#0f1f2e]">Contact :</span> <span class="text-[#172c40]">${course.contact}</span></div>
-${course.access ? `<div><span class="font-bold text-[#0f1f2e]">Accès & Infos :</span> <span class="text-[#172c40]">${course.access}</span></div>` : ''}
-${(course.facilities && course.facilities.length) ? `
-<div class="pt-2 border-t border-[#e8edf2]">
-<div class="font-bold text-[#0f1f2e] mb-1">Infrastructures & Services</div>
-${course.facilities.map(f => `<p class="text-[#172c40] leading-relaxed">• ${f}</p>`).join('')}
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Parcours & Règles', 'backToParcoursHub()')}
+<div id="sec-course-hero" class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5 scroll-mt-3">
+<div class="flex items-center justify-between gap-2">
+<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-location-dot mr-1 text-lime-600"></i>${course.region}
+</span>
+<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212]">${course.formatBadge}</span>
+</div>
+<button onclick="openCoursePicker()"
+class="w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-[#0f1f2e] hover:bg-[#172c40] text-white border border-lime-400/35 flex items-center justify-between gap-2.5 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-2.5 min-w-0 text-left">
+<i class="fa-solid fa-map-location-dot text-lime-400 text-sm shrink-0"></i>
+<span class="text-xs font-extrabold truncate">${course.name}</span>
+</div>
+<span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-lime-300 bg-white/10 px-2.5 py-1 rounded-xl shrink-0">
+<span>Changer</span>
+<i class="fa-solid fa-chevron-down text-[9px]"></i>
+</span>
+</button>
+</div>
+${renderQuickAnchorsHTML(courseAnchors)}
+<div id="sec-course-tabs" class="grid grid-cols-4 gap-1.5 bg-[#ffffff] p-1.5 rounded-2xl border border-[#dde4ea] shadow-sm scroll-mt-3">
+<button onclick="setCourseDetailTab('infos')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${state.courseDetailTab === 'infos' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:bg-[#f4f6f8]'}">Infos</button>
+<button onclick="setCourseDetailTab('strategie')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${state.courseDetailTab === 'strategie' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:bg-[#f4f6f8]'}">Stratégie</button>
+<button onclick="setCourseDetailTab('score')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${state.courseDetailTab === 'score' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:bg-[#f4f6f8]'}">Scorecard</button>
+<button onclick="setCourseDetailTab('caddy')" class="min-h-[38px] py-2 rounded-xl text-[11px] font-bold transition-all ${state.courseDetailTab === 'caddy' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:bg-[#f4f6f8]'}">Caddy</button>
+</div>
+<div id="sec-course-content" class="scroll-mt-3">
+${getCourseDetailTabHTML(course)}
+</div>
+</div>
+`;
+}
+function getCourseDetailTabHTML(course) {
+if (state.courseDetailTab === 'infos') {
+return `
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
+<h3 class="text-sm font-bold text-[#0f1f2e]">Informations générales</h3>
+<div class="space-y-2 text-xs text-[#172c40]">
+<p><span class="font-bold text-[#0f1f2e]">📍 Localisation :</span> ${course.location}</p>
+<p><span class="font-bold text-[#0f1f2e]">✏️ Architecte :</span> ${course.architect}</p>
+<p><span class="font-bold text-[#0f1f2e]">📞 Contact :</span> ${course.contact}</p>
+${course.access ? `<p><span class="font-bold text-[#0f1f2e]">🎟️ Accès :</span> ${course.access}</p>` : ''}
+</div>
+${course.hours && course.hours.length > 0 ? `
+<div class="pt-2 border-t border-[#e8edf2] space-y-1.5">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">Horaires</div>
+${course.hours.map(h => `<p class="text-xs text-[#172c40]">• ${h}</p>`).join('')}
 </div>
 ` : ''}
-${(course.localRules && course.localRules.length) ? `
-<div class="pt-2 border-t border-[#e8edf2]">
-<div class="font-bold text-[#0f1f2e] mb-1">Règles locales spécifiques</div>
-${course.localRules.map(r => `<p class="text-[#172c40] leading-relaxed">• ${r}</p>`).join('')}
+${course.facilities && course.facilities.length > 0 ? `
+<div class="pt-2 border-t border-[#e8edf2] space-y-1.5">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">Équipements & Services</div>
+${course.facilities.map(f => `<p class="text-xs text-[#172c40]">• ${f}</p>`).join('')}
 </div>
 ` : ''}
+${course.localRules && course.localRules.length > 0 ? `
+<div class="pt-2 border-t border-[#e8edf2] space-y-1.5">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-lime-700">Règles locales</div>
+${course.localRules.map(r => `<p class="text-xs text-[#172c40]">• ${r}</p>`).join('')}
 </div>
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2">
-<div class="text-xs font-extrabold text-[#0f1f2e]">Évaluation & Slope (SSS / Slope)</div>
-<div class="overflow-x-auto">
-<table class="w-full text-[11px] border-collapse">
-<thead>
-<tr class="bg-[#f4f6f8] text-[#172c40]">
-${course.ratingsHeaders.map(h => `<th class="p-2 text-left font-bold border-b border-[#dde4ea]">${h}</th>`).join('')}
-</tr>
+` : ''}
+<div class="pt-2 border-t border-[#e8edf2]">
+<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b] mb-2">Ratings & Slopes</div>
+<div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
+<table class="w-full text-[11px] text-left">
+<thead class="bg-[#0f1f2e] text-lime-300">
+<tr>${course.ratingsHeaders.map(h => `<th class="py-2 px-2.5 font-bold whitespace-nowrap">${h}</th>`).join('')}</tr>
 </thead>
-<tbody>
+<tbody class="divide-y divide-[#e8edf2]">
 ${course.ratingsRows.map(row => `
-<tr class="border-b border-[#f1f5f9]">
-${row.map((cell, i) => `<td class="p-2 ${i === 0 ? 'font-bold text-[#0f1f2e]' : 'text-[#172c40]'}">${cell}</td>`).join('')}
+<tr class="odd:bg-[#ffffff] even:bg-[#f4f6f8]">
+${row.map((cell, idx) => `<td class="py-2 px-2.5 whitespace-nowrap ${idx === 0 ? 'font-bold text-[#0f1f2e]' : 'text-[#172c40]'}">${cell}</td>`).join('')}
 </tr>
 `).join('')}
 </tbody>
@@ -3064,70 +2973,51 @@ ${row.map((cell, i) => `<td class="p-2 ${i === 0 ? 'font-bold text-[#0f1f2e]' : 
 </div>
 `;
 }
-if (tab === 'strategie') {
+if (state.courseDetailTab === 'strategie') {
 return `
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
-<div class="text-xs font-extrabold text-[#0f1f2e] flex items-center gap-1.5">
-<i class="fa-solid fa-chess-knight text-lime-600"></i>
-<span>Plan de jeu & Stratégie globale</span>
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
+<h3 class="text-sm font-bold text-[#0f1f2e]">Stratégie globale — ${course.shortName}</h3>
+<div class="space-y-2.5">
+${course.strategies.map((s, i) => `
+<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#0f1f2e] leading-relaxed">
+<span class="font-extrabold text-[#3f6212] mr-1">Axe ${i + 1} :</span>${s}
 </div>
-${course.strategies.map(s => `
-<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#0f1f2e] leading-relaxed">${s}</div>
 `).join('')}
+</div>
 </div>
 `;
 }
-if (tab === 'score') {
-const headers = course.scoreHeaders || [];
-const teeCols = headers
-.map((h, idx) => ({ label: h, idx }))
-.filter(col => ['Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange', 'Orange*'].includes(col.label));
+if (state.courseDetailTab === 'score') {
+const headers = course.scoreHeaders;
+const teeCols = headers.filter(h => ['Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange*'].includes(h));
 const activeFilter = state.scoreTeeFilter;
-const visibleColIndices = new Set();
-headers.forEach((h, idx) => {
-const isTee = ['Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange', 'Orange*'].includes(h);
-if (!isTee) {
-visibleColIndices.add(idx);
-} else if (activeFilter === 'ALL' || activeFilter === h) {
-visibleColIndices.add(idx);
-}
-});
-const filteredHeaders = headers.filter((_, idx) => visibleColIndices.has(idx));
-const filteredRows = (course.scoreRows || []).map(row => row.filter((_, idx) => visibleColIndices.has(idx)));
+const visibleHeaders = activeFilter === 'ALL'
+? headers
+: headers.filter(h => !teeCols.includes(h) || h === activeFilter);
+const visibleIndices = visibleHeaders.map(h => headers.indexOf(h));
 return `
 <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="space-y-0.5">
-<div class="text-xs font-extrabold text-[#0f1f2e]">Carte de score officielle</div>
-<p class="text-[11px] text-[#64748b]">${course.summaryLine}</p>
+<div>
+<h3 class="text-sm font-bold text-[#0f1f2e]">Carte de score officielle</h3>
+<p class="text-[11px] text-[#64748b] mt-0.5">${course.summaryLine}</p>
 </div>
-${teeCols.length > 1 ? `
-<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-<button onclick="setScoreTeeFilter('ALL')"
-class="min-h-[32px] px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold whitespace-nowrap border transition-all ${activeFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-Toutes marques
-</button>
-${teeCols.map(col => `
-<button onclick="setScoreTeeFilter('${col.label}')"
-class="min-h-[32px] px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold whitespace-nowrap border transition-all ${activeFilter === col.label ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-${col.label}
-</button>
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+<button onclick="setScoreTeeFilter('ALL')" class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${activeFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300' : 'bg-[#e2e8f0] text-[#1e3a5f]'}">Tous repères</button>
+${teeCols.map(t => `
+<button onclick="setScoreTeeFilter('${t}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${activeFilter === t ? 'bg-[#0f1f2e] text-lime-300' : 'bg-[#e2e8f0] text-[#1e3a5f]'}">${t}</button>
 `).join('')}
 </div>
-` : ''}
-<div class="overflow-x-auto">
-<table class="w-full text-[10.5px] border-collapse whitespace-nowrap">
-<thead>
-<tr class="bg-[#0f1f2e] text-white">
-${filteredHeaders.map(h => `<th class="p-1.5 text-left font-bold">${h}</th>`).join('')}
-</tr>
+<div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
+<table class="w-full text-[11px] text-left">
+<thead class="bg-[#0f1f2e] text-lime-300">
+<tr>${visibleHeaders.map(h => `<th class="py-2 px-2 font-bold whitespace-nowrap">${h}</th>`).join('')}</tr>
 </thead>
-<tbody>
-${filteredRows.map(row => {
-const first = String(row[0] || '');
-const isSummary = first.startsWith('Aller') || first.startsWith('Retour') || first.startsWith('TOTAL');
+<tbody class="divide-y divide-[#e8edf2]">
+${course.scoreRows.map(row => {
+const isSummary = ['Aller', 'Retour', 'TOTAL', 'TOTAL 9T', 'TOTAL 9T / 18T'].includes(row[0]);
 return `
-<tr class="border-b border-[#e8edf2] ${isSummary ? 'bg-[#ecfccb] font-extrabold text-[#0f1f2e]' : 'text-[#172c40]'}">
-${row.map((cell, i) => `<td class="p-1.5 ${i === 0 ? 'font-bold' : ''}">${cell}</td>`).join('')}
+<tr class="${isSummary ? 'bg-[#ecfccb] font-extrabold text-[#0f1f2e]' : 'odd:bg-[#ffffff] even:bg-[#f4f6f8] text-[#172c40]'}">
+${visibleIndices.map((idx, cIdx) => `<td class="py-1.5 px-2 whitespace-nowrap ${cIdx === 0 ? 'font-bold' : ''}">${row[idx] ?? ''}</td>`).join('')}
 </tr>
 `;
 }).join('')}
@@ -3137,353 +3027,353 @@ ${row.map((cell, i) => `<td class="p-1.5 ${i === 0 ? 'font-bold' : ''}">${cell}<
 </div>
 `;
 }
-const allExpanded = state.allCaddyHolesExpanded;
+const holes = course.holes;
 return `
-<div class="space-y-2">
+<div class="space-y-2.5">
 <div class="flex items-center justify-between px-1">
-<span class="text-[11px] font-bold text-[#64748b]">${course.holes.length} trous • Touchez un trou pour le conseil</span>
-<button onclick="toggleAllCaddyHoles()"
-class="text-[11px] font-extrabold text-[#3f6212] hover:underline px-1.5 py-0.5">
-${allExpanded ? 'Tout réduire' : 'Tout déplier'}
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#64748b]">Guide trou par trou (${holes.length} trous)</h3>
+<button onclick="toggleAllCaddyHoles()" class="text-[11px] font-bold text-[#3f6212] hover:underline">
+${state.allCaddyHolesExpanded ? 'Tout réduire' : 'Tout déplier'}
 </button>
 </div>
-${course.holes.map((h, idx) => `
-<details ${allExpanded || idx === 0 ? 'open' : ''} class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
-<summary class="min-h-[48px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
-<div class="flex items-center gap-2 min-w-0">
-<span class="text-xs font-extrabold text-[#0f1f2e]">${h.hole}</span>
-<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#ecfccb] text-[#3f6212]">Par ${h.par}</span>
-<span class="text-[10px] font-semibold text-[#64748b]">HCP ${h.hcp}</span>
+${holes.map((h, idx) => `
+<details ${state.allCaddyHolesExpanded || idx === 0 ? 'open' : ''} class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/60">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-7 h-7 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+<div class="min-w-0">
+<div class="text-xs font-bold text-[#0f1f2e] truncate">${h.hole} • Par ${h.par} • Hcp ${h.hcp}</div>
+<div class="text-[10px] text-[#64748b] truncate">${h.dist}</div>
 </div>
-<span class="text-[10.5px] font-bold text-[#172c40] shrink-0">${h.dist}</span>
+</div>
+<i class="fa-solid fa-chevron-down text-xs text-[#64748b] shrink-0"></i>
 </summary>
-<div class="px-3.5 pb-3 pt-1 text-xs text-[#172c40] leading-relaxed border-t border-[#f1f5f9]">${h.note}</div>
+<div class="px-4 pb-3.5 pt-1 text-xs text-[#172c40] leading-relaxed border-t border-[#e8edf2]">
+${h.note}
+</div>
 </details>
 `).join('')}
 </div>
 `;
 }
-
-// =========================================================================
-// 10. RÈGLES & ÉTIQUETTE + LEXIQUE COMPLET
-// =========================================================================
+function setRulesSubView(sub) {
+state.rulesSubView = sub;
+state.rulesStep = 'detail';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+renderView('parcours');
+scrollToTop();
+}
+function openRulesMenu() {
+state.rulesStep = 'menu';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+renderView('parcours');
+scrollToTop();
+}
+function selectRuleChapter(chapterId) {
+state.rulesSubView = 'regles';
+state.selectedRuleChapterId = chapterId;
+state.allRuleChaptersExpanded = false;
+state.rulesStep = 'detail';
+renderView('parcours');
+scrollToTop();
+}
+function selectLexiqueCategory(catId) {
+state.rulesSubView = 'lexique';
+state.selectedLexiqueCategoryId = catId;
+state.lexiqueCategoryFilter = catId || 'ALL';
+state.allLexiqueExpanded = false;
+state.rulesStep = 'detail';
+renderView('parcours');
+scrollToTop();
+}
+function onRulesSearchInput(val) {
+state.rulesSearchQuery = val;
+renderView('parcours');
+}
+function toggleAllRuleChapters() {
+state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
+renderView('parcours');
+}
+function onLexiqueSearchInput(val) {
+state.lexiqueSearchQuery = val;
+renderView('parcours');
+}
+function setLexiqueCategoryFilter(catId) {
+state.lexiqueCategoryFilter = catId;
+state.selectedLexiqueCategoryId = catId === 'ALL' ? null : catId;
+renderView('parcours');
+}
+function toggleAllLexique() {
+state.allLexiqueExpanded = !state.allLexiqueExpanded;
+renderView('parcours');
+}
 function getRulesHTML() {
-const subView = state.rulesSubView || 'regles';
-const switcherHTML = `
-<div class="grid grid-cols-2 gap-1.5 bg-[#e8edf2] p-1 rounded-2xl">
-<button onclick="switchRulesSubView('regles')"
-class="min-h-[38px] py-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${subView === 'regles' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:text-[#0f1f2e]'}">
-<i class="fa-solid fa-scale-balanced text-[11px]"></i>
-<span>Règles & Étiquette</span>
-</button>
-<button onclick="switchRulesSubView('lexique')"
-class="min-h-[38px] py-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 ${subView === 'lexique' ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#64748b] hover:text-[#0f1f2e]'}">
-<i class="fa-solid fa-spell-check text-[11px]"></i>
-<span>Lexique (90 termes)</span>
-</button>
-</div>
-`;
-if (subView === 'lexique') {
-return getLexiqueHTML(switcherHTML);
-}
-const qNorm = normalizeText(state.rulesSearchQuery);
-if (qNorm) {
-const results = [];
-RULES_CHAPTERS.forEach(ch => {
-ch.entries.forEach(entry => {
-const hay = normalizeText(`${ch.title} ${entry.topic} ${entry.keywords} ${entry.text}`);
-if (hay.includes(qNorm)) {
-results.push({ chapter: ch, entry });
-}
-});
-});
+if (state.rulesStep === 'menu') {
+const totalRulesEntries = RULES_CHAPTERS.reduce((acc, ch) => acc + ch.entries.length, 0);
+const totalLexiqueEntries = LEXIQUE_CATEGORIES.reduce((acc, cat) => acc + cat.entries.length, 0);
 return `
-<div class="view-fade space-y-3">
-${switcherHTML}
-<div class="bg-[#ffffff] rounded-2xl p-2.5 shadow-sm border border-[#dde4ea] flex items-center gap-2">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs ml-1.5"></i>
-<input id="rules-search-input" type="search" value="${escapeHtml(state.rulesSearchQuery)}"
-oninput="onRulesSearchInput(this.value)"
-placeholder="Rechercher une règle (drop, OB, 40s, bunker...)"
-class="w-full text-xs font-medium text-[#0f1f2e] bg-transparent focus:outline-none" />
-<button onclick="clearRulesSearch()" class="text-[11px] font-bold text-[#64748b] px-2 py-1">Effacer</button>
-</div>
-<div class="text-xs font-bold text-[#64748b] px-1">${results.length} résultat(s) pour « ${escapeHtml(state.rulesSearchQuery)} »</div>
-${results.length ? `
-<div class="space-y-2">
-${results.map(r => `
-<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-1">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Chapitre ${r.chapter.number} • ${r.chapter.title}</div>
-<div class="text-xs font-bold text-[#0f1f2e]">${r.entry.topic}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${r.entry.text}</p>
-</div>
-`).join('')}
-</div>
-` : `
-<div class="bg-[#ffffff] rounded-2xl p-4 text-xs text-[#64748b] border border-[#dde4ea]">Aucune règle trouvée pour ce mot-clé.</div>
-`}
-</div>
-`;
-}
-if (state.rulesStep === 'chapter-detail') {
-const ch = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || RULES_CHAPTERS[0];
-return `
-<div class="view-fade space-y-3">
-${switcherHTML}
-${renderBackButtonHTML('Chapitres Règles', 'openRulesMenu()')}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="pb-2.5 border-b border-[#e8edf2]">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Chapitre ${ch.number}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] mt-0.5">${ch.title}</h3>
-<p class="text-[11px] text-[#64748b] mt-0.5">${ch.subtitle}</p>
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Parcours & Règles', 'backToParcoursHub()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">Règles & Lexique 📖</h2>
+<p class="text-xs text-[#64748b]">Choisissez une rubrique pour accéder au contenu</p>
 </div>
 <div class="space-y-2.5">
-${ch.entries.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] space-y-1">
-<div class="text-xs font-bold text-[#0f1f2e]">${e.topic}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${e.text}</p>
+<button onclick="setRulesSubView('regles')"
+class="w-full min-h-[72px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+⚖️
 </div>
-`).join('')}
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e]">Règles & Étiquette</div>
+<p class="text-xs text-[#64748b] mt-0.5">6 chapitres officiels • ${totalRulesEntries} fiches</p>
 </div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+<button onclick="setRulesSubView('lexique')"
+class="w-full min-h-[72px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+📚
+</div>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e]">Lexique Golf</div>
+<p class="text-xs text-[#64748b] mt-0.5">7 catégories • ${totalLexiqueEntries} termes</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
 </div>
 </div>
 `;
 }
-const allExpanded = state.allRuleChaptersExpanded;
+if (state.rulesSubView === 'regles') {
+const q = state.rulesSearchQuery.trim().toLowerCase();
+const activeChapterId = state.selectedRuleChapterId;
+const chaptersToRender = q
+? RULES_CHAPTERS.map(ch => ({
+...ch,
+entries: ch.entries.filter(e =>
+e.topic.toLowerCase().includes(q) ||
+e.text.toLowerCase().includes(q) ||
+e.keywords.toLowerCase().includes(q)
+)
+})).filter(ch => ch.entries.length > 0)
+: (activeChapterId ? RULES_CHAPTERS.filter(ch => ch.id === activeChapterId) : RULES_CHAPTERS);
+const activeChapter = activeChapterId ? RULES_CHAPTERS.find(ch => ch.id === activeChapterId) : null;
 return `
 <div class="view-fade space-y-3.5">
-${switcherHTML}
-<div>
-<h2 class="text-lg font-bold text-[#0f1f2e]">Règles & Étiquette ⚖️</h2>
-<p class="text-xs text-[#64748b]">Situations terrain immédiates & 6 chapitres officiels</p>
+${renderBackButtonHTML('Règles & Lexique', 'openRulesMenu()')}
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+<button onclick="selectRuleChapter(null)"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${!activeChapterId ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+Tous (6)
+</button>
+${RULES_CHAPTERS.map(ch => {
+const active = activeChapterId === ch.id;
+return `
+<button onclick="selectRuleChapter('${ch.id}')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+Ch. ${ch.number}
+</button>
+`;
+}).join('')}
 </div>
-<div class="bg-[#ffffff] rounded-2xl p-2.5 shadow-sm border border-[#dde4ea] flex items-center gap-2">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs ml-1.5"></i>
-<input id="rules-search-input" type="search" value="${escapeHtml(state.rulesSearchQuery)}"
-oninput="onRulesSearchInput(this.value)"
-placeholder="Rechercher une règle (drop, OB, 40s, bunker...)"
-class="w-full text-xs font-medium text-[#0f1f2e] bg-transparent focus:outline-none" />
+<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="text-base font-bold text-[#0f1f2e] truncate">${activeChapter ? `Ch. ${activeChapter.number} — ${activeChapter.title}` : 'Règles & Étiquette'}</h2>
+<p class="text-[11px] text-[#64748b] truncate">${activeChapter ? activeChapter.subtitle : '6 chapitres officiels • Recherche instantanée'}</p>
 </div>
-<!-- Situations réelles sur le parcours (accordéons compacts) -->
-<div class="space-y-2">
+<button onclick="toggleAllRuleChapters()" class="text-[11px] font-bold text-[#3f6212] hover:underline shrink-0">
+${state.allRuleChaptersExpanded ? 'Réduire' : 'Tout déplier'}
+</button>
+</div>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass text-xs text-[#94a3b8] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input type="search" value="${escapeHtml(state.rulesSearchQuery)}" oninput="onRulesSearchInput(this.value)"
+placeholder="Rechercher : drop, OB, bunker, provisoire, 40s..."
+class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-[#3f6212]" />
+</div>
+</div>
+${!activeChapterId && !q ? `
+<section class="space-y-2">
 <div class="flex items-center justify-between px-1">
-<h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
-<i class="fa-solid fa-bolt mr-1 text-lime-600"></i>Situations réelles sur le parcours
-</h3>
-<span class="text-[10px] font-bold text-[#64748b]">Réflexes terrain</span>
+<h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">⚡ Situations réelles sur le parcours</h3>
+<span class="text-[10px] font-bold text-[#3f6212]">Réflexes</span>
 </div>
-${REAL_SITUATION_RULES.map(sit => `
+<div class="space-y-2">
+${REAL_SITUATION_RULES.map(item => `
 <details class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
-<summary class="min-h-[46px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
-<span class="text-xs font-bold text-[#0f1f2e] leading-snug">${sit.title}</span>
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#ecfccb] text-[#3f6212] shrink-0">${sit.badge}</span>
+<summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50">
+<div class="text-xs font-bold text-[#0f1f2e] leading-snug">${item.title}</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212]">${item.badge}</span>
+<i class="fa-solid fa-chevron-down text-[10px] text-[#64748b]"></i>
+</div>
 </summary>
-<div class="px-3.5 pb-3 pt-1 text-xs text-[#172c40] leading-relaxed border-t border-[#f1f5f9]">${sit.summary}</div>
+<div class="px-3.5 pb-3 pt-1.5 text-xs text-[#172c40] leading-relaxed border-t border-[#e8edf2] bg-[#f4f6f8]/60">
+${item.summary}
+</div>
 </details>
 `).join('')}
 </div>
-<!-- 6 Chapitres officiels -->
-<div class="space-y-2">
-<div class="flex items-center justify-between px-1">
-<h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
-<i class="fa-solid fa-book-open mr-1 text-lime-600"></i>6 Chapitres officiels
-</h3>
-<button onclick="toggleAllRuleChapters()"
-class="text-[10.5px] font-extrabold text-[#3f6212] hover:underline px-1.5 py-0.5">
-${allExpanded ? 'Tout réduire' : 'Tout déplier'}
-</button>
-</div>
-${RULES_CHAPTERS.map(ch => `
-<div class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
-<div class="flex items-center justify-between gap-2 p-3">
-<button onclick="selectRuleChapter('${ch.id}')" class="flex-1 text-left flex items-center gap-3 min-w-0">
-<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${ch.number}</span>
-<div class="min-w-0">
-<div class="text-xs font-bold text-[#0f1f2e] leading-snug">${ch.title}</div>
-<div class="text-[10.5px] text-[#64748b] truncate">${ch.subtitle}</div>
-</div>
-</button>
-<button onclick="selectRuleChapter('${ch.id}')" aria-label="Ouvrir le chapitre ${ch.number}"
-class="w-8 h-8 rounded-xl bg-[#f4f6f8] text-[#1e3a5f] flex items-center justify-center text-xs shrink-0">
-<i class="fa-solid fa-chevron-right"></i>
-</button>
-</div>
-${allExpanded ? `
-<div class="px-3.5 pb-3 pt-2 border-t border-[#e8edf2] space-y-2 bg-[#f8fafc]">
-${ch.entries.map(e => `
-<div class="rounded-xl bg-white p-2.5 border border-[#dde4ea] space-y-0.5">
-<div class="text-[11.5px] font-bold text-[#0f1f2e]">${e.topic}</div>
-<p class="text-[11px] text-[#172c40] leading-relaxed">${e.text}</p>
-</div>
-`).join('')}
-</div>
+</section>
 ` : ''}
+${chaptersToRender.length === 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] space-y-1">
+<div class="text-sm font-bold text-[#0f1f2e]">Aucune règle trouvée</div>
+<p class="text-xs text-[#64748b]">Essayez un autre mot-clé (ex. « drop », « bunker », « provisoire »).</p>
 </div>
-`).join('')}
+` : chaptersToRender.map((ch, cIdx) => `
+<section class="space-y-2">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">Chapitre ${ch.number} — ${ch.title}</h3>
+<span class="text-[10px] font-bold text-[#64748b]">${ch.entries.length}</span>
 </div>
-</div>
-`;
-}
-function getLexiqueHTML(switcherHTML) {
-const qNorm = normalizeText(state.lexiqueSearchQuery);
-const activeFilter = state.lexiqueCategoryFilter || 'ALL';
-const totalTerms = LEXIQUE_CATEGORIES.reduce((acc, c) => acc + c.entries.length, 0);
-if (qNorm) {
-const results = [];
-LEXIQUE_CATEGORIES.forEach(cat => {
-if (activeFilter !== 'ALL' && cat.id !== activeFilter) return;
-cat.entries.forEach(entry => {
-const hay = normalizeText(`${cat.title} ${entry.term} ${entry.def}`);
-if (hay.includes(qNorm)) {
-results.push({ cat, entry });
-}
-});
-});
+${ch.entries.map((entry, eIdx) => {
+const isOpen = Boolean(q) || state.allRuleChaptersExpanded || (activeChapterId && cIdx === 0 && eIdx === 0);
 return `
-<div class="view-fade space-y-3">
-${switcherHTML}
-<div class="bg-[#ffffff] rounded-2xl p-2.5 shadow-sm border border-[#dde4ea] flex items-center gap-2">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs ml-1.5"></i>
-<input id="lexique-search-input" type="search" value="${escapeHtml(state.lexiqueSearchQuery)}"
-oninput="onLexiqueSearchInput(this.value)"
-placeholder="Rechercher un terme (slice, GIR, loft, drop...)"
-class="w-full text-xs font-medium text-[#0f1f2e] bg-transparent focus:outline-none" />
-<button onclick="clearLexiqueSearch()" class="text-[11px] font-bold text-[#64748b] px-2 py-1">Effacer</button>
+<details ${isOpen ? 'open' : ''} class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50">
+<div class="text-xs font-bold text-[#0f1f2e] leading-snug">${entry.topic}</div>
+<i class="fa-solid fa-chevron-down text-xs text-[#64748b] shrink-0"></i>
+</summary>
+<div class="px-4 pb-3.5 pt-1.5 text-xs text-[#172c40] leading-relaxed border-t border-[#e8edf2]">
+${entry.text}
 </div>
-<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-<button onclick="setLexiqueCategoryFilter('ALL')"
-class="min-h-[32px] px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold whitespace-nowrap border ${activeFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-white text-[#172c40] border-[#dde4ea]'}">
-Toutes (${totalTerms})
-</button>
-${LEXIQUE_CATEGORIES.map(cat => `
-<button onclick="setLexiqueCategoryFilter('${cat.id}')"
-class="min-h-[32px] px-2.5 py-1 rounded-xl text-[10.5px] font-extrabold whitespace-nowrap border ${activeFilter === cat.id ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-white text-[#172c40] border-[#dde4ea]'}">
-${cat.shortLabel}
-</button>
+</details>
+`;
+}).join('')}
+</section>
 `).join('')}
-</div>
-<div class="text-xs font-bold text-[#64748b] px-1">${results.length} terme(s) trouvé(s) pour « ${escapeHtml(state.lexiqueSearchQuery)} »</div>
-${results.length ? `
-<div class="space-y-2">
-${results.map(r => `
-<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-1">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${r.cat.number}. ${r.cat.title}</div>
-<div class="text-xs font-bold text-[#0f1f2e]">${r.entry.term}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${r.entry.def}</p>
-</div>
-`).join('')}
-</div>
-` : `
-<div class="bg-[#ffffff] rounded-2xl p-4 text-xs text-[#64748b] border border-[#dde4ea]">Aucun terme trouvé pour ce mot-clé.</div>
-`}
 </div>
 `;
 }
-if (state.rulesStep === 'lexique-detail') {
-const cat = LEXIQUE_CATEGORIES.find(c => c.id === state.selectedLexiqueCategoryId) || LEXIQUE_CATEGORIES[0];
-return `
-<div class="view-fade space-y-3">
-${switcherHTML}
-${renderBackButtonHTML('Catégories Lexique', 'openRulesMenu()')}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="pb-2.5 border-b border-[#e8edf2]">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Catégorie ${cat.number} • ${cat.entries.length} termes</div>
-<h3 class="text-base font-bold text-[#0f1f2e] mt-0.5">${cat.title}</h3>
-</div>
-<div class="space-y-2">
-${cat.entries.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] space-y-0.5">
-<div class="text-xs font-extrabold text-[#0f1f2e]">${e.term}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${e.def}</p>
-</div>
-`).join('')}
-</div>
-</div>
-</div>
-`;
-}
-const allExpanded = state.allLexiqueExpanded;
+const qLex = state.lexiqueSearchQuery.trim().toLowerCase();
+const activeFilter = state.lexiqueCategoryFilter;
+const filteredCats = LEXIQUE_CATEGORIES
+.filter(cat => activeFilter === 'ALL' || cat.id === activeFilter)
+.map(cat => ({
+...cat,
+entries: qLex
+? cat.entries.filter(e => e.term.toLowerCase().includes(qLex) || e.def.toLowerCase().includes(qLex))
+: cat.entries
+}))
+.filter(cat => cat.entries.length > 0);
+const totalMatches = filteredCats.reduce((acc, c) => acc + c.entries.length, 0);
+const activeCatObj = activeFilter !== 'ALL' ? LEXIQUE_CATEGORIES.find(c => c.id === activeFilter) : null;
 return `
 <div class="view-fade space-y-3.5">
-${switcherHTML}
-<div>
-<h2 class="text-lg font-bold text-[#0f1f2e]">Lexique complet du golf 📖</h2>
-<p class="text-xs text-[#64748b]">${LEXIQUE_INTRO}</p>
-</div>
-<div class="bg-[#ffffff] rounded-2xl p-2.5 shadow-sm border border-[#dde4ea] flex items-center gap-2">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs ml-1.5"></i>
-<input id="lexique-search-input" type="search" value="${escapeHtml(state.lexiqueSearchQuery)}"
-oninput="onLexiqueSearchInput(this.value)"
-placeholder="Rechercher un terme (slice, GIR, loft, drop...)"
-class="w-full text-xs font-medium text-[#0f1f2e] bg-transparent focus:outline-none" />
-</div>
-<div class="flex items-center justify-between px-1">
-<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">${LEXIQUE_CATEGORIES.length} catégories • ${totalTerms} termes</span>
-<button onclick="toggleAllLexiqueCategories()"
-class="text-[10.5px] font-extrabold text-[#3f6212] hover:underline px-1.5 py-0.5">
-${allExpanded ? 'Tout réduire' : 'Tout déplier'}
+${renderBackButtonHTML('Règles & Lexique', 'openRulesMenu()')}
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+<button onclick="setLexiqueCategoryFilter('ALL')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${activeFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+Tous (7)
 </button>
+${LEXIQUE_CATEGORIES.map(cat => {
+const active = activeFilter === cat.id;
+return `
+<button onclick="setLexiqueCategoryFilter('${cat.id}')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${cat.number}. ${cat.shortLabel}
+</button>
+`;
+}).join('')}
 </div>
-<div class="space-y-2">
-${LEXIQUE_CATEGORIES.map(cat => `
-<div class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
-<div class="flex items-center justify-between gap-2 p-3">
-<button onclick="selectLexiqueCategory('${cat.id}')" class="flex-1 text-left flex items-center gap-3 min-w-0">
-<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${cat.number}</span>
+<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
+<div class="flex items-center justify-between gap-2">
 <div class="min-w-0">
-<div class="text-xs font-bold text-[#0f1f2e] leading-snug">${cat.title}</div>
-<div class="text-[10.5px] text-[#64748b]">${cat.entries.length} termes</div>
+<h2 class="text-base font-bold text-[#0f1f2e] truncate">${activeCatObj ? `${activeCatObj.number}. ${activeCatObj.title}` : 'Lexique Golf'}</h2>
+<p class="text-[11px] text-[#64748b] truncate">${totalMatches} terme${totalMatches > 1 ? 's' : ''} • ${LEXIQUE_INTRO.slice(0, 68)}…</p>
 </div>
-</button>
-<button onclick="selectLexiqueCategory('${cat.id}')" aria-label="Ouvrir la catégorie ${cat.title}"
-class="w-8 h-8 rounded-xl bg-[#f4f6f8] text-[#1e3a5f] flex items-center justify-center text-xs shrink-0">
-<i class="fa-solid fa-chevron-right"></i>
+<button onclick="toggleAllLexique()" class="text-[11px] font-bold text-[#3f6212] hover:underline shrink-0">
+${state.allLexiqueExpanded ? 'Réduire' : 'Tout déplier'}
 </button>
 </div>
-${allExpanded ? `
-<div class="px-3.5 pb-3 pt-2 border-t border-[#e8edf2] space-y-2 bg-[#f8fafc]">
-${cat.entries.map(e => `
-<div class="rounded-xl bg-white p-2.5 border border-[#dde4ea] space-y-0.5">
-<div class="text-[11.5px] font-extrabold text-[#0f1f2e]">${e.term}</div>
-<p class="text-[11px] text-[#172c40] leading-relaxed">${e.def}</p>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass text-xs text-[#94a3b8] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input type="search" value="${escapeHtml(state.lexiqueSearchQuery)}" oninput="onLexiqueSearchInput(this.value)"
+placeholder="Rechercher un terme : draw, GIR, loft, drop..."
+class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-[#3f6212]" />
 </div>
+</div>
+${filteredCats.length === 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] space-y-1">
+<div class="text-sm font-bold text-[#0f1f2e]">Aucun terme trouvé</div>
+<p class="text-xs text-[#64748b]">Essayez un autre mot-clé dans le lexique.</p>
+</div>
+` : filteredCats.map(cat => `
+<section class="space-y-2">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">${cat.number}. ${cat.title}</h3>
+<span class="text-[10px] font-bold text-[#64748b]">${cat.entries.length}</span>
+</div>
+${cat.entries.map(item => `
+<details ${qLex || state.allLexiqueExpanded ? 'open' : ''} class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50">
+<span class="text-xs font-bold text-[#0f1f2e]">${item.term}</span>
+<i class="fa-solid fa-chevron-down text-xs text-[#64748b] shrink-0"></i>
+</summary>
+<div class="px-4 pb-3 pt-1 text-xs text-[#172c40] leading-relaxed border-t border-[#e8edf2]">
+${item.def}
+</div>
+</details>
 `).join('')}
-</div>
-` : ''}
-</div>
+</section>
 `).join('')}
-</div>
 </div>
 `;
 }
 
 // =========================================================================
-// 11. ICÔNE PWA / MANIFEST DYNAMIQUE (BASÉ SUR LE LOGO SVG DU RENARD)
+// 10. INITIALISATION PWA (ICÔNE & MANIFEST DYNAMIQUES)
 // =========================================================================
-function initDynamicPwaAssets() {
-try {
+function initSwingoPWA() {
 const svgEl = document.getElementById('swingo-logo-svg');
 if (!svgEl) return;
-const svgData = new XMLSerializer().serializeToString(svgEl);
-const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-const url = URL.createObjectURL(svgBlob);
+try {
+const serializer = new XMLSerializer();
+const svgString = serializer.serializeToString(svgEl);
+const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
 const img = new Image();
 img.onload = () => {
+try {
+const size = 512;
 const canvas = document.createElement('canvas');
-canvas.width = 512;
-canvas.height = 512;
+canvas.width = size;
+canvas.height = size;
 const ctx = canvas.getContext('2d');
+const pad = 28;
+const r = 112;
 ctx.fillStyle = '#0f1f2e';
 ctx.beginPath();
-ctx.roundRect(0, 0, 512, 512, 112);
+ctx.moveTo(pad + r, pad);
+ctx.lineTo(size - pad - r, pad);
+ctx.quadraticCurveTo(size - pad, pad, size - pad, pad + r);
+ctx.lineTo(size - pad, size - pad - r);
+ctx.quadraticCurveTo(size - pad, size - pad, size - pad - r, size - pad);
+ctx.lineTo(pad + r, size - pad);
+ctx.quadraticCurveTo(pad, size - pad, pad, size - pad - r);
+ctx.lineTo(pad, pad + r);
+ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+ctx.closePath();
 ctx.fill();
-ctx.drawImage(img, 36, 36, 440, 440);
+ctx.lineWidth = 10;
+ctx.strokeStyle = '#a3e635';
+ctx.stroke();
+const logoPad = 74;
+ctx.drawImage(img, logoPad, logoPad, size - logoPad * 2, size - logoPad * 2);
 const pngUrl = canvas.toDataURL('image/png');
 const iconLink = document.getElementById('app-icon');
 const appleLink = document.getElementById('apple-touch-icon');
 if (iconLink) iconLink.href = pngUrl;
 if (appleLink) appleLink.href = pngUrl;
-const manifest = {
+const manifestObj = {
 name: 'SWINGO — Ton partenaire de jeu',
 short_name: 'Swingo',
 start_url: '.',
@@ -3494,20 +3384,21 @@ icons: [
 { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
 ]
 };
-const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+const manifestUrl = URL.createObjectURL(manifestBlob);
 const manifestLink = document.getElementById('app-manifest');
-if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-URL.revokeObjectURL(url);
+if (manifestLink) manifestLink.href = manifestUrl;
+} catch (e) {}
 };
-img.src = url;
+img.src = svgDataUrl;
 } catch (e) {}
 }
 
 // =========================================================================
-// 12. INITIALISATION
+// 11. DÉMARRAGE
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
-initDynamicPwaAssets();
+initSwingoPWA();
 renderView('home');
 fetchLiveWeather(false);
 });
