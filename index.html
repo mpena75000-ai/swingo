@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-[#09131c]">
+<html lang="fr" class="h-dvh bg-[#09131c]">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SWINGO — Ton partenaire de jeu</title>
 <meta name="application-name" content="Swingo" />
 <meta name="apple-mobile-web-app-title" content="Swingo" />
@@ -122,14 +122,11 @@ lin: {
 };
 </script>
 </head>
-<body class="h-full flex justify-center bg-[#09131c] text-[#0f1f2e] select-none sm:py-4">
-<!-- Conteneur Principal Mobile-First -->
+<body class="h-dvh flex justify-center bg-[#09131c] text-[#0f1f2e] select-none sm:py-4">
 <div id="app-shell" class="w-full max-w-md bg-[#f4f6f8] h-full sm:h-[844px] sm:rounded-[2.5rem] sm:shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:border-[6px] sm:border-[#1e3a5f] flex flex-col relative overflow-hidden">
-<!-- En-tête Global Links & Slate Compact (Marine -> Ardoise) -->
-<header class="bg-gradient-to-r from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white px-4 py-2.5 shrink-0 border-b border-lime-400/35 z-10 shadow-md">
+<header class="bg-gradient-to-r from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 shrink-0 border-b border-lime-400/35 z-10 shadow-md">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-3 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
-<!-- Badge Mascotte Le Renard du Green (compact 48x48px) -->
 <div class="w-12 h-12 rounded-2xl bg-[#16283a] border-2 border-lime-400 shadow-[0_0_20px_rgba(163,230,53,0.3)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
 <svg id="swingo-logo-svg" width="120" height="120" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
 <defs>
@@ -188,17 +185,14 @@ fill="#0f1f2e" />
 </div>
 </div>
 </header>
-<!-- Zone de Contenu Dynamique -->
 <main id="main-content" onscroll="handleMainScroll(this)" class="flex-1 overflow-y-auto px-4 pt-3.5 pb-24 space-y-4 select-text"></main>
-<!-- Bouton Flottant Retour en Haut -->
 <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Retour en haut"
 class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 absolute bottom-20 right-4 z-30 w-9 h-9 rounded-full bg-[#0f1f2e]/95 text-lime-300 border border-lime-400/40 shadow-lg flex items-center justify-center text-xs active:scale-95">
 <i class="fa-solid fa-arrow-up"></i>
 </button>
-<!-- Navigation Inférieure Fixe Compacte (Accueil, Practice, Parcours, Règles) -->
-<nav class="absolute bottom-0 inset-x-0 bg-[#0f1f2e]/95 backdrop-blur-lg border-t border-[#1e3a5f] px-1.5 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(15,31,46,0.28)]">
+<nav aria-label="Navigation principale" class="absolute bottom-0 inset-x-0 bg-[#0f1f2e]/95 backdrop-blur-lg border-t border-[#1e3a5f] px-1.5 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_16px_rgba(15,31,46,0.28)]">
 <div class="max-w-lg mx-auto h-14 grid grid-cols-4 items-center gap-1">
-<button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-lime-300 bg-[#172c40] border border-lime-400/35">
+<button onclick="navigateTo('home')" id="nav-home" aria-current="page" class="nav-btn flex flex-col items-center justify-center w-full py-1 px-0.5 rounded-xl transition-all active:scale-95 text-lime-300 bg-[#172c40] border border-lime-400/35">
 <i class="fa-solid fa-house text-sm leading-none mb-1"></i>
 <span class="text-[10px] font-bold leading-tight whitespace-nowrap truncate">Accueil</span>
 </button>
@@ -216,7 +210,6 @@ class="opacity-0 pointer-events-none translate-y-2 transition-all duration-200 a
 </button>
 </div>
 </nav>
-<!-- Bottom Sheet Sélecteur de Parcours (Mobile-First) -->
 <div id="course-picker-modal" class="hidden absolute inset-0 z-40 flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Choisir un parcours">
 <div onclick="closeCoursePicker()" class="absolute inset-0 bg-[#09131c]/70 backdrop-blur-sm"></div>
 <div class="sheet-up relative bg-[#f4f6f8] rounded-t-3xl border-t-2 border-lime-400/50 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] max-h-[82%] flex flex-col overflow-hidden">
@@ -236,7 +229,6 @@ class="w-8 h-8 rounded-full bg-[#e2e8f0] hover:bg-[#dde4ea] text-[#0f1f2e] flex 
 <div id="course-picker-list" class="overflow-y-auto px-3.5 py-3 space-y-4 pb-6"></div>
 </div>
 </div>
-<!-- Toast / Notification non bloquante -->
 <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 bg-[#0f1f2e] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-lime-400/40 flex items-center gap-2 z-50 whitespace-nowrap">
 <i class="fa-solid fa-circle-check text-lime-400"></i>
 <span id="toast-msg">Action effectuée</span>
@@ -244,7 +236,7 @@ class="w-8 h-8 rounded-full bg-[#e2e8f0] hover:bg-[#dde4ea] text-[#0f1f2e] flex 
 </div>
 <script>
 // =========================================================================
-// 0. UTILITAIRE SÉCURITÉ XSS
+// 0. UTILITAIRE SÉCURITÉ XSS & NORMALISATION
 // =========================================================================
 function escapeHtml(str) {
 return String(str || '')
@@ -253,6 +245,12 @@ return String(str || '')
 .replace(/>/g, '&gt;')
 .replace(/"/g, '&quot;')
 .replace(/'/g, '&#39;');
+}
+function normalizeText(str) {
+return String(str || '')
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.toLowerCase();
 }
 
 // =========================================================================
@@ -382,7 +380,7 @@ summary: 'En Stroke Play, le « Ready Golf » est encouragé : jouer dès que l�
 }
 ];
 
-const SUB_RUBRICS_13 = [
+const PRACTICE_RUBRICS = [
 { id: 'driver', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Driver', club: 'Mise sur tee', emoji: '🚀' },
 { id: 'bois-hybrides', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Bois et Hybrides', club: 'Bois & Rescues', emoji: '🌲' },
 { id: 'fers-longs', categoryId: 'grand-jeu', group: 'Grand Jeu', label: 'Fers Longs', club: 'Fers 3, 4 et 5', emoji: '⚡' },
@@ -697,7 +695,6 @@ location: "4 Route d'Apremont, 60500 Vineuil-Saint-Firmin (Oise), à 40 min de P
 architect: 'Domaine de 76 hectares sur sol sablonneux, dessiné par Michel Gayon (1988) / T. Huau & R. Nelson (1991)',
 contact: '03 44 58 47 74 • contact@gardengolf-foretdechantilly.fr',
 access: "Ouvert toute l'année (8h00–18h30 d'avril à oct., 8h00/8h30–17h00/17h30 en hiver) ; index 54 requis.",
-hours: [],
 facilities: [
 "Practice de 30 postes (10 couverts, 20 sur herbe) avec zone sur eau, putting green avec bunker, zones d'approche, UGOLF Academy, restaurant À l'Épicerie, Pro Shop, hôtel Mercure Chantilly Resort & Conventions sur site."
 ],
@@ -771,7 +768,6 @@ location: 'Boulevard Marcel Pourtout, 92500 Rueil-Malmaison (92), à 10 min de P
 architect: 'Dessiné par Robert Berthet',
 contact: '01 47 49 64 67 • rueil@bluegreen.fr',
 access: "Carte verte et licence ffgolf obligatoires. Practice éclairé jusqu'à 21h30 (fermé le lundi matin jusqu'à 12h00). Locations arrêtées 2h avant fermeture.",
-hours: [],
 facilities: ["Practice Toptracer, putting green, zone d'approche, restaurant panoramique, Pro Shop."],
 localRules: [
 'Les filets de protection (trous 2, 3 et 9), les massifs bâchés/écorces et les arbres tuteurés/haubanés sont des obstructions inamovibles (drop gratuit si gêne).'
@@ -823,7 +819,6 @@ location: "Route d'Orgeval, 78670 Villennes-sur-Seine (Yvelines), à 20 min de P
 architect: 'Création 1987 (9 trous) puis agrandissement à 18 trous en 1990 • Label Golf pour la Biodiversité FFGOLF',
 contact: '01 39 08 18 18 • villennes@bluegreen.fr • bluegreen.fr/villennes',
 access: 'Licence FFGolf obligatoire. Chariots manuels et électriques autorisés (chiens acceptés). Horaires indicatifs : 08h00–17h00 (hiver). Période hivernale (16/11/2026 au 13/03/2027) : départs d’hiver/avancés, voiturettes interdites, couvre-roues obligatoires. Tarifs indicatifs (16/12/2025–27/03/2027) : 59 € semaine, 79 € week-ends/jours fériés. Golfs à proximité : Béthemont (2 km), Saint-Germain (5 km), Joyenval (6 km), Feucherolles (7 km).',
-hours: [],
 facilities: [
 'Practice : 84 tapis / 99 postes dont 23 couverts équipés Toptracer, 1 putting green, 2 pitching greens, 2 bunkers et 1 trou d’entraînement.',
 'Club-house : restaurant avec vaste terrasse ombragée (ouvert à tous), pro-shop toutes marques, vestiaires, douches, salle de séminaires, parking sécurisé.',
@@ -904,7 +899,6 @@ location: 'Base de loisirs de Saint-Quentin-en-Yvelines, RD 912, Rond-Point Éri
 architect: 'Créé en 1981 par Hubert Chesneau (et Olivier Dongradi) et remodelé en 2006 (buttes paysagères, 3 nouveaux trous, départs repositionnés)',
 contact: '01 30 50 86 40 • st.quentin@bluegreen.fr',
 access: 'Ouvert tous les jours (8h–19h en saison) ; parking gratuit de 350 places.',
-hours: [],
 facilities: [
 "Practice de 75 postes (30 couverts, 45 sur herbe) avec 8 baies Toptracer, putting green, pitching green, bunkers d'entraînement, compact 6 trous, restaurant, Pro Shop, voiturettes (27 €), chariots manuels (6 €)."
 ],
@@ -979,7 +973,6 @@ location: 'RD 912, Trappes (Yvelines) — Identique au Parcours Rouge',
 architect: 'Chesneau 1981 / remodelé 2006',
 contact: '01 30 50 86 40 • st.quentin@bluegreen.fr',
 access: 'Identique au Parcours Rouge (parking gratuit de 350 places).',
-hours: [],
 facilities: ['Practice 75 postes avec 8 baies Toptracer, compact 6 trous, restaurant, Pro Shop.'],
 localRules: [],
 ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
@@ -1049,7 +1042,6 @@ location: 'Avenue de Pernon, 33300 Bordeaux (Gironde)',
 architect: 'Dessiné par Jean Bourret en 1990 (réseau Bluegreen)',
 contact: '05 56 50 92 72 • bordeaux.lac@bluegreen.com • www.bordeaux-lac.bluegreen.com',
 access: '',
-hours: [],
 facilities: [],
 localRules: [
 'Clôture électrique hors limites ; trou n°16 partiellement hors limites pour le jeu du 7 ; putting green et route derrière le green du 9 hors limites.',
@@ -1123,7 +1115,6 @@ location: 'Avenue de Pernon, 33300 Bordeaux (Gironde)',
 architect: 'Dessiné par Jean Bourret en 1978 (parcours historique du site, réseau Bluegreen)',
 contact: '05 56 50 92 72 • bordeaux.lac@bluegreen.fr',
 access: '',
-hours: [],
 facilities: [],
 localRules: [
 "Clôture électrique hors limites (drop gratuit si gêne pour stance/balle) ; Trou n°18 : parcours école, parking, route d'accès, club-house et chemin goudronné hors limites ; Trou n°12 : la berlinoise en bois fait partie de l'obstacle d'eau ; règle de la balle enfoncée dans son impact étendue à tout le parcours."
@@ -1196,7 +1187,6 @@ location: '1 Rue de la Princesse (10 avenue du Golf), 33600 Pessac (Gironde), en
 architect: '120 hectares de pinèdes, fondé en 1989 par Olivier Brizon',
 contact: '05 57 26 03 33 • bordeaux.pessac@bluegreen.fr',
 access: 'Tous les jours 8h00–17h30/19h30. Rocade sortie 14 (parking gratuit) ou tram B (arrêt Bougnard).',
-hours: [],
 facilities: [
 "Practice de 90 postes (26 couverts) avec zone sur eau, 4 pitching greens, 2 putting greens, 2 bunkers d'entraînement, mini-golf, restaurant Le Master, Pro Shop, salle de séminaire."
 ],
@@ -1272,7 +1262,6 @@ location: '1 Rue de la Princesse (10 avenue du Golf), 33600 Pessac (Gironde)',
 architect: 'Olivier Brizon, 1989 (mêmes site et infrastructures que le 18 trous)',
 contact: '05 57 26 03 33 • bordeaux.pessac@bluegreen.fr',
 access: 'Mêmes site et infrastructures que le 18 trous de Bordeaux-Pessac.',
-hours: [],
 facilities: ['Practice sur eau de 90 postes, mini-golf, restaurant Le Master, Pro Shop.'],
 localRules: [
 'Identiques au 18 trous (pierres dans bunkers amovibles ; chemins artificiels, ponts hors eau et arbres tuteurés inamovibles).'
@@ -1669,6 +1658,7 @@ courseTab: 'swingo_course_tab',
 teeFilter: 'swingo_tee_filter',
 lastWeather: 'swingo_last_weather'
 };
+let toastTimer = null;
 function savePref(key, value) {
 try { localStorage.setItem(key, value); } catch (e) {}
 }
@@ -1708,7 +1698,6 @@ practiceStep: 'sectors',
 selectedSectorId: null,
 activeRubricId: 'driver',
 selectedRoutineIndex: null,
-approchesSelectedTypeId: null,
 selectedCourseId: validInitialCourseId,
 courseDetailTab: validInitialCourseTab,
 scoreTeeFilter: loadPref(STORAGE_KEYS.teeFilter, 'ALL'),
@@ -1751,8 +1740,8 @@ if (!toast || !msgEl) return;
 msgEl.textContent = message;
 toast.classList.remove('opacity-0', 'pointer-events-none');
 toast.classList.add('opacity-100');
-clearTimeout(window.__swingoToastTimer);
-window.__swingoToastTimer = setTimeout(() => {
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
 toast.classList.remove('opacity-100');
 toast.classList.add('opacity-0', 'pointer-events-none');
 }, 2200);
@@ -1838,11 +1827,11 @@ const groundLabel = isSnow ? 'Sol enneigé / gelé' : (isRain ? 'Greens souples'
 const badges = [
 {
 text: isCold ? `${temp} °C • +1 club` : (isHot ? `${temp} °C • -½ à -1 club` : `${temp} °C • neutre`),
-cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-lime-100 text-lime-900 border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
+cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
 },
 {
 text: `💨 ${Math.round(wind)} km/h`,
-cls: isWindy ? 'bg-lime-100 text-lime-900 border-lime-300' : 'bg-white text-[#0f1f2e] border-[#dde4ea]'
+cls: isWindy ? 'bg-slate-800 text-lime-300 border-slate-700' : 'bg-white text-[#0f1f2e] border-[#dde4ea]'
 },
 {
 text: isSnow ? `❄️ ${groundLabel}` : (isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel),
@@ -2052,17 +2041,17 @@ icon = 'fa-snowflake';
 title = 'Temps Froid — +1 club & rotation fluide';
 subtitle = 'Protégez le contact et échauffez-vous bien';
 } else if (isHot) {
-themeBg = 'bg-lime-50';
-themeBorder = 'border-lime-300';
-themeText = 'text-lime-950';
-accentPill = 'bg-lime-700 text-white';
+themeBg = 'bg-amber-50';
+themeBorder = 'border-amber-300';
+themeText = 'text-amber-950';
+accentPill = 'bg-amber-700 text-white';
 icon = 'fa-sun';
 title = 'Chaleur & Sol sec — Roule accrue';
 subtitle = 'Privilégiez les approches au sol et l’hydratation';
 } else if (isWindy) {
-themeBg = 'bg-lime-50';
-themeBorder = 'border-lime-300';
-themeText = 'text-lime-950';
+themeBg = 'bg-slate-100';
+themeBorder = 'border-slate-300';
+themeText = 'text-slate-900';
 accentPill = 'bg-[#0f1f2e] text-lime-300';
 icon = 'fa-wind';
 title = 'Vent fort — Trajectoires basses & contrôle';
@@ -2112,10 +2101,16 @@ timeout: 4500,
 maximumAge: 300000
 });
 });
-lat = Number(pos.coords.latitude.toFixed(4));
-lon = Number(pos.coords.longitude.toFixed(4));
+const rawLat = Number(pos.coords.latitude);
+const rawLon = Number(pos.coords.longitude);
+if (Number.isFinite(rawLat) && Number.isFinite(rawLon) && Math.abs(rawLat) <= 90 && Math.abs(rawLon) <= 180) {
+lat = Number(rawLat.toFixed(4));
+lon = Number(rawLon.toFixed(4));
 isFallback = false;
 cityName = await resolveCityFromCoords(lat, lon);
+} else {
+geoError = 'Coordonnées GPS invalides';
+}
 } else {
 geoError = 'Géolocalisation non supportée';
 }
@@ -2137,11 +2132,11 @@ const resp = await fetch(url);
 if (!resp.ok) throw new Error('Réponse météo invalide');
 const data = await resp.json();
 const cur = data.current || {};
-const temp = typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : 16;
-const precipitation = typeof cur.precipitation === 'number' ? cur.precipitation : 0;
-const humidity = typeof cur.relative_humidity_2m === 'number' ? Math.round(cur.relative_humidity_2m) : 58;
-const wind = typeof cur.wind_speed_10m === 'number' ? Math.round(cur.wind_speed_10m) : 8;
-const code = typeof cur.weather_code === 'number' ? cur.weather_code : 1;
+const temp = typeof cur.temperature_2m === 'number' && Number.isFinite(cur.temperature_2m) ? Math.round(cur.temperature_2m) : 16;
+const precipitation = typeof cur.precipitation === 'number' && Number.isFinite(cur.precipitation) ? Math.max(0, cur.precipitation) : 0;
+const humidity = typeof cur.relative_humidity_2m === 'number' && Number.isFinite(cur.relative_humidity_2m) ? Math.round(cur.relative_humidity_2m) : 58;
+const wind = typeof cur.wind_speed_10m === 'number' && Number.isFinite(cur.wind_speed_10m) ? Math.max(0, Math.round(cur.wind_speed_10m)) : 8;
+const code = typeof cur.weather_code === 'number' && Number.isFinite(cur.weather_code) ? cur.weather_code : 1;
 const mapped = mapWeatherCodeToLabel(code, temp, precipitation);
 const updatedAt = formatTimeLabel();
 const nextWeather = {
@@ -2184,36 +2179,8 @@ if (state.currentTab === 'home') renderView('home');
 }
 
 // =========================================================================
-// 6. NAVIGATION, BOUTON RETOUR COMPACT & ANCRES RAPIDES
+// 6. NAVIGATION & BOUTON RETOUR COMPACT
 // =========================================================================
-function scrollToSection(sectionId) {
-const target = document.getElementById(sectionId);
-if (!target) return;
-target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-function renderQuickAnchorsHTML(anchors) {
-if (!Array.isArray(anchors) || anchors.length < 2) return '';
-return `
-<div class="bg-[#ffffff]/95 backdrop-blur-sm rounded-2xl p-2 border border-[#dde4ea] shadow-sm space-y-1.5">
-<div class="flex items-center justify-between px-1">
-<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">
-<i class="fa-solid fa-list-ul mr-1 text-lime-600"></i>Sommaire rapide
-</span>
-<button onclick="scrollToTop()" class="text-[10px] font-extrabold text-[#1e3a5f] hover:underline px-1.5 py-0.5">
-Haut ↑
-</button>
-</div>
-<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-${anchors.map(a => `
-<button onclick="scrollToSection('${a.id}')"
-class="min-h-[34px] px-3 py-1.5 rounded-xl bg-[#f4f6f8] hover:bg-[#0f1f2e] text-[#0f1f2e] hover:text-lime-300 border border-[#dde4ea] text-[11px] font-bold whitespace-nowrap transition-colors active:scale-95">
-${a.label}
-</button>
-`).join('')}
-</div>
-</div>
-`;
-}
 function renderBackButtonHTML(label, action) {
 if (!label || !action) return '';
 return `
@@ -2238,7 +2205,6 @@ if (tabName === 'practice') {
 state.practiceStep = 'sectors';
 state.selectedSectorId = null;
 state.selectedRoutineIndex = null;
-state.approchesSelectedTypeId = null;
 }
 const activeNavId = `nav-${state.currentTab}`;
 document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2248,6 +2214,11 @@ btn.classList.toggle('bg-[#172c40]', isActive);
 btn.classList.toggle('border-lime-400/35', isActive);
 btn.classList.toggle('text-[#cbd5e1]/70', !isActive);
 btn.classList.toggle('border-transparent', !isActive);
+if (isActive) {
+btn.setAttribute('aria-current', 'page');
+} else {
+btn.removeAttribute('aria-current');
+}
 });
 renderView(state.currentTab);
 scrollToTop();
@@ -2294,17 +2265,16 @@ const statusText = w.errorMsg
 : (w.updatedAt ? `Mis à jour à ${w.updatedAt}` : 'Conditions en direct');
 return `
 <div class="view-fade space-y-3.5 pb-2">
-<!-- En-tête Localisation & Carte Météo Hero -->
 <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
 <div class="flex items-center justify-between gap-2">
 <div class="flex items-center gap-2.5 min-w-0">
-<span class="w-8 h-8 rounded-xl ${w.isFallback ? 'bg-lime-50 text-lime-700 border border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
+<span class="w-8 h-8 rounded-xl ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
 <i class="fa-solid fa-location-dot text-xs"></i>
 </span>
 <div class="min-w-0">
 <div class="flex items-center gap-1.5">
 <span class="text-sm font-extrabold text-[#0f1f2e] truncate">${escapeHtml(w.city)}</span>
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-lime-50 text-lime-800 border border-lime-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
 ${w.isFallback ? 'Défaut' : 'GPS'}
 </span>
 </div>
@@ -2339,7 +2309,6 @@ class="min-h-[38px] px-3 rounded-xl bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5
 </div>
 </div>
 </div>
-<!-- Badges synthèse -->
 <div class="flex flex-wrap gap-1.5">
 ${card.badges.map(b => `
 <span class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-full border ${b.cls}">
@@ -2347,7 +2316,6 @@ ${escapeHtml(b.text)}
 </span>
 `).join('')}
 </div>
-<!-- Bandeau de synthèse du jour -->
 <div class="rounded-2xl p-3 border ${card.themeBg} ${card.themeBorder} flex items-center gap-2.5">
 <div class="w-9 h-9 rounded-xl ${card.accentPill} flex items-center justify-center text-sm shrink-0">
 <i class="fa-solid ${card.icon}"></i>
@@ -2358,7 +2326,6 @@ ${escapeHtml(b.text)}
 </div>
 </div>
 </div>
-<!-- Bloc Vent -->
 ${card.windLines.length > 0 ? `
 <div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
 <div class="flex items-center justify-between px-0.5">
@@ -2374,7 +2341,6 @@ ${card.windLines.map(line => `
 </div>
 </div>
 ` : ''}
-<!-- 5 Compartiments de jeu détaillés -->
 <div class="space-y-2.5">
 <div class="flex items-center justify-between px-1">
 <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">
@@ -2397,7 +2363,6 @@ ${card.compartments.map(c => `
 </article>
 `).join('')}
 </div>
-<!-- Conseils pratiques : À penser à prendre -->
 <section class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
 <div class="flex items-center justify-between gap-2">
 <div class="flex items-center gap-2 min-w-0">
@@ -2431,7 +2396,6 @@ function selectSector(sectorId) {
 state.selectedSectorId = sectorId;
 state.practiceStep = 'clubs';
 state.selectedRoutineIndex = null;
-state.approchesSelectedTypeId = null;
 renderView('practice');
 scrollToTop();
 }
@@ -2439,7 +2403,6 @@ function openRoutinesList() {
 state.practiceStep = 'routines-list';
 state.selectedSectorId = null;
 state.selectedRoutineIndex = null;
-state.approchesSelectedTypeId = null;
 renderView('practice');
 scrollToTop();
 }
@@ -2447,18 +2410,16 @@ function backToSectors() {
 state.practiceStep = 'sectors';
 state.selectedSectorId = null;
 state.selectedRoutineIndex = null;
-state.approchesSelectedTypeId = null;
 renderView('practice');
 scrollToTop();
 }
 function selectRubric(rubricId) {
-const rubric = SUB_RUBRICS_13.find(r => r.id === rubricId);
+const rubric = PRACTICE_RUBRICS.find(r => r.id === rubricId);
 state.activeRubricId = rubricId;
 if (rubric && rubric.categoryId) {
 state.selectedSectorId = rubric.categoryId;
 }
 state.selectedRoutineIndex = null;
-state.approchesSelectedTypeId = null;
 state.practiceStep = 'detail';
 renderView('practice');
 scrollToTop();
@@ -2471,12 +2432,11 @@ scrollToTop();
 }
 function backToClubs() {
 state.practiceStep = 'clubs';
-state.approchesSelectedTypeId = null;
 renderView('practice');
 scrollToTop();
 }
 function renderSectorSwitcherHTML(currentRubric) {
-const siblings = SUB_RUBRICS_13.filter(r => r.categoryId === currentRubric.categoryId);
+const siblings = PRACTICE_RUBRICS.filter(r => r.categoryId === currentRubric.categoryId);
 if (siblings.length < 2) return '';
 return `
 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -2606,7 +2566,7 @@ ${r.steps.map(s => `<p class="text-xs text-[#172c40] leading-relaxed">• ${esca
 }
 if (state.practiceStep === 'clubs') {
 const sector = PRACTICE_CATEGORIES.find(c => c.id === state.selectedSectorId) || PRACTICE_CATEGORIES[0];
-const clubs = SUB_RUBRICS_13.filter(r => r.categoryId === sector.id);
+const clubs = PRACTICE_RUBRICS.filter(r => r.categoryId === sector.id);
 return `
 <div class="view-fade space-y-3.5">
 ${renderBackButtonHTML('Practice', 'backToSectors()')}
@@ -2632,81 +2592,49 @@ class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:sca
 </div>
 `;
 }
-const rubric = SUB_RUBRICS_13.find(r => r.id === state.activeRubricId) || SUB_RUBRICS_13[0];
+const rubric = PRACTICE_RUBRICS.find(r => r.id === state.activeRubricId) || PRACTICE_RUBRICS[0];
 const data = PRACTICE_CONTENT[rubric.id];
 const backAction = state.selectedSectorId ? 'backToClubs()' : 'backToSectors()';
-const backLabel = state.selectedSectorId ? rubric.group : 'Practice';
-let bodyHTML = '';
+const backLabel = state.selectedSectorId ? escapeHtml(rubric.group) : 'Practice';
 if (rubric.id === 'approches') {
-bodyHTML = `
-<div class="space-y-2.5">
-<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b] px-1">6 types d'approche</div>
-<div class="grid grid-cols-1 gap-2">
-${APPROCHES_TYPES.map(t => `
-<details class="group bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[52px] px-3.5 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50 transition-colors">
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML(backLabel, backAction)}
+${renderSectorSwitcherHTML(rubric)}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">⛳ Approches</h2>
+<p class="text-xs text-[#64748b]">6 types d’approche à travailler selon la situation</p>
+</div>
+<div class="space-y-3">
+${APPROCHES_TYPES.map((type, idx) => `
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
+<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
 <div class="min-w-0">
-<div class="text-xs font-extrabold text-[#0f1f2e] leading-tight">${escapeHtml(t.label)}</div>
-<div class="text-[10.5px] text-[#64748b] mt-0.5 truncate">${escapeHtml(t.subtitle)}</div>
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Type ${idx + 1} / 6</div>
+<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${escapeHtml(type.label)}</h3>
+<p class="text-xs text-[#64748b] mt-0.5">${escapeHtml(type.subtitle)}</p>
 </div>
-<div class="flex items-center gap-2 shrink-0">
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]">${escapeHtml(t.badgeShort)}</span>
-<i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
-</div>
-</summary>
-<div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#e8edf2] space-y-2.5 bg-[#f4f6f8]/60">
-${t.essentials.map(e => `
-<div class="rounded-xl bg-white p-2.5 border border-[#dde4ea] flex items-start gap-2">
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">${escapeHtml(e.badge)}</span>
-<p class="text-[11.5px] text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
-</div>
-`).join('')}
-<div class="rounded-xl bg-[#f7fee7] border border-[#d9f99d] p-2.5">
-<div class="text-[11px] font-extrabold text-[#3f6212] flex items-center gap-1.5">
-<i class="fa-solid fa-dumbbell text-[10px]"></i>
-<span>${escapeHtml(t.drill.title)}</span>
-</div>
-<p class="text-[11.5px] text-[#0f1f2e] leading-relaxed mt-1">${escapeHtml(t.drill.description)}</p>
-</div>
-</div>
-</details>
-`).join('')}
-</div>
-</div>
-`;
-} else {
-bodyHTML = `
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
-<div class="text-[11px] font-bold uppercase tracking-wider text-[#3f6212] flex items-center gap-1.5">
-<i class="fa-solid fa-circle-check"></i> Essentiels techniques
+<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(type.badgeShort)}</span>
 </div>
 <div class="space-y-2">
-${data.essentials.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] flex items-start gap-2.5">
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300 shrink-0 mt-0.5">${escapeHtml(e.badge)}</span>
-<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Fondamentaux clés</div>
+${type.essentials.map(e => `
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3">
+<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300">${escapeHtml(e.badge)}</span>
+<p class="text-xs text-[#172c40] leading-relaxed mt-1.5">${escapeHtml(e.text)}</p>
 </div>
 `).join('')}
-</div>
 </div>
 <div class="space-y-2">
-<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b] px-1">
-<i class="fa-solid fa-dumbbell mr-1 text-lime-600"></i> Exercices / Drills (${data.drills.length})
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Exercice clé au practice</div>
+<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 space-y-1">
+<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(type.drill.title)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(type.drill.description)}</p>
 </div>
-${data.drills.map((d, idx) => `
-<details ${idx === 0 ? 'open' : ''} class="group bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[50px] px-4 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50 transition-colors">
-<div class="flex items-center gap-2.5 min-w-0">
-<span class="w-6 h-6 rounded-lg bg-[#0f1f2e] text-lime-300 text-[11px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
-<span class="text-xs font-bold text-[#0f1f2e] leading-snug">${escapeHtml(d.title)}</span>
 </div>
-<i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
-</summary>
-<div class="px-4 pb-3.5 pt-2 border-t border-[#e8edf2] bg-[#f7fee7]/50">
-<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(d.description)}</p>
 </div>
-</details>
 `).join('')}
+</div>
 </div>
 `;
 }
@@ -2714,53 +2642,65 @@ return `
 <div class="view-fade space-y-3.5">
 ${renderBackButtonHTML(backLabel, backAction)}
 ${renderSectorSwitcherHTML(rubric)}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea]">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-2xl shrink-0">
-${rubric.emoji}
-</div>
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
 <div class="min-w-0">
-<div class="text-[10px] font-bold uppercase tracking-wider text-lime-700">${escapeHtml(rubric.group)}</div>
-<h2 class="text-lg font-bold text-[#0f1f2e] leading-tight">${escapeHtml(rubric.label)}</h2>
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(rubric.group)}</div>
+<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${rubric.emoji} ${escapeHtml(rubric.label)}</h3>
 <p class="text-xs text-[#64748b] mt-0.5">${escapeHtml(data.subtitle)}</p>
 </div>
+<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(rubric.club)}</span>
+</div>
+<div class="space-y-2">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Fondamentaux clés</div>
+${data.essentials.map(e => `
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3">
+<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300">${escapeHtml(e.badge)}</span>
+<p class="text-xs text-[#172c40] leading-relaxed mt-1.5">${escapeHtml(e.text)}</p>
+</div>
+`).join('')}
+</div>
+<div class="space-y-2">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Exercices clés au practice</div>
+${data.drills.map((d, i) => `
+<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 space-y-1">
+<div class="text-xs font-extrabold text-[#0f1f2e]">${i + 1}. ${escapeHtml(d.title)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(d.description)}</p>
+</div>
+`).join('')}
 </div>
 </div>
-${bodyHTML}
 </div>
 `;
 }
 
 // =========================================================================
-// 9. VUE PARCOURS (9 PARCOURS UNIQUEMENT — SANS RÈGLES NI LEXIQUE)
+// 9. VUE PARCOURS (9 PARCOURS PAR RÉGION + 4 ONGLETS + FILTRE REPÈRES)
 // =========================================================================
 function openCoursePicker() {
 const modal = document.getElementById('course-picker-modal');
-const listEl = document.getElementById('course-picker-list');
-if (!modal || !listEl) return;
-const regions = ['Île-de-France / Oise', 'Bordeaux & Gironde'];
-listEl.innerHTML = regions.map(region => {
+const list = document.getElementById('course-picker-list');
+if (!modal || !list) return;
+const regions = [...new Set(COURSES_DATA.map(c => c.region))];
+list.innerHTML = regions.map(region => {
 const courses = COURSES_DATA.filter(c => c.region === region);
 return `
-<div class="space-y-1.5">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-1 flex items-center justify-between">
-<span><i class="fa-solid fa-location-dot mr-1 text-lime-600"></i>${escapeHtml(region)}</span>
-<span>${courses.length}</span>
+<div class="space-y-2">
+<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212] flex items-center gap-1.5">
+<i class="fa-solid fa-location-dot text-[10px]"></i>
+<span>${escapeHtml(region)}</span>
 </div>
-<div class="grid grid-cols-1 gap-1.5">
+<div class="space-y-1.5">
 ${courses.map(c => {
 const active = c.id === state.selectedCourseId;
 return `
-<button onclick="selectCourseFromPicker('${c.id}')"
-class="w-full min-h-[50px] text-left px-3.5 py-2.5 rounded-2xl border transition-all active:scale-[0.99] flex items-center justify-between gap-2.5 ${active ? 'bg-[#0f1f2e] text-white border-lime-400 shadow-sm' : 'bg-white text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50/70'}">
+<button onclick="selectCourse('${c.id}')"
+class="w-full text-left rounded-2xl p-3 border transition-all active:scale-[0.99] flex items-center justify-between gap-2.5 ${active ? 'bg-[#0f1f2e] text-white border-lime-400 shadow-sm' : 'bg-[#ffffff] text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50/70'}">
 <div class="min-w-0">
-<div class="text-xs font-extrabold leading-tight truncate">${escapeHtml(c.shortName)}</div>
-<div class="text-[10.5px] ${active ? 'text-lime-200/80' : 'text-[#64748b]'} truncate mt-0.5">${escapeHtml(c.name)}</div>
+<div class="text-xs font-extrabold leading-snug truncate">${escapeHtml(c.name)}</div>
+<div class="text-[10.5px] ${active ? 'text-lime-200/90' : 'text-[#64748b]'} mt-0.5">${escapeHtml(c.formatBadge)}</div>
 </div>
-<div class="flex items-center gap-2 shrink-0">
-<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-lime-400/20 text-lime-300' : 'bg-[#f4f6f8] text-[#1e3a5f]'}">${escapeHtml(c.formatBadge)}</span>
-${active ? '<i class="fa-solid fa-check text-lime-400 text-xs"></i>' : '<i class="fa-solid fa-chevron-right text-[#94a3b8] text-[10px]"></i>'}
-</div>
+${active ? '<i class="fa-solid fa-circle-check text-lime-400 text-sm shrink-0"></i>' : '<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>'}
 </button>
 `;
 }).join('')}
@@ -2774,16 +2714,25 @@ function closeCoursePicker() {
 const modal = document.getElementById('course-picker-modal');
 if (modal) modal.classList.add('hidden');
 }
-function selectCourseFromPicker(courseId) {
-closeCoursePicker();
-selectCourse(courseId);
-}
 function selectCourse(courseId) {
+const course = COURSES_DATA.find(c => c.id === courseId);
+if (!course) return;
 state.selectedCourseId = courseId;
 state.allCaddyHolesExpanded = false;
+if (state.scoreTeeFilter !== 'ALL') {
+const hasTee = course.scoreHeaders.slice(3).some(h => h.toUpperCase().startsWith(state.scoreTeeFilter));
+if (!hasTee) {
+state.scoreTeeFilter = 'ALL';
+savePref(STORAGE_KEYS.teeFilter, 'ALL');
+}
+}
 savePref(STORAGE_KEYS.courseId, courseId);
+closeCoursePicker();
+if (state.currentTab === 'parcours') {
 renderView('parcours');
 scrollToTop();
+}
+showToast(`Parcours : ${course.shortName}`);
 }
 function setCourseDetailTab(tab) {
 state.courseDetailTab = tab;
@@ -2800,95 +2749,74 @@ function toggleAllCaddyHoles() {
 state.allCaddyHolesExpanded = !state.allCaddyHolesExpanded;
 renderView('parcours');
 }
-function renderCourseSelectorHeader(course) {
-return `
-<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
-<div class="flex items-center justify-between gap-2">
-<div class="min-w-0">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(course.region)}</div>
-<h2 class="text-base font-extrabold text-[#0f1f2e] leading-tight truncate">${escapeHtml(course.shortName)}</h2>
-<p class="text-[11px] text-[#64748b] truncate">${escapeHtml(course.name)}</p>
-</div>
-<button onclick="openCoursePicker()"
-class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0f1f2e] hover:bg-[#172c40] text-lime-300 border border-lime-400/35 text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 active:scale-95 transition-all shadow-sm">
-<i class="fa-solid fa-repeat text-[10px]"></i>
-<span>Changer</span>
-</button>
-</div>
-<div class="flex items-center justify-between gap-2 pt-2 border-t border-[#e8edf2]">
-<span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]">${escapeHtml(course.formatBadge)}</span>
-<span class="text-[10.5px] font-semibold text-[#64748b] truncate">${escapeHtml(course.summaryLine)}</span>
-</div>
-</div>
-`;
-}
-function renderCourseSubTabs(activeTab) {
-const tabs = [
-{ id: 'infos', label: 'Infos', icon: 'fa-circle-info' },
-{ id: 'strategie', label: 'Stratégie', icon: 'fa-chess' },
-{ id: 'score', label: 'Score', icon: 'fa-table-list' },
-{ id: 'caddy', label: 'Caddy', icon: 'fa-flag' }
-];
-return `
-<div class="grid grid-cols-4 gap-1 bg-[#e8edf2] p-1 rounded-2xl border border-[#dde4ea]">
-${tabs.map(t => {
-const active = activeTab === t.id;
-return `
-<button onclick="setCourseDetailTab('${t.id}')"
-class="min-h-[38px] rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1 transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#172c40] hover:bg-white/60'}">
-<i class="fa-solid ${t.icon} text-[10px]"></i>
-<span>${t.label}</span>
-</button>
-`;
-}).join('')}
-</div>
-`;
+function getTeeBadgeClass(header) {
+const h = header.toLowerCase();
+if (h.includes('blanc')) return 'bg-slate-100 text-slate-900 border-slate-300';
+if (h.includes('jaune')) return 'bg-amber-100 text-amber-900 border-amber-300';
+if (h.includes('bleu')) return 'bg-sky-100 text-sky-900 border-sky-300';
+if (h.includes('rouge')) return 'bg-rose-100 text-rose-900 border-rose-300';
+if (h.includes('violet')) return 'bg-purple-100 text-purple-900 border-purple-300';
+if (h.includes('orange')) return 'bg-orange-100 text-orange-900 border-orange-300';
+return 'bg-[#f4f6f8] text-[#1e3a5f] border-[#dde4ea]';
 }
 function getParcoursHTML() {
 const course = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
-const subTab = state.courseDetailTab;
-let bodyHTML = '';
-if (subTab === 'infos') {
-bodyHTML = `
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
-<div>
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(course.region)}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${escapeHtml(course.name)}</h3>
-<p class="text-xs text-[#64748b] mt-0.5">${escapeHtml(course.location)}</p>
+const activeTab = state.courseDetailTab;
+const tabDefs = [
+{ id: 'infos', label: 'Infos', icon: 'fa-circle-info' },
+{ id: 'strategie', label: 'Stratégie', icon: 'fa-chess-knight' },
+{ id: 'score', label: 'Scorecard', icon: 'fa-table-cells' },
+{ id: 'caddy', label: 'Caddy', icon: 'fa-flag' }
+];
+let contentHTML = '';
+if (activeTab === 'infos') {
+contentHTML = `
+<div class="space-y-3">
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5 text-xs">
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-location-dot text-lime-700 mt-0.5 shrink-0"></i>
+<div><span class="font-bold text-[#0f1f2e]">Localisation :</span> <span class="text-[#172c40]">${escapeHtml(course.location)}</span></div>
 </div>
-<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(course.formatBadge)}</span>
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-compass-drafting text-lime-700 mt-0.5 shrink-0"></i>
+<div><span class="font-bold text-[#0f1f2e]">Architecte / Profil :</span> <span class="text-[#172c40]">${escapeHtml(course.architect)}</span></div>
 </div>
-<div class="grid grid-cols-1 gap-1.5 text-xs text-[#172c40]">
-${course.architect ? `<div><span class="font-bold text-[#0f1f2e]">Architecte / Domaine :</span> ${escapeHtml(course.architect)}</div>` : ''}
-${course.contact ? `<div><span class="font-bold text-[#0f1f2e]">Contact :</span> ${escapeHtml(course.contact)}</div>` : ''}
-${course.access ? `<div><span class="font-bold text-[#0f1f2e]">Accès & Infos :</span> ${escapeHtml(course.access)}</div>` : ''}
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-phone text-lime-700 mt-0.5 shrink-0"></i>
+<div><span class="font-bold text-[#0f1f2e]">Contact :</span> <span class="text-[#172c40]">${escapeHtml(course.contact)}</span></div>
 </div>
-${course.facilities && course.facilities.length ? `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] space-y-1">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">Infrastructures & Services</div>
+${course.access ? `
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-clock text-lime-700 mt-0.5 shrink-0"></i>
+<div><span class="font-bold text-[#0f1f2e]">Accès & infos :</span> <span class="text-[#172c40]">${escapeHtml(course.access)}</span></div>
+</div>
+` : ''}
+</div>
+${course.facilities.length > 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">Infrastructures & services</h3>
 ${course.facilities.map(f => `<p class="text-xs text-[#172c40] leading-relaxed">• ${escapeHtml(f)}</p>`).join('')}
 </div>
 ` : ''}
-${course.localRules && course.localRules.length ? `
-<div class="rounded-2xl bg-[#f7fee7] p-3 border border-[#d9f99d] space-y-1">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#3f6212]">Règles locales propres au parcours</div>
-${course.localRules.map(r => `<p class="text-xs text-[#0f1f2e] leading-relaxed">• ${escapeHtml(r)}</p>`).join('')}
+${course.localRules.length > 0 ? `
+<div class="bg-[#fffbeb] rounded-3xl p-4 border border-amber-200 space-y-1.5">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Règles locales & repères</h3>
+${course.localRules.map(r => `<p class="text-xs text-amber-950 leading-relaxed">• ${escapeHtml(r)}</p>`).join('')}
 </div>
 ` : ''}
-<div class="space-y-1.5">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Évaluation / SSS & Slope</div>
-<div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">Étalonnages (SSS / Slope)</h3>
+<div class="overflow-x-auto rounded-xl border border-[#dde4ea]">
 <table class="w-full text-[11px] text-left border-collapse">
-<thead class="bg-[#0f1f2e] text-lime-200">
-<tr>
-${course.ratingsHeaders.map(h => `<th class="px-2.5 py-2 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+<thead>
+<tr class="bg-[#0f1f2e] text-white">
+${course.ratingsHeaders.map(h => `<th class="py-2 px-2.5 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
 </tr>
 </thead>
-<tbody class="divide-y divide-[#e8edf2] bg-white">
+<tbody class="divide-y divide-[#e8edf2]">
 ${course.ratingsRows.map(row => `
-<tr>
-${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0 ? 'font-bold text-[#0f1f2e]' : 'text-[#172c40]'}">${escapeHtml(cell)}</td>`).join('')}
+<tr class="odd:bg-white even:bg-[#f4f6f8]">
+${row.map((cell, idx) => `<td class="py-2 px-2.5 whitespace-nowrap ${idx === 0 ? 'font-bold text-[#0f1f2e]' : 'text-[#172c40]'}">${escapeHtml(cell)}</td>`).join('')}
 </tr>
 `).join('')}
 </tbody>
@@ -2897,72 +2825,68 @@ ${row.map((cell, idx) => `<td class="px-2.5 py-1.5 whitespace-nowrap ${idx === 0
 </div>
 </div>
 `;
-} else if (subTab === 'strategie') {
-bodyHTML = `
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
-<div class="text-xs font-extrabold text-[#0f1f2e] flex items-center gap-1.5">
-<i class="fa-solid fa-chess text-lime-600"></i> Clés stratégiques — ${escapeHtml(course.shortName)}
-</div>
-<div class="space-y-2">
-${course.strategies.map((s, idx) => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] flex items-start gap-2.5">
-<span class="w-5 h-5 rounded-full bg-[#0f1f2e] text-lime-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+} else if (activeTab === 'strategie') {
+contentHTML = `
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">Lecture tactique du parcours</h3>
+${course.strategies.map((s, i) => `
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#0f1f2e] text-lime-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
 <p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(s)}</p>
 </div>
 `).join('')}
 </div>
-</div>
 `;
-} else if (subTab === 'score') {
-const teeCandidates = ['Blanc', 'Blanc (Noir)', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange', 'Orange*'];
-const availableTees = teeCandidates.filter(t => course.scoreHeaders.includes(t));
-const activeTee = state.scoreTeeFilter;
-let visibleColIndices = course.scoreHeaders.map((_, i) => i);
-if (activeTee !== 'ALL' && course.scoreHeaders.includes(activeTee)) {
-const keepSet = new Set([0, 1, 2]);
-if (course.scoreHeaders.includes('Hcp A')) keepSet.add(course.scoreHeaders.indexOf('Hcp A'));
-if (course.scoreHeaders.includes('Hcp R')) keepSet.add(course.scoreHeaders.indexOf('Hcp R'));
-if (course.scoreHeaders.includes('Hcp Card')) keepSet.add(course.scoreHeaders.indexOf('Hcp Card'));
-if (course.scoreHeaders.includes('Hcp Carnet')) keepSet.add(course.scoreHeaders.indexOf('Hcp Carnet'));
-keepSet.add(course.scoreHeaders.indexOf(activeTee));
-if (course.scoreHeaders.includes('Temps')) keepSet.add(course.scoreHeaders.indexOf('Temps'));
-if (course.scoreHeaders.includes('Green')) keepSet.add(course.scoreHeaders.indexOf('Green'));
-visibleColIndices = Array.from(keepSet).sort((a, b) => a - b);
-}
-bodyHTML = `
+} else if (activeTab === 'score') {
+const teeOptions = ['ALL', 'BLANC', 'JAUNE', 'BLEU', 'ROUGE'];
+const allHeaders = course.scoreHeaders;
+const visibleIndices = allHeaders.map((h, i) => {
+if (i < 3) return i;
+const up = h.toUpperCase();
+if (up.includes('TEMPS') || up.includes('GREEN')) return i;
+if (state.scoreTeeFilter === 'ALL') return i;
+if (up.startsWith(state.scoreTeeFilter)) return i;
+return -1;
+}).filter(i => i !== -1);
+const filteredHeaders = visibleIndices.map(i => allHeaders[i]);
+contentHTML = `
 <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-center justify-between gap-2 flex-wrap">
-<div>
-<div class="text-xs font-extrabold text-[#0f1f2e]">Carte de score — ${escapeHtml(course.shortName)}</div>
-<div class="text-[11px] text-[#64748b]">${escapeHtml(course.summaryLine)}</div>
+<div class="space-y-1">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">Carte de score officielle</h3>
+<p class="text-[11px] text-[#64748b] leading-snug">${escapeHtml(course.summaryLine)}</p>
 </div>
-</div>
-<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-<button onclick="setScoreTeeFilter('ALL')"
-class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border ${activeTee === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-Tous repères
-</button>
-${availableTees.map(t => `
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${teeOptions.map(t => {
+const active = state.scoreTeeFilter === t;
+const label = t === 'ALL' ? 'Tous repères' : t.charAt(0) + t.slice(1).toLowerCase();
+return `
 <button onclick="setScoreTeeFilter('${t}')"
-class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border ${activeTee === t ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-${escapeHtml(t)}
+class="px-2.5 py-1 rounded-full text-[10.5px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
+${label}
 </button>
-`).join('')}
+`;
+}).join('')}
 </div>
-<div class="overflow-x-auto rounded-2xl border border-[#dde4ea]">
+<div class="overflow-x-auto rounded-xl border border-[#dde4ea]">
 <table class="w-full text-[11px] text-left border-collapse">
-<thead class="bg-[#0f1f2e] text-lime-200">
-<tr>
-${visibleColIndices.map(i => `<th class="px-2 py-2 font-bold whitespace-nowrap">${escapeHtml(course.scoreHeaders[i])}</th>`).join('')}
+<thead>
+<tr class="bg-[#0f1f2e] text-white">
+${filteredHeaders.map(h => `<th class="py-2 px-2 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
 </tr>
 </thead>
-<tbody class="divide-y divide-[#e8edf2] bg-white">
+<tbody class="divide-y divide-[#e8edf2]">
 ${course.scoreRows.map(row => {
 const first = String(row[0] || '');
 const isSummary = first.startsWith('Aller') || first.startsWith('Retour') || first.startsWith('TOTAL');
+const rowCls = first.startsWith('TOTAL') ? 'bg-lime-100 font-extrabold text-[#0f1f2e]' : (isSummary ? 'bg-[#e2e8f0] font-bold text-[#0f1f2e]' : 'odd:bg-white even:bg-[#f4f6f8]');
 return `
-<tr class="${isSummary ? 'bg-[#f7fee7] font-extrabold text-[#0f1f2e]' : ''}">
-${visibleColIndices.map(i => `<td class="px-2 py-1.5 whitespace-nowrap">${escapeHtml(row[i] ?? '')}</td>`).join('')}
+<tr class="${rowCls}">
+${visibleIndices.map((colIdx, pos) => {
+const val = row[colIdx] || '—';
+const hName = allHeaders[colIdx] || '';
+const teeBadge = (pos > 0 && !isSummary && state.scoreTeeFilter === 'ALL') ? getTeeBadgeClass(hName) : '';
+return `<td class="py-1.5 px-2 whitespace-nowrap ${teeBadge ? 'font-semibold' : ''}"><span class="${teeBadge ? `inline-block px-1.5 py-0.5 rounded border text-[10px] ${teeBadge}` : ''}">${escapeHtml(val)}</span></td>`;
+}).join('')}
 </tr>
 `;
 }).join('')}
@@ -2972,31 +2896,33 @@ ${visibleColIndices.map(i => `<td class="px-2 py-1.5 whitespace-nowrap">${escape
 </div>
 `;
 } else {
-const expandLabel = state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier';
-bodyHTML = `
-<div class="space-y-2">
-<div class="flex items-center justify-between px-1">
-<div class="text-xs font-extrabold text-[#0f1f2e]">Conseils trou par trou (${course.holes.length} trous)</div>
+const openAttr = state.allCaddyHolesExpanded ? 'open' : '';
+contentHTML = `
+<div class="space-y-2.5">
+<div class="flex items-center justify-between px-0.5">
+<span class="text-[11px] font-bold text-[#64748b]">${course.holes.length} trous détaillés</span>
 <button onclick="toggleAllCaddyHoles()"
-class="min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5f] hover:text-lime-300 text-[11px] font-bold transition-colors">
-${expandLabel}
+class="text-[11px] font-extrabold text-lime-700 hover:underline">
+${state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier'}
 </button>
 </div>
 ${course.holes.map(h => `
-<details ${state.allCaddyHolesExpanded ? 'open' : ''} class="group bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[48px] px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50 transition-colors">
-<div class="flex items-center gap-2 min-w-0">
-<span class="px-2 py-0.5 rounded-md bg-[#0f1f2e] text-lime-300 text-[10px] font-extrabold shrink-0">${escapeHtml(h.hole)}</span>
-<span class="text-xs font-bold text-[#0f1f2e] truncate">Par ${h.par} • Hcp ${escapeHtml(h.hcp)}</span>
+<details ${openAttr} class="bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden group">
+<summary class="px-3.5 py-3 cursor-pointer flex items-center justify-between gap-2 list-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="px-2 py-0.5 rounded-lg bg-[#0f1f2e] text-lime-300 text-[10.5px] font-extrabold shrink-0">${escapeHtml(h.hole)}</span>
+<div class="min-w-0">
+<div class="text-xs font-bold text-[#0f1f2e] truncate">Par ${h.par} • Hcp ${escapeHtml(h.hcp)}</div>
+<div class="text-[10.5px] text-[#64748b] truncate sm:hidden">${escapeHtml(h.dist)}</div>
+</div>
 </div>
 <div class="flex items-center gap-2 shrink-0">
 <span class="text-[10.5px] font-semibold text-[#64748b] hidden sm:inline">${escapeHtml(h.dist)}</span>
-<i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
+<i class="fa-solid fa-chevron-down text-[10px] text-[#64748b] transition-transform group-open:rotate-180"></i>
 </div>
 </summary>
-<div class="px-3.5 pb-3 pt-2 border-t border-[#e8edf2] bg-[#f7fee7]/40 space-y-1">
-<div class="text-[10.5px] font-semibold text-[#64748b]">${escapeHtml(h.dist)}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(h.note)}</p>
+<div class="px-3.5 pb-3.5 pt-1 text-xs text-[#172c40] leading-relaxed border-t border-[#f4f6f8]">
+${escapeHtml(h.note)}
 </div>
 </details>
 `).join('')}
@@ -3004,32 +2930,48 @@ ${course.holes.map(h => `
 `;
 }
 return `
-<div class="view-fade space-y-3">
-${renderCourseSelectorHeader(course)}
-${renderCourseSubTabs(subTab)}
-${bodyHTML}
+<div class="view-fade space-y-3.5">
+<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(course.region)}</div>
+<h2 class="text-sm font-extrabold text-[#0f1f2e] leading-snug truncate">${escapeHtml(course.name)}</h2>
+<div class="text-[11px] font-semibold text-[#64748b] mt-0.5">${escapeHtml(course.formatBadge)}</div>
+</div>
+<button onclick="openCoursePicker()"
+class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0f1f2e] hover:bg-[#1e3a5f] text-lime-300 text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 transition-all active:scale-95 shadow-sm">
+<i class="fa-solid fa-list-ul text-[10px]"></i>
+<span>Changer</span>
+</button>
+</div>
+<div class="grid grid-cols-4 gap-1 bg-[#e8edf2] p-1 rounded-2xl border border-[#dde4ea]">
+${tabDefs.map(t => {
+const active = activeTab === t.id;
+return `
+<button onclick="setCourseDetailTab('${t.id}')"
+class="py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all ${active ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#475569] hover:text-[#0f1f2e]'}">
+<i class="fa-solid ${t.icon} text-[10px]"></i>
+<span>${t.label}</span>
+</button>
+`;
+}).join('')}
+</div>
+${contentHTML}
 </div>
 `;
 }
 
 // =========================================================================
-// 10. VUE RÈGLES & LEXIQUE (AUTONOME)
+// 10. VUE RÈGLES (MENU 3 RUBRIQUES + SITUATIONS RÉELLES + RÈGLES + LEXIQUE)
 // =========================================================================
-function openRulesSection() {
-state.rulesSubView = 'regles';
-state.rulesStep = 'chapter-list';
+function setRulesSubView(view) {
+state.rulesSubView = view;
+state.rulesStep = 'detail';
 state.selectedRuleChapterId = null;
-renderView('rules');
-scrollToTop();
-}
-function openLexiqueSection() {
-state.rulesSubView = 'lexique';
-state.rulesStep = 'lexique-list';
 state.selectedLexiqueCategoryId = null;
 renderView('rules');
 scrollToTop();
 }
-function backToRulesMenu() {
+function openRulesMenu() {
 state.rulesStep = 'menu';
 state.selectedRuleChapterId = null;
 state.selectedLexiqueCategoryId = null;
@@ -3037,86 +2979,167 @@ renderView('rules');
 scrollToTop();
 }
 function selectRuleChapter(chapterId) {
-state.rulesSubView = 'regles';
 state.selectedRuleChapterId = chapterId;
 state.rulesStep = 'chapter-detail';
 renderView('rules');
 scrollToTop();
 }
 function selectLexiqueCategory(catId) {
-state.rulesSubView = 'lexique';
 state.selectedLexiqueCategoryId = catId;
 state.rulesStep = 'lexique-detail';
 renderView('rules');
 scrollToTop();
 }
-function handleRulesSearchInput(value) {
-state.rulesSearchQuery = value || '';
+function toggleAllRuleChapters() {
+state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
 renderView('rules');
-const input = document.getElementById('rules-search-input');
-if (input) {
-input.focus();
-const len = input.value.length;
-try { input.setSelectionRange(len, len); } catch (e) {}
+}
+function toggleAllLexiqueCategories() {
+state.allLexiqueExpanded = !state.allLexiqueExpanded;
+renderView('rules');
+}
+function setLexiqueCategoryFilter(catId) {
+state.lexiqueCategoryFilter = catId;
+const container = document.getElementById('lexique-results');
+if (container) {
+container.innerHTML = renderLexiqueResultsHTML();
+} else {
+renderView('rules');
+}
+}
+function handleRulesSearchInput(val) {
+state.rulesSearchQuery = val;
+const container = document.getElementById('rules-results');
+if (container) {
+container.innerHTML = renderRulesResultsHTML();
+} else {
+renderView('rules');
 }
 }
 function clearRulesSearch() {
 state.rulesSearchQuery = '';
 renderView('rules');
 }
-function toggleAllRuleChapters() {
-state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
+function handleLexiqueSearchInput(val) {
+state.lexiqueSearchQuery = val;
+const container = document.getElementById('lexique-results');
+if (container) {
+container.innerHTML = renderLexiqueResultsHTML();
+} else {
 renderView('rules');
-}
-function handleLexiqueSearchInput(value) {
-state.lexiqueSearchQuery = value || '';
-renderView('rules');
-const input = document.getElementById('lexique-search-input');
-if (input) {
-input.focus();
-const len = input.value.length;
-try { input.setSelectionRange(len, len); } catch (e) {}
 }
 }
 function clearLexiqueSearch() {
 state.lexiqueSearchQuery = '';
+state.lexiqueCategoryFilter = 'ALL';
 renderView('rules');
 }
-function setLexiqueCategoryFilter(catId) {
-state.lexiqueCategoryFilter = catId;
-renderView('rules');
+function renderRulesResultsHTML() {
+const q = normalizeText(state.rulesSearchQuery).trim();
+if (q) {
+const matches = [];
+RULES_CHAPTERS.forEach(ch => {
+ch.entries.forEach(entry => {
+const hay = normalizeText(`${ch.title} ${entry.topic} ${entry.keywords} ${entry.text}`);
+if (hay.includes(q)) {
+matches.push({ chapter: ch, entry });
 }
-function toggleAllLexique() {
-state.allLexiqueExpanded = !state.allLexiqueExpanded;
-renderView('rules');
-}
-function renderRuleChapterSwitcherHTML(activeChapterId) {
+});
+});
+if (matches.length === 0) {
 return `
-<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-${RULES_CHAPTERS.map(ch => {
-const active = ch.id === activeChapterId;
-return `
-<button onclick="selectRuleChapter('${ch.id}')"
-class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
-Ch. ${ch.number} • ${escapeHtml(ch.title.split(',')[0])}
-</button>
-`;
-}).join('')}
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] space-y-1.5">
+<i class="fa-solid fa-magnifying-glass text-[#94a3b8] text-lg"></i>
+<p class="text-xs font-bold text-[#0f1f2e]">Aucune règle trouvée pour « ${escapeHtml(state.rulesSearchQuery)} »</p>
+<p class="text-[11px] text-[#64748b]">Essayez : drop, bunker, provisoire, 40 secondes, WH S, 14 clubs</p>
 </div>
 `;
 }
-function renderLexiqueCategorySwitcherHTML(activeCatId) {
 return `
-<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-${LEXIQUE_CATEGORIES.map(cat => {
-const active = cat.id === activeCatId;
-return `
-<button onclick="selectLexiqueCategory('${cat.id}')"
-class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
-${cat.number}. ${escapeHtml(cat.shortLabel)}
-</button>
+<div class="space-y-2.5">
+<div class="text-[11px] font-bold text-[#64748b] px-1">${matches.length} résultat(s)</div>
+${matches.map(m => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 border border-[#dde4ea] shadow-sm space-y-1">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Ch. ${escapeHtml(m.chapter.number)} • ${escapeHtml(m.chapter.title)}</div>
+<div class="text-xs font-bold text-[#0f1f2e]">${escapeHtml(m.entry.topic)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(m.entry.text)}</p>
+</div>
+`).join('')}
+</div>
 `;
-}).join('')}
+}
+return `
+<div class="grid grid-cols-1 gap-2.5">
+${RULES_CHAPTERS.map(ch => `
+<button onclick="selectRuleChapter('${ch.id}')"
+class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(ch.number)}</span>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e] leading-tight">${escapeHtml(ch.title)}</div>
+<div class="text-[11px] text-[#64748b] truncate">${escapeHtml(ch.subtitle)}</div>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`).join('')}
+</div>
+`;
+}
+function renderLexiqueResultsHTML() {
+const q = normalizeText(state.lexiqueSearchQuery).trim();
+const catFilter = state.lexiqueCategoryFilter;
+if (q) {
+const matches = [];
+LEXIQUE_CATEGORIES.forEach(cat => {
+if (catFilter !== 'ALL' && cat.id !== catFilter) return;
+cat.entries.forEach(entry => {
+const hay = normalizeText(`${cat.title} ${entry.term} ${entry.def}`);
+if (hay.includes(q)) {
+matches.push({ cat, entry });
+}
+});
+});
+if (matches.length === 0) {
+return `
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] space-y-1.5">
+<i class="fa-solid fa-magnifying-glass text-[#94a3b8] text-lg"></i>
+<p class="text-xs font-bold text-[#0f1f2e]">Aucun terme trouvé pour « ${escapeHtml(state.lexiqueSearchQuery)} »</p>
+<p class="text-[11px] text-[#64748b]">Essayez : draw, bounce, gimme, slope, fairway, eagle</p>
+</div>
+`;
+}
+return `
+<div class="space-y-2.5">
+<div class="text-[11px] font-bold text-[#64748b] px-1">${matches.length} terme(s) trouvé(s)</div>
+${matches.map(m => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 border border-[#dde4ea] shadow-sm space-y-1">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(m.cat.number)}. ${escapeHtml(m.cat.title)}</div>
+<div class="text-xs font-bold text-[#0f1f2e]">${escapeHtml(m.entry.term)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(m.entry.def)}</p>
+</div>
+`).join('')}
+</div>
+`;
+}
+const catsToShow = catFilter === 'ALL'
+? LEXIQUE_CATEGORIES
+: LEXIQUE_CATEGORIES.filter(c => c.id === catFilter);
+return `
+<div class="grid grid-cols-1 gap-2.5">
+${catsToShow.map(cat => `
+<button onclick="selectLexiqueCategory('${cat.id}')"
+class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(cat.number)}</span>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e] leading-tight">${escapeHtml(cat.title)}</div>
+<div class="text-[11px] text-[#64748b]">${cat.entries.length} termes</div>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`).join('')}
 </div>
 `;
 }
@@ -3126,31 +3149,44 @@ return `
 <div class="view-fade space-y-3.5">
 <div>
 <h2 class="text-lg font-bold text-[#0f1f2e]">Règles & Lexique 📖</h2>
-<p class="text-xs text-[#64748b]">Choisissez une section dédiée</p>
+<p class="text-xs text-[#64748b]">Choisissez une rubrique selon votre besoin sur le parcours</p>
 </div>
 <div class="space-y-2.5">
-<button onclick="openRulesSection()"
-class="w-full min-h-[68px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<button onclick="setRulesSubView('situations')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
 <div class="flex items-center gap-3.5">
 <div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
-⚖️
+⚡
 </div>
 <div>
-<div class="text-sm font-bold text-[#0f1f2e]">Règles & Étiquette</div>
-<p class="text-xs text-[#64748b] mt-0.5">6 réflexes terrain • 6 chapitres officiels • Recherche</p>
+<div class="text-sm font-bold text-[#0f1f2e]">Situations réelles</div>
+<p class="text-xs text-[#64748b] mt-0.5">Balle injouable, eau fortuite, zones jaune/rouge, provisoire</p>
 </div>
 </div>
 <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
 </button>
-<button onclick="openLexiqueSection()"
-class="w-full min-h-[68px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<button onclick="setRulesSubView('regles')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
 <div class="flex items-center gap-3.5">
 <div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
-📚
+📘
 </div>
 <div>
-<div class="text-sm font-bold text-[#0f1f2e]">Lexique Golf</div>
-<p class="text-xs text-[#64748b] mt-0.5">7 catégories • Parcours, scores, matériel, coups & règles</p>
+<div class="text-sm font-bold text-[#0f1f2e]">Règles officielles</div>
+<p class="text-xs text-[#64748b] mt-0.5">6 chapitres R&A / USGA, drops, pénalités & WHS</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+<button onclick="setRulesSubView('lexique')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+🗂️
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">Lexique golf</div>
+<p class="text-xs text-[#64748b] mt-0.5">7 catégories, définitions & jargon du parcours</p>
 </div>
 </div>
 <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
@@ -3163,21 +3199,19 @@ if (state.rulesStep === 'chapter-detail') {
 const ch = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || RULES_CHAPTERS[0];
 return `
 <div class="view-fade space-y-3.5">
-${renderBackButtonHTML('Règles & Étiquette', 'openRulesSection()')}
-${renderRuleChapterSwitcherHTML(ch.id)}
+${renderBackButtonHTML('Règles officielles', "setRulesSubView('regles')")}
 <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
+<div class="flex items-center gap-2.5 pb-2.5 border-b border-[#e8edf2]">
+<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(ch.number)}</span>
 <div>
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Chapitre ${ch.number}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${escapeHtml(ch.title)}</h3>
-<p class="text-xs text-[#64748b] mt-0.5">${escapeHtml(ch.subtitle)}</p>
+<h3 class="text-sm font-extrabold text-[#0f1f2e] leading-snug">${escapeHtml(ch.title)}</h3>
+<p class="text-[11px] text-[#64748b]">${escapeHtml(ch.subtitle)}</p>
 </div>
-<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${ch.entries.length} points</span>
 </div>
 <div class="space-y-2.5">
 ${ch.entries.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] space-y-1">
-<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(e.topic)}</div>
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+<div class="text-xs font-bold text-[#0f1f2e]">${escapeHtml(e.topic)}</div>
 <p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
 </div>
 `).join('')}
@@ -3190,20 +3224,19 @@ if (state.rulesStep === 'lexique-detail') {
 const cat = LEXIQUE_CATEGORIES.find(c => c.id === state.selectedLexiqueCategoryId) || LEXIQUE_CATEGORIES[0];
 return `
 <div class="view-fade space-y-3.5">
-${renderBackButtonHTML('Lexique Golf', 'openLexiqueSection()')}
-${renderLexiqueCategorySwitcherHTML(cat.id)}
+${renderBackButtonHTML('Lexique golf', "setRulesSubView('lexique')")}
 <div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
-<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
+<div class="flex items-center gap-2.5 pb-2.5 border-b border-[#e8edf2]">
+<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(cat.number)}</span>
 <div>
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Catégorie ${cat.number}</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${escapeHtml(cat.title)}</h3>
+<h3 class="text-sm font-extrabold text-[#0f1f2e] leading-snug">${escapeHtml(cat.title)}</h3>
+<p class="text-[11px] text-[#64748b]">${cat.entries.length} termes</p>
 </div>
-<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${cat.entries.length} termes</span>
 </div>
 <div class="space-y-2">
 ${cat.entries.map(e => `
-<div class="rounded-2xl bg-[#f4f6f8] p-3 border border-[#dde4ea] space-y-1">
-<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(e.term)}</div>
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-1">
+<div class="text-xs font-bold text-[#0f1f2e]">${escapeHtml(e.term)}</div>
 <p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.def)}</p>
 </div>
 `).join('')}
@@ -3212,209 +3245,84 @@ ${cat.entries.map(e => `
 </div>
 `;
 }
-if (state.rulesSubView === 'regles') {
-const q = (state.rulesSearchQuery || '').trim().toLowerCase();
-const isSearching = q.length > 0;
-let searchResults = [];
-if (isSearching) {
-RULES_CHAPTERS.forEach(ch => {
-ch.entries.forEach(entry => {
-const hay = `${ch.title} ${entry.topic} ${entry.keywords} ${entry.text}`.toLowerCase();
-if (hay.includes(q)) {
-searchResults.push({ chapter: ch, entry });
-}
-});
-});
-}
+const sub = state.rulesSubView;
+if (sub === 'situations') {
 return `
 <div class="view-fade space-y-3.5">
-${renderBackButtonHTML('Règles & Lexique', 'backToRulesMenu()')}
-<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
-<div class="relative">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-<input id="rules-search-input" type="search" value="${escapeHtml(state.rulesSearchQuery)}"
-oninput="handleRulesSearchInput(this.value)"
-placeholder="Rechercher une règle (ex. drop, 14 clubs, orage, bunker)..."
-class="w-full min-h-[42px] pl-9 pr-9 py-2 rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-[#0f1f2e]" />
-${isSearching ? `
-<button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
-class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#e2e8f0] text-[#0f1f2e] flex items-center justify-center text-[10px]">
-<i class="fa-solid fa-xmark"></i>
-</button>
-` : ''}
+${renderBackButtonHTML('Règles & Lexique', 'openRulesMenu()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">⚡ Situations réelles</h2>
+<p class="text-xs text-[#64748b]">Réflexes immédiats sur le parcours</p>
 </div>
-</div>
-${isSearching ? `
-<div class="space-y-2">
-<div class="text-[11px] font-bold text-[#64748b] px-1">
-${searchResults.length} résultat${searchResults.length > 1 ? 's' : ''} pour « ${escapeHtml(state.rulesSearchQuery)} »
-</div>
-${searchResults.length === 0 ? `
-<div class="bg-[#ffffff] rounded-2xl p-4 text-center text-xs text-[#64748b] border border-[#dde4ea]">
-Aucune règle trouvée pour ce mot-clé.
-</div>
-` : searchResults.map(r => `
-<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-1">
+<div class="space-y-2.5">
+${REAL_SITUATION_RULES.map(sit => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 border border-[#dde4ea] shadow-sm space-y-1.5">
 <div class="flex items-center justify-between gap-2">
-<span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Ch. ${r.chapter.number} • ${escapeHtml(r.chapter.title)}</span>
+<h3 class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(sit.title)}</h3>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(sit.badge)}</span>
 </div>
-<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(r.entry.topic)}</div>
-<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(r.entry.text)}</p>
-</div>
-`).join('')}
-</div>
-` : `
-<div class="space-y-2">
-<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b] px-1">
-<i class="fa-solid fa-bolt mr-1 text-lime-600"></i> Réflexes rapides sur le terrain
-</div>
-<div class="grid grid-cols-1 gap-2">
-${REAL_SITUATION_RULES.map(s => `
-<details class="group bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[48px] px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 hover:bg-lime-50/50 transition-colors">
-<span class="text-xs font-extrabold text-[#0f1f2e] leading-snug">${escapeHtml(s.title)}</span>
-<div class="flex items-center gap-2 shrink-0">
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300">${escapeHtml(s.badge)}</span>
-<i class="fa-solid fa-chevron-down text-xs text-[#64748b] transition-transform duration-200 group-open:rotate-180"></i>
-</div>
-</summary>
-<div class="px-3.5 pb-3 pt-2 border-t border-[#e8edf2] bg-[#f7fee7]/40">
-<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(s.summary)}</p>
-</div>
-</details>
-`).join('')}
-</div>
-</div>
-<div class="space-y-2">
-<div class="flex items-center justify-between px-1">
-<div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">Chapitres officiels (6)</div>
-<button onclick="toggleAllRuleChapters()"
-class="min-h-[30px] px-2.5 py-1 rounded-lg bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5f] hover:text-lime-300 text-[10.5px] font-bold transition-colors">
-${state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier'}
-</button>
-</div>
-<div class="grid grid-cols-1 gap-2">
-${RULES_CHAPTERS.map(ch => `
-<div class="bg-[#ffffff] rounded-2xl shadow-sm border border-[#dde4ea] overflow-hidden">
-<button onclick="selectRuleChapter('${ch.id}')"
-class="w-full min-h-[54px] px-3.5 py-3 text-left flex items-center justify-between gap-2.5 hover:bg-lime-50/60 transition-colors">
-<div class="flex items-center gap-3 min-w-0">
-<span class="w-7 h-7 rounded-xl bg-[#0f1f2e] text-lime-300 text-xs font-extrabold flex items-center justify-center shrink-0">${ch.number}</span>
-<div class="min-w-0">
-<div class="text-xs font-extrabold text-[#0f1f2e] leading-tight truncate">${escapeHtml(ch.title)}</div>
-<div class="text-[10.5px] text-[#64748b] truncate mt-0.5">${escapeHtml(ch.subtitle)}</div>
-</div>
-</div>
-<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
-</button>
-${state.allRuleChaptersExpanded ? `
-<div class="px-3.5 pb-3 pt-2 border-t border-[#e8edf2] bg-[#f4f6f8]/60 space-y-2">
-${ch.entries.map(e => `
-<div class="rounded-xl bg-white p-2.5 border border-[#dde4ea]">
-<div class="text-[11px] font-extrabold text-[#0f1f2e]">${escapeHtml(e.topic)}</div>
-<p class="text-[11px] text-[#172c40] leading-relaxed mt-0.5">${escapeHtml(e.text)}</p>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(sit.summary)}</p>
 </div>
 `).join('')}
 </div>
-` : ''}
-</div>
-`).join('')}
-</div>
-</div>
-`}
 </div>
 `;
 }
-const q = (state.lexiqueSearchQuery || '').trim().toLowerCase();
-const activeCatFilter = state.lexiqueCategoryFilter;
-const totalTerms = LEXIQUE_CATEGORIES.reduce((acc, c) => acc + c.entries.length, 0);
-const filteredCategories = LEXIQUE_CATEGORIES
-.filter(c => activeCatFilter === 'ALL' || c.id === activeCatFilter)
-.map(c => ({
-...c,
-entries: c.entries.filter(e => !q || e.term.toLowerCase().includes(q) || e.def.toLowerCase().includes(q))
-}))
-.filter(c => c.entries.length > 0);
-const matchCount = filteredCategories.reduce((acc, c) => acc + c.entries.length, 0);
+if (sub === 'regles') {
 return `
 <div class="view-fade space-y-3.5">
-${renderBackButtonHTML('Règles & Lexique', 'backToRulesMenu()')}
-<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
-<div class="flex items-start justify-between gap-2">
+${renderBackButtonHTML('Règles & Lexique', 'openRulesMenu()')}
 <div>
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Glossaire complet</div>
-<h3 class="text-base font-bold text-[#0f1f2e] leading-tight">Lexique du Golf</h3>
-<p class="text-xs text-[#64748b] leading-relaxed mt-1">${escapeHtml(LEXIQUE_INTRO)}</p>
-</div>
-<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${totalTerms} termes</span>
+<h2 class="text-lg font-bold text-[#0f1f2e]">📘 Règles officielles</h2>
+<p class="text-xs text-[#64748b]">6 chapitres R&A / USGA, drops, pénalités & WHS</p>
 </div>
 <div class="relative">
-<i class="fa-solid fa-magnifying-glass text-[#64748b] text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-<input id="lexique-search-input" type="search" value="${escapeHtml(state.lexiqueSearchQuery)}"
-oninput="handleLexiqueSearchInput(this.value)"
-placeholder="Rechercher un terme (ex. draw, drop, pitch, rough)..."
-class="w-full min-h-[42px] pl-9 pr-9 py-2 rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-[#0f1f2e]" />
-${q ? `
-<button onclick="clearLexiqueSearch()" aria-label="Effacer la recherche"
-class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#e2e8f0] text-[#0f1f2e] flex items-center justify-center text-[10px]">
-<i class="fa-solid fa-xmark"></i>
-</button>
-` : ''}
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748b] text-xs"></i>
+<input type="search" value="${escapeHtml(state.rulesSearchQuery)}" oninput="handleRulesSearchInput(this.value)"
+placeholder="Rechercher une règle (drop, bunker, 40s, WHS...)"
+class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-[#ffffff] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-lime-600 shadow-sm" />
+${state.rulesSearchQuery ? `<button onclick="clearRulesSearch()" aria-label="Effacer" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] text-xs"><i class="fa-solid fa-xmark"></i></button>` : ''}
 </div>
-<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+<div id="rules-results">${renderRulesResultsHTML()}</div>
+</div>
+`;
+}
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Règles & Lexique', 'openRulesMenu()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">🗂️ Lexique golf</h2>
+<p class="text-xs text-[#64748b]">${escapeHtml(LEXIQUE_INTRO)}</p>
+</div>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748b] text-xs"></i>
+<input type="search" value="${escapeHtml(state.lexiqueSearchQuery)}" oninput="handleLexiqueSearchInput(this.value)"
+placeholder="Rechercher un terme (draw, bounce, gimme, slope...)"
+class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-[#ffffff] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] focus:outline-none focus:border-lime-600 shadow-sm" />
+${state.lexiqueSearchQuery ? `<button onclick="clearLexiqueSearch()" aria-label="Effacer" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] text-xs"><i class="fa-solid fa-xmark"></i></button>` : ''}
+</div>
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
 <button onclick="setLexiqueCategoryFilter('ALL')"
-class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border ${activeCatFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-Toutes (${totalTerms})
+class="px-2.5 py-1 rounded-full text-[10.5px] font-bold whitespace-nowrap border transition-all ${state.lexiqueCategoryFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea]'}">
+Tout
 </button>
-${LEXIQUE_CATEGORIES.map(c => `
-<button onclick="setLexiqueCategoryFilter('${c.id}')"
-class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border ${activeCatFilter === c.id ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#f4f6f8] text-[#172c40] border-[#dde4ea]'}">
-${c.number}. ${escapeHtml(c.shortLabel)}
+${LEXIQUE_CATEGORIES.map(cat => {
+const active = state.lexiqueCategoryFilter === cat.id;
+return `
+<button onclick="setLexiqueCategoryFilter('${cat.id}')"
+class="px-2.5 py-1 rounded-full text-[10.5px] font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea]'}">
+${escapeHtml(cat.shortLabel)}
 </button>
-`).join('')}
+`;
+}).join('')}
 </div>
-</div>
-<div class="flex items-center justify-between px-1">
-<span class="text-[11px] font-bold text-[#64748b]">${matchCount} terme${matchCount > 1 ? 's' : ''} affiché${matchCount > 1 ? 's' : ''}</span>
-<button onclick="toggleAllLexique()"
-class="min-h-[30px] px-2.5 py-1 rounded-lg bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5f] hover:text-lime-300 text-[10.5px] font-bold transition-colors">
-${state.allLexiqueExpanded ? 'Tout replier' : 'Tout déplier'}
-</button>
-</div>
-${filteredCategories.length === 0 ? `
-<div class="bg-[#ffffff] rounded-2xl p-4 text-center text-xs text-[#64748b] border border-[#dde4ea]">
-Aucun terme ne correspond à votre recherche.
-</div>
-` : filteredCategories.map(cat => `
-<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
-<div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#e8edf2]">
-<button onclick="selectLexiqueCategory('${cat.id}')" class="text-left min-w-0 flex-1 group">
-<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Catégorie ${cat.number}</div>
-<h4 class="text-sm font-bold text-[#0f1f2e] group-hover:underline truncate">${escapeHtml(cat.title)}</h4>
-</button>
-<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f4f6f8] text-[#1e3a5f] border border-[#dde4ea] shrink-0">${cat.entries.length}</span>
-</div>
-<div class="space-y-1.5">
-${cat.entries.map(e => `
-<details ${state.allLexiqueExpanded || q ? 'open' : ''} class="group rounded-xl bg-[#f4f6f8] border border-[#dde4ea] overflow-hidden">
-<summary class="min-h-[42px] px-3 py-2 cursor-pointer flex items-center justify-between gap-2 text-xs font-extrabold text-[#0f1f2e]">
-<span>${escapeHtml(e.term)}</span>
-<i class="fa-solid fa-chevron-down text-[10px] text-[#64748b] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
-</summary>
-<div class="px-3 pb-2.5 pt-1.5 border-t border-[#e8edf2] bg-white">
-<p class="text-[11.5px] text-[#172c40] leading-relaxed">${escapeHtml(e.def)}</p>
-</div>
-</details>
-`).join('')}
-</div>
-</div>
-`).join('')}
+<div id="lexique-results">${renderLexiqueResultsHTML()}</div>
 </div>
 `;
 }
 
 // =========================================================================
-// 11. ICÔNES PWA & MANIFEST DYNAMIQUE (CLEANUP BLOB URL)
+// 11. ICÔNES PWA / FAVICON GÉNÉRÉES EN CANVAS
 // =========================================================================
 function buildSwingoIconDataUrl(size) {
 const svgEl = document.getElementById('swingo-logo-svg');
@@ -3425,47 +3333,44 @@ canvas.height = size;
 const ctx = canvas.getContext('2d');
 if (!ctx) return '';
 const pad = Math.round(size * 0.08);
-const radius = Math.round(size * 0.22);
-ctx.fillStyle = '#0f1f2e';
+const r = Math.round(size * 0.22);
+const grad = ctx.createLinearGradient(0, 0, size, size);
+grad.addColorStop(0, '#0f1f2e');
+grad.addColorStop(0.55, '#172c40');
+grad.addColorStop(1, '#1e3a5f');
 ctx.beginPath();
-ctx.roundRect(0, 0, size, size, radius);
+ctx.moveTo(r, 0);
+ctx.lineTo(size - r, 0);
+ctx.quadraticCurveTo(size, 0, size, r);
+ctx.lineTo(size, size - r);
+ctx.quadraticCurveTo(size, size, size - r, size);
+ctx.lineTo(r, size);
+ctx.quadraticCurveTo(0, size, 0, size - r);
+ctx.lineTo(0, r);
+ctx.quadraticCurveTo(0, 0, r, 0);
+ctx.closePath();
+ctx.fillStyle = grad;
 ctx.fill();
+ctx.lineWidth = Math.max(2, Math.round(size * 0.035));
 ctx.strokeStyle = 'rgba(163, 230, 53, 0.55)';
-ctx.lineWidth = Math.max(2, Math.round(size * 0.025));
-ctx.beginPath();
-ctx.roundRect(pad * 0.4, pad * 0.4, size - pad * 0.8, size - pad * 0.8, Math.max(8, radius - pad * 0.4));
 ctx.stroke();
-const svgData = new XMLSerializer().serializeToString(svgEl);
+const svgString = new XMLSerializer().serializeToString(svgEl);
+const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+const url = URL.createObjectURL(blob);
 const img = new Image();
-const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-const url = URL.createObjectURL(svgBlob);
-img.onload = function () {
+img.onload = () => {
 ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
 URL.revokeObjectURL(url);
-const pngUrl = canvas.toDataURL('image/png');
+const dataUrl = canvas.toDataURL('image/png');
 if (size === 180) {
-const appleLink = document.getElementById('apple-touch-icon');
-if (appleLink) appleLink.href = pngUrl;
+const apple = document.getElementById('apple-touch-icon');
+if (apple) apple.href = dataUrl;
 }
 if (size === 192) {
-const favLink = document.getElementById('app-icon');
-if (favLink) favLink.href = pngUrl;
-}
-};
-img.onerror = function () {
-URL.revokeObjectURL(url);
-};
-img.src = url;
-return '';
-}
-function setupSwingoPwaAssets() {
-try {
-buildSwingoIconDataUrl(180);
-buildSwingoIconDataUrl(192);
-const svgEl = document.getElementById('swingo-logo-svg');
-if (!svgEl) return;
-const svgData = new XMLSerializer().serializeToString(svgEl);
-const svgIconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+const fav = document.getElementById('app-icon');
+if (fav) fav.href = dataUrl;
+const manifestLink = document.getElementById('app-manifest');
+if (manifestLink) {
 const manifest = {
 name: 'SWINGO — Ton partenaire de jeu',
 short_name: 'Swingo',
@@ -3474,27 +3379,32 @@ display: 'standalone',
 background_color: '#0f1f2e',
 theme_color: '#0f1f2e',
 icons: [
-{ src: svgIconUrl, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+{ src: dataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
 ]
 };
-const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-const manifestUrl = URL.createObjectURL(blob);
-const manifestLink = document.getElementById('app-manifest');
-if (manifestLink) {
-if (manifestLink.dataset.blobUrl) {
-try { URL.revokeObjectURL(manifestLink.dataset.blobUrl); } catch (e) {}
+const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+manifestLink.href = URL.createObjectURL(mBlob);
 }
-manifestLink.href = manifestUrl;
-manifestLink.dataset.blobUrl = manifestUrl;
 }
-} catch (e) {}
+};
+img.src = url;
+return '';
 }
 
 // =========================================================================
 // 12. INITIALISATION
 // =========================================================================
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') {
+const modal = document.getElementById('course-picker-modal');
+if (modal && !modal.classList.contains('hidden')) {
+closeCoursePicker();
+}
+}
+});
 document.addEventListener('DOMContentLoaded', () => {
-setupSwingoPwaAssets();
+buildSwingoIconDataUrl(180);
+buildSwingoIconDataUrl(192);
 renderView('home');
 fetchLiveWeather(false);
 });
