@@ -2,7 +2,7 @@
 <html lang="fr" class="h-dvh bg-[#09131c]">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SWINGO — Ton partenaire de jeu</title>
 <meta name="application-name" content="Swingo" />
 <meta name="apple-mobile-web-app-title" content="Swingo" />
@@ -128,97 +128,57 @@ lin: {
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-3 cursor-pointer group active:opacity-85 transition-opacity" onclick="navigateTo('home')">
 <div class="w-12 h-12 rounded-2xl bg-[#16283a] border-2 border-lime-400 shadow-[0_0_20px_rgba(163,230,53,0.3)] flex items-center justify-center shrink-0 overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
-<svg id="swingo-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="11 16 538 473" width="538" height="473" fill="#092923" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" aria-label="Logo SWINGO — Le Loup Golfeur">
-<title>Wolf golfer with a lime green cap and golf club</title>
+<svg id="swingo-logo-svg" width="120" height="120" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SWINGO — Le Renard du Green">
 <defs>
-<linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#f8fbfa"/><stop offset="1" stop-color="#79898e"/></linearGradient>
-<linearGradient id="shield" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0e2"/></linearGradient>
+<linearGradient id="foxFurMain" x1="15%" y1="10%" x2="85%" y2="90%">
+<stop offset="0%" stop-color="#94a3b8" />
+<stop offset="55%" stop-color="#64748b" />
+<stop offset="100%" stop-color="#475569" />
+</linearGradient>
+<linearGradient id="capAmberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#d9f99d" />
+<stop offset="55%" stop-color="#a3e635" />
+<stop offset="100%" stop-color="#65a30d" />
+</linearGradient>
 </defs>
-<g id="border" fill-rule="evenodd">
-<path stroke="#d2f28b" stroke-width="8" stroke-linejoin="round" d="M92 169Q123 148 155 137L151 112 101 91C87 119 75 147 50 142C26 138 8 114 26 89Q60 39 91 52L153 80Q168 18 183 34L210 57Q222 48 236 44Q246 22 271 37Q301 35 321 48L343 26C357 10 371 59 365 93C418 101 432 154 373 146L372 155L406 171Q420 151 439 171Q448 170 455 176Q467 176 472 183Q483 181 489 190Q502 189 507 197Q522 197 524 221L534 226C551 234 538 274 517 263L508 258L498 269Q499 280 492 282Q484 338 470 365Q469 387 407 381Q353 451 276 481Q69 396 92 169Z"/>
-<path fill="#183c35" d="M136 85L155 93L155 101L133 93Z M370 167L394 177L389 185L381 182Z"/>
-</g>
-<g id="crest">
-<path fill="url(#shield)" d="M113 180Q140 162 169 152L352 170L406 209L473 256Q435 385 276 451Q95 363 113 180Z"/>
-<path d="M150 80L199 94L226 67L365 145L370 166L391 198L482 248Q465 309 419 346L392 379L363 375L365 414Q322 451 276 470Q219 446 178 405Q149 344 173 292Q167 270 175 264L168 246L147 256Q144 233 151 210L134 214Q141 184 164 154Z"/>
-</g>
-<g id="club">
-<path d="M158 87L92 56Q64 43 31 88C9 117 43 145 65 136Q80 130 102 87L157 109Z"/>
-<path fill="url(#metal)" d="M130 82L127 90L105 80C86 69 79 124 59 129C46 132 22 116 37 97Q66 53 89 64Z"/>
-<path fill="#fff" d="M129 83L88 67Q66 59 38 101Q26 117 57 129Q23 123 36 98Q66 53 89 64L130 82Z"/>
-<path fill="#5a6c72" d="M37 106Q44 101 63 119L80 96Q67 130 52 123Q39 118 37 106"/>
-<path fill="none" stroke="#66787d" stroke-width="2.4" stroke-linecap="round" d="M40 107L71 72M45 111L76 73M50 115L80 77M55 118L84 82M60 121L83 90"/>
-<path fill="url(#metal)" d="M136 85L156 93V101L133 92Z M369 166L393 176L390 184L378 179Z"/>
-<path d="M388 187L396 172L528 230Q544 237 529 256Q524 262 515 257Z"/>
-<path fill="#40545b" d="M394 185L397 178L528 235Q522 238 519 250Z"/>
-<path fill="url(#metal)" d="M398 178L530 235L525 238L396 182Z M523 252Q524 240 532 238Q535 245 526 253Z"/>
-</g>
-<g id="back-arm">
-<path d="M389 375L442 247L493 268Q485 328 466 360Q468 383 389 375"/>
-<path fill="#546870" d="M399 366L448 261L485 274Q479 324 459 356L456 366Q429 370 399 366Z"/>
-<path fill="#95a1a7" d="M420 348L452 272L478 280Q465 341 449 354Q428 355 420 348"/>
-<path d="M447 264Q463 282 491 278L494 267Q511 253 491 248L459 227Z"/>
-<path fill="#fff" d="M453 264L456 256L465 260Q456 249 464 240Q475 245 478 254L479 245L500 253Q495 264 482 263L493 266L491 272Q467 275 453 264"/>
-<path fill="#b9c9c7" d="M453 264L456 256L465 260L482 264L480 272Q462 271 453 264M478 246L499 253L487 258Z"/>
-</g>
-<g id="shirt">
-<path fill="#719f2b" d="M184 297Q207 307 216 301L306 294L359 279L410 323L391 370L359 364L354 410Q315 444 276 459Q234 440 199 412Q154 347 184 297"/>
-<path fill="#a2e13c" d="M191 329Q200 299 248 295L317 296L305 353Q200 405 191 342Z M245 441L271 406L310 402L329 381L353 375L354 410Q311 445 276 459Z"/>
-<path fill="#d8f78e" d="M192 327Q208 285 301 296L306 305Q219 298 192 327M349 414L353 377L354 410Z"/>
-<path d="M173 294L180 257L347 269L376 283L353 302L265 301Q214 286 192 326Q195 312 205 303Z M228 400Q258 386 309 378L357 354L365 371L317 377L310 388L272 393L250 414L264 394Z"/>
-<path fill="#a2df38" d="M185 290L186 272L253 289Q224 289 210 299Z M310 293L315 280Q325 281 331 294Z M338 292L331 279Q344 279 354 284L350 291Z"/>
-<path fill="#668e28" d="M185 290L186 272L203 277L206 297Z"/>
-</g>
-<g id="head">
-<path d="M170 156Q139 89 178 35L218 71L318 57L349 28Q367 47 360 110L369 144L367 158L387 190L374 192Q397 239 361 254Q357 277 319 281L309 300L267 300Q209 272 182 272L171 246L147 255Q145 232 152 209L134 214Q144 180 170 156"/>
-<path fill="#576b73" d="M322 65L348 40Q356 63 352 96Z"/>
-<path fill="#91a2a9" d="M330 65L348 40L352 69L346 46Z"/>
-<path fill="#576a72" d="M177 154Q147 103 178 48Q228 89 230 117L344 118L357 142L372 186L356 177L373 201L354 230L349 255L311 271L302 292L272 292Q243 276 220 272Q205 253 180 255L177 234L156 241Q155 217 169 195L150 200Q157 178 177 154Z"/>
-<path fill="#95a2a9" d="M183 150Q157 110 178 49Q222 90 230 117Q268 164 322 139Q349 127 357 143L370 183L358 177L372 201L350 226L285 194L255 255L273 291L232 276Q210 249 189 255L190 233L166 227Q171 205 183 188L161 192Q170 171 193 147Z"/>
-<path fill="#bfcbce" d="M180 148Q157 106 178 49Q226 88 230 116L225 119Q222 95 179 56Q163 103 180 148"/>
-<path fill="#fff" d="M183 142Q162 106 178 62Q206 94 208 117L196 113L199 128Z"/>
-<path fill="#b9c6c8" d="M182 143Q170 110 177 88L183 95L179 64L204 114L193 114L196 130Z"/>
-<path d="M182 144L186 134L182 120L191 125Q184 111 184 101L199 109Q196 94 179 63Q207 95 213 125L199 119L202 129Z"/>
-<path fill="#c1cbce" d="M182 211Q202 178 228 183L270 190L321 211L350 239L342 265L310 263L281 253L305 286L304 292L273 292L232 276Q216 249 189 255Q187 234 198 211Z"/>
-<path fill="#fff" d="M181 211Q190 194 211 186L199 186Q209 179 226 179L215 185Q232 182 269 190Q298 184 319 203L348 226L352 242Q333 252 309 247L351 251Q346 280 302 263Q269 249 250 252L263 268L250 264L273 292L251 283L237 265L250 267Q243 253 222 247L234 243L215 239L224 232Q213 229 195 236Q198 217 206 204Q195 205 181 211"/>
-<path fill="#fff" d="M360 155Q355 171 373 186L359 178L351 180L371 200L337 176Z M357 246L363 224L376 222Q371 242 357 246"/>
-<path d="M251 254Q265 250 296 264Q340 285 355 248L361 251Q357 280 315 281L305 291L288 279L285 272L283 278L280 267Z"/>
-<path d="M252 226Q262 210 278 218L270 219Q311 264 352 241L356 247Q307 274 265 222Z"/>
-<path d="M336 205Q348 199 373 202Q389 216 370 230Q354 242 334 220Q326 210 336 205Z"/>
-<path fill="#596f72" d="M341 209Q349 203 371 210Q356 217 341 209"/>
-<g id="eyes">
-<path fill="#fff" d="M237 161L257 164Q245 144 274 145L284 150L279 144L295 152L294 146Q317 162 290 173L291 184Q250 200 237 161"/>
-<path d="M234 156Q253 139 279 156Q305 175 303 158Q309 175 293 171L297 182L289 177Q257 197 253 160Z"/>
-<path fill="#fff" d="M260 161Q270 162 271 170L265 169Q271 187 281 169L287 177Q258 190 260 161"/>
-<path fill="#fff" d="M330 165L331 144L334 150Q345 131 359 149L350 147L344 177L336 178Z"/>
-<path d="M327 159L330 162Q351 136 359 152L352 152Q359 174 341 180Q323 175 327 159"/>
-<path fill="#fff" d="M346 156Q354 171 342 176L339 174Q347 168 342 160Z M333 165Q338 168 333 171Q329 169 333 165"/>
-</g></g>
-<g id="cap">
-<path d="M205 67Q219 53 239 47Q248 25 269 40Q344 35 355 94C427 107 423 153 367 142L347 119C307 128 290 162 222 121L229 115Q224 86 205 67"/>
-<path fill="#91c532" d="M247 45Q253 38 263 42Z M216 70Q243 46 278 47Q327 47 342 93Q292 86 238 111Q234 88 216 70"/>
-<path fill="#a2e13a" d="M246 103Q214 40 282 48Q325 50 337 92Q300 86 255 104Z"/>
-<path fill="#d4f48c" d="M216 70Q241 45 279 47Q328 48 342 93L331 91Q311 24 216 70"/>
-<path d="M237 112Q227 69 249 54Q232 70 241 111Z"/>
-<path fill="#a5e03c" d="M236 121Q312 79 385 111Q406 119 403 132Q394 96 321 119Q277 148 236 121Z"/>
-<path fill="#8bc130" d="M236 121Q273 135 306 119Q340 103 371 111Q349 108 318 122Q279 148 236 121"/>
-<path fill="#d8f78c" d="M285 101Q343 95 387 112Q404 120 403 132Q395 104 285 101"/>
-</g>
-<g id="swing">
-<path d="M302 379Q290 335 308 294L349 291Q381 264 401 235Q379 194 411 171Q425 158 436 177Q450 174 455 184Q466 182 471 193Q479 189 486 197Q497 195 503 204Q518 202 517 220L505 238L462 225L450 249L460 257L428 314L424 338L420 320Q404 349 380 361L381 356Q352 372 302 379Z"/>
-<path fill="#566a72" d="M306 369Q303 326 313 304L352 300Q393 264 410 235L446 251Q401 343 379 349L379 347Q354 363 306 369"/>
-<path fill="#94a1a7" d="M310 354Q307 329 313 304L352 300L411 234L439 247Q404 323 379 337Q342 352 310 354"/>
-<path fill="#fff" d="M313 304L352 300Q390 267 410 235Q398 201 406 198L408 207Q410 161 430 178L425 188Q448 177 450 189L443 194Q462 186 466 196L460 203Q458 236 440 250Q429 240 412 239Q397 263 358 298L353 308L352 303Z"/>
-<path fill="#d2dcdc" d="M460 203L466 196Q459 227 452 237L440 253L435 247Q453 232 456 205Z"/>
-<path fill="#fff" d="M466 213Q473 188 482 197Q472 215 473 226Q463 228 466 213 M479 222Q486 193 497 205L487 232Q476 234 479 222 M493 227Q501 200 511 214Q505 234 497 235Q490 234 493 227"/>
-<path fill="#c6d1d1" d="M466 213L475 218L473 226Q464 228 466 213M479 218Q483 223 491 221L487 232Q476 234 479 218M493 225L505 227Q488 246 493 225"/>
-</g>
+<path d="M23 14 C31 21 38 28 43 32 C49 24 66 23 76 31 C82 26 89 20 97 14 C99 30 98 47 93 60 L102 69 L88 78 L93 84 L74 92 L60 105 L46 92 L27 84 L32 78 L18 69 L27 60 C22 47 21 30 23 14 Z"
+fill="#ffffff" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+<path d="M25 17 C32 23 38 29 43 33 C50 25 66 24 76 32 C82 27 88 22 95 17 C97 32 95 48 90 60 L99 68 L85 76 L90 82 L72 90 L60 102 L48 90 L30 82 L35 76 L21 68 L30 60 C25 48 23 32 25 17 Z"
+fill="#0f1f2e" />
+<path d="M27 21 C33 27 38 33 41 37 L30 56 C27 45 26 32 27 21 Z" fill="#64748b" />
+<path d="M29 26 C33 31 36 35 38 39 L31 52 C29 43 28 34 29 26 Z" fill="#e2e8f0" />
+<path d="M31 34 L36 41 L32 49 Z" fill="#cbd5e1" />
+<path d="M93 21 C87 27 82 33 79 37 L90 56 C93 45 94 32 93 21 Z" fill="#64748b" />
+<path d="M91 26 C87 31 84 35 82 39 L89 52 C91 43 92 34 91 26 Z" fill="#e2e8f0" />
+<path d="M89 34 L84 41 L88 49 Z" fill="#cbd5e1" />
+<path d="M31 50 L44 37 L76 37 L89 50 L96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 L24 67 Z" fill="url(#foxFurMain)" />
+<path d="M31 46 L39 51 L34 55 L42 58 L31 61 Z" fill="#0f1f2e" />
+<path d="M89 46 L81 51 L86 55 L78 58 L89 61 Z" fill="#0f1f2e" />
+<ellipse cx="59" cy="26.5" rx="4" ry="2.2" fill="#a3e635" stroke="#0f1f2e" stroke-width="2" />
+<path d="M41 44 C41 29 53 26 63 27 C74 28 82 35 83 45 C70 41 53 41 41 44 Z" fill="url(#capAmberGrad)" stroke="#0f1f2e" stroke-width="2.6" stroke-linejoin="round" />
+<path d="M55 27 C51 32 49 38 49 43" fill="none" stroke="#0f1f2e" stroke-width="2" stroke-linecap="round" />
+<path d="M46 46 C59 41 81 44 97 56 C89 57 78 53 66 51 C57 50 50 51 46 46 Z" fill="#a3e635" stroke="#0f1f2e" stroke-width="2.6" stroke-linejoin="round" />
+<path d="M24 67 C34 68 43 72 49 79 C53 84 56 88 60 88 C64 88 67 84 71 79 C77 72 86 68 96 67 L81 75 L86 81 L70 88 L60 99 L50 88 L34 81 L39 75 Z" fill="#ffffff" />
+<path d="M42 86 L60 99 L78 86 L69 90 L60 96 L51 90 Z" fill="#dde4ea" />
+<path d="M35 61 C41 61 47 63 51 67" fill="none" stroke="#0f1f2e" stroke-width="2.8" stroke-linecap="round" />
+<path d="M85 61 C79 61 73 63 69 67" fill="none" stroke="#0f1f2e" stroke-width="2.8" stroke-linecap="round" />
+<path d="M37 64 C42 63 48 65 50 69 C46 71 40 70 37 64 Z" fill="#ffffff" stroke="#0f1f2e" stroke-width="1.8" />
+<path d="M83 64 C78 63 72 65 70 69 C74 71 80 70 83 64 Z" fill="#ffffff" stroke="#0f1f2e" stroke-width="1.8" />
+<circle cx="44" cy="67" r="2.7" fill="#3f6212" />
+<circle cx="76" cy="67" r="2.7" fill="#3f6212" />
+<circle cx="44" cy="67" r="1.4" fill="#0f1f2e" />
+<circle cx="76" cy="67" r="1.4" fill="#0f1f2e" />
+<circle cx="43.1" cy="66.1" r="0.9" fill="#ffffff" />
+<circle cx="75.1" cy="66.1" r="0.9" fill="#ffffff" />
+<path d="M54 79 C54 77 66 77 66 79 C66 82 62 85 60 85 C58 85 54 82 54 79 Z" fill="#0f1f2e" />
+<ellipse cx="60" cy="78.8" rx="3.2" ry="1.1" fill="#ffffff" opacity="0.7" />
+<path d="M60 85 L60 89 M47 83 C49 90 56 91 60 89 C64 91 71 90 73 83" fill="none" stroke="#0f1f2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 </div>
 <div>
 <div class="flex items-center gap-2">
 <h1 class="text-xl font-black tracking-tight leading-none text-white">SWINGO</h1>
-<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-lime-400/20 text-lime-200 border border-lime-300/40">🐺 GOLF</span>
+<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-lime-400/20 text-lime-200 border border-lime-300/40">🦊 GOLF</span>
 </div>
 <p class="text-[10px] text-lime-300 font-extrabold tracking-wider uppercase mt-1">TON PARTENAIRE DE JEU</p>
 </div>
@@ -918,7 +878,7 @@ holes: [
 { hole: 'Trou 7', par: 4, hcp: '3', dist: '341 m (B) / 341 m (J) • Green : 22 m', note: 'Redescend vers le sud-est ; bunker de fairway à droite au drive et grand bunker devant la gauche d’un green peu profond (22 m). Conseil caddy : Placez la balle côté gauche du fairway pour attaquer le green par la droite.' },
 { hole: 'Trou 8', par: 4, hcp: '7', dist: '358 m (B) / 347 m (J) • Green : 32 m', note: 'Remonte vers le nord-ouest ; bunker de fairway à gauche et grand bunker frontal gauche devant un green profond (32 m). Conseil caddy : Drive centre-droit pour ouvrir l’angle et prenez un club suffisant pour porter le bunker frontal.' },
 { hole: 'Trou 9', par: 4, hcp: '5', dist: '349 m (B) / 349 m (J) • Green : 38 m', note: 'Dogleg gauche progressif avec bunkers de fairway des deux côtés et le plus grand green du parcours (38 m) défendu à l’avant-droit. Conseil caddy : Drive au centre-droit pour contourner le virage gauche, puis ajustez votre fer d’attaque selon le drapeau (jusqu’à 3 clubs d’écart entre l’entrée et le fond) pour rester sur la bonne zone de pente.' },
-{ hole: 'Trou 10', par: 3, hcp: '14', dist: '148 m (B) / 135 m (J) • Green : 22 m', note: 'Orienté nord-ouest entre les arbres ; green peu profond (22 m) défendu par deux bunkers à l’avant-gauche et à droite. Conseil caddy : Fer moyen droit au cœur du green pour ne pas dépasser.' },
+{ hole: 'Trou 10', par: 3, hcp: '14', dist: '148 m (B) / 135 m (J) • Green : 22 m', note: 'Orienté nord-ouest entre les arbres ; green peu profond (22 m) encadré de deux bunkers à l’avant-gauche et à droite. Conseil caddy : Fer moyen droit au cœur du green pour ne pas dépasser.' },
 { hole: 'Trou 11', par: 4, hcp: '18', dist: '342 m (B) / 312 m (J) • Green : 36 m', note: 'Trou le plus accessible sur la carte. Dogleg gauche marqué avec grand bunker à l’intérieur du virage gauche et bunker à droite devant un immense green (36 m). Conseil caddy : Hybride ou bois 3 au centre-droit du virage pour rester loin du bunker gauche, puis attaque franche au milieu du green.' },
 { hole: 'Trou 12', par: 4, hcp: '12', dist: '309 m (B) / 304 m (J) • Green : 22 m', note: 'Longe la bordure ouest plein sud vers le parking ; fairway rectiligne et boisé, bunkers à gauche et à droite d’un green de 22 m. Conseil caddy : Bois de parcours ou fer long plein centre pour garder un petit fer précis en main.' },
 { hole: 'Trou 13', par: 4, hcp: '10', dist: '280 m (B) / 266 m (J) • Green : 25 m', note: 'Retour au sud du club-house avec un départ face à l’étang central ; Par 4 très court (266 m jaunes), bunker à gauche du green. Conseil caddy : Rangez le driver : un fer ou hybride droit passe l’eau et vous laisse un wedge confortable vers le centre-droit du green.' },
@@ -1112,4 +1072,2424 @@ scoreRows: [
 ['12', '5', '13', '488 m', '477 m', '466 m', '430 m', '25 m'],
 ['13', '4', '3', '373 m', '363 m', '348 m', '319 m', '23 m'],
 ['14', '3', '11', '152 m', '143 m', '137 m', '127 m', '26 m'],
-['15', '4', '1', '411 m', '398 m', '385 m', '
+['15', '4', '1', '411 m', '398 m', '385 m', '349 m', '27 m'],
+['16', '5', '15', '468 m', '454 m', '438 m', '393 m', '25 m'],
+['17', '3', '7', '201 m', '188 m', '177 m', '165 m', '24 m'],
+['18', '5', '17', '468 m', '442 m', '380 m', '364 m', '27 m'],
+['Retour', '36', '—', '3 092 m', '2 974 m', '2 819 m', '2 602 m', '—'],
+['TOTAL', '72', '—', '6 037 m', '5 821 m', '5 559 m', '5 171 m', '—']
+],
+strategies: [
+"Gérer l'omniprésence de l'eau : De nombreux étangs bordent les fairways et les greens (notamment trous 4, 5, 6, 7, 9, 10, 11, 13 et 16). Calibrez vos portées de balle plutôt que de forcer.",
+'Des Par 3 longs et sélectifs : Les trous 2 (173 m jaunes), 11 (162 m) et 17 (188 m) demandent des coups de fers longs ou hybrides solides.',
+'Le final 15–17 : Le trou 15 (Par 4, Hcp 1) suivi du 16 (Par 5) et du 17 (Par 3 de 201/188 m) décide souvent de la carte.'
+],
+holes: [
+{ hole: 'Trou 1', par: 4, hcp: '10', dist: '327 m (B) / 321 m (J) • Green : 28 m', note: 'Par 4 court plein nord, quelques arbres à gauche. Conseil : Hybride ou bois 3 plein centre pour une mise en route sans risque.' },
+{ hole: 'Trou 2', par: 3, hcp: '4', dist: '184 m (B) / 173 m (J) • Green : 26 m', note: 'Long Par 3 très tôt dans la partie (173 m jaunes). Conseil : Fer long ou hybride au milieu du green ; acceptez un chip-putt si vous êtes légèrement court.' },
+{ hole: 'Trou 3', par: 4, hcp: '6', dist: '368 m (B) / 357 m (J) • Green : 21 m', note: 'Longe la bordure ouest vers le nord-ouest, green peu profond (21 m). Conseil : Drive bien placé au centre-droit pour attaquer ce green étroit en profondeur avec un fer court.' },
+{ hole: 'Trou 4', par: 3, hcp: '14', dist: '129 m (B) / 123 m (J) • Green : 24 m', note: "Au coin nord-ouest près d'un étang à l'arrière/droite. Conseil : Wedge ou fer 9 dosé pour rester en deçà du drapeau." },
+{ hole: 'Trou 5', par: 4, hcp: '8', dist: '302 m (B) / 293 m (J) • Green : 22 m', note: 'Orienté sud-est en longeant un grand étang sur tout le flanc gauche ! Conseil : Mise en jeu appuyée sur la droite du fairway ; ne vous laissez jamais tenter par le côté gauche.' },
+{ hole: 'Trou 6', par: 4, hcp: '2', dist: '369 m (B) / 357 m (J) • Green : 29 m', note: "Le plus difficile de l'aller. Orienté nord-sud avec lisière boisée à droite et étang à gauche à l'approche. Conseil : Drive droit au centre, puis attaque de green vers le côté droit du grand green (29 m)." },
+{ hole: 'Trou 7', par: 5, hcp: '16', dist: '486 m (B) / 472 m (J) • Green : 26 m', note: 'Dogleg gauche au nord longeant un étang à gauche ; le trou 16 sur votre droite est partiellement hors limites ! Conseil : Jouez en 3 coups propres plein centre ; évitez tout slice vers le 16.' },
+{ hole: 'Trou 8', par: 4, hcp: '12', dist: '341 m (B) / 326 m (J) • Green : 28 m', note: 'Parallèle au 3 vers le sud-est. Conseil : Par 4 équilibré propice au par ou birdie.' },
+{ hole: 'Trou 9', par: 5, hcp: '18', dist: '439 m (B) / 425 m (J) • Green : 28 m', note: "Descend plein sud vers le club-house avec un grand étang à droite sur la fin du trou. Attention : le putting green et la route derrière le green sont hors limites ! Conseil : Appuyez à gauche de l'étang sur votre 2e et 3e coup, et jouez l'entrée de green pour ne jamais dépasser." },
+{ hole: 'Trou 10', par: 4, hcp: '9', dist: '358 m (B) / 347 m (J) • Green : 30 m', note: 'Remonte vers le nord avec le grand lac sur votre droite. Conseil : Drive côté gauche du fairway vers un très grand green (30 m).' },
+{ hole: 'Trou 11', par: 3, hcp: '5', dist: '173 m (B) / 162 m (J) • Green : 22 m', note: "Défendu par le grand plan d'eau sud-est ; green peu profond (22 m). Conseil : Portée de balle franche indispensable ; choisissez la canne pour le centre du green." },
+{ hole: 'Trou 12', par: 5, hcp: '13', dist: '488 m (B) / 477 m (J) • Green : 25 m', note: 'Le Par 5 le plus long (477 m jaunes) au centre du tracé. Conseil : Déroulez votre grand jeu en 3 coups réguliers.' },
+{ hole: 'Trou 13', par: 4, hcp: '3', dist: '373 m (B) / 363 m (J) • Green : 23 m', note: "Passe à proximité de l'étang central vers le nord. Conseil : Précision au drive et attaque de green sécurisée (23 m)." },
+{ hole: 'Trou 14', par: 3, hcp: '11', dist: '152 m (B) / 143 m (J) • Green : 26 m', note: 'Longe la bordure est vers le nord. Conseil : Fer moyen plein centre.' },
+{ hole: 'Trou 15', par: 4, hcp: '1', dist: '411 m (B) / 398 m (J) • Green : 27 m', note: 'Le juge de paix du parcours (398 m jaunes) en bordure nord-est. Conseil : Drive puissant le long du côté gauche de la lisière droite, puis attaque appliquée ; le bogey reste un bon score ici.' },
+{ hole: 'Trou 16', par: 5, hcp: '15', dist: '468 m (B) / 454 m (J) • Green : 25 m', note: "Traverse le nord d'est en ouest en longeant des plans d'eau. Conseil : Gérez votre layup loin de l'eau pour garder un wedge d'attaque." },
+{ hole: 'Trou 17', par: 3, hcp: '7', dist: '201 m (B) / 188 m (J) • Green : 24 m', note: "Très long Par 3 (201 m blancs / 188 m jaunes). Conseil : Bois de parcours ou hybride droit vers l'entrée du green ; ne surjouez pas." },
+{ hole: 'Trou 18', par: 5, hcp: '17', dist: '468 m (B) / 442 m (J) • Green : 27 m', note: 'Descend plein sud en bordure ouest face au club-house. Conseil : Dernier Par 5 accessible pour conclure la carte sur un birdie ou un par solide.' }
+]
+},
+{
+id: 'bordeaux-jalle',
+region: 'Bordeaux & Gironde',
+name: 'Golf de Bordeaux-Lac — Parcours La Jalle',
+shortName: 'Bdx Jalle',
+formatBadge: '18 trous • Par 72',
+location: 'Avenue de Pernon, 33300 Bordeaux (Gironde)',
+architect: 'Dessiné par Jean Bourret en 1978 (parcours historique du site, réseau Bluegreen)',
+contact: '05 56 50 92 72 • bordeaux.lac@bluegreen.fr',
+access: '',
+facilities: [],
+localRules: [
+"Clôture électrique hors limites (drop gratuit si gêne pour stance/balle) ; Trou n°18 : parcours école, parking, route d'accès, club-house et chemin goudronné hors limites ; Trou n°12 : la berlinoise en bois fait partie de l'obstacle d'eau ; règle de la balle enfoncée dans son impact étendue à tout le parcours."
+],
+ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
+ratingsRows: [
+['Blanc', '6 015 m', '72,3', '125', '–', '–'],
+['Jaune', '5 787 m', '71,4', '121', '–', '–'],
+['Bleu', '5 546 m', '–', '–', '75,6', '129'],
+['Rouge', '5 180 m', '–', '–', '73,9', '115']
+],
+summaryLine: '18 trous — Par 72 (6 015 m des blancs) • Aller Par 36 (3 083 m / 2 965 m) • Retour Par 36 (2 932 m / 2 822 m)',
+scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Green'],
+scoreRows: [
+['1', '4', '10', '347 m', '327 m', '315 m', '279 m', '29 m'],
+['2', '4', '16', '349 m', '338 m', '327 m', '315 m', '34 m'],
+['3', '3', '8', '156 m', '147 m', '140 m', '130 m', '28 m'],
+['4', '4', '2', '409 m', '395 m', '375 m', '348 m', '31 m'],
+['5', '4', '14', '328 m', '315 m', '303 m', '288 m', '24 m'],
+['6', '5', '12', '456 m', '443 m', '429 m', '414 m', '25 m'],
+['7', '4', '6', '368 m', '355 m', '342 m', '329 m', '24 m'],
+['8', '3', '4', '199 m', '185 m', '175 m', '164 m', '27 m'],
+['9', '5', '18', '471 m', '460 m', '449 m', '403 m', '27 m'],
+['Aller', '36', '—', '3 083 m', '2 965 m', '2 855 m', '2 670 m', '—'],
+['10', '4', '9', '358 m', '349 m', '342 m', '312 m', '25 m'],
+['11', '5', '17', '444 m', '431 m', '417 m', '403 m', '23 m'],
+['12', '3', '3', '147 m', '139 m', '131 m', '123 m', '19 m'],
+['13', '4', '1', '381 m', '367 m', '350 m', '322 m', '23 m'],
+['14', '4', '13', '321 m', '307 m', '294 m', '280 m', '28 m'],
+['15', '3', '5', '165 m', '152 m', '118 m', '98 m', '22 m'],
+['16', '4', '11', '315 m', '302 m', '289 m', '276 m', '19 m'],
+['17', '5', '15', '460 m', '445 m', '431 m', '397 m', '23 m'],
+['18', '4', '7', '341 m', '330 m', '319 m', '299 m', '25 m'],
+['Retour', '36', '—', '2 932 m', '2 822 m', '2 691 m', '2 510 m', '—'],
+['TOTAL', '72', '—', '6 015 m', '5 787 m', '5 546 m', '5 180 m', '—']
+],
+strategies: [
+'Le parcours boisé de Bordeaux-Lac : Plus ancien et plus arboré que Les Étangs, La Jalle demande de la régularité sur les fairways pour éviter les recentrages sous les arbres.',
+'Deux verrous stratégiques : Le trou 4 (Par 4 de 409/395 m, Hcp 2) et le trou 13 (Par 4 de 381/367 m, Hcp 1) sont les deux trous où le par se gagne sur la qualité du drive.',
+"Vigilance sur les petits greens (12 et 16) : Avec seulement 19 m de profondeur aux trous 12 et 16, le choix de club à l'approche est déterminant, à l'inverse du trou 2 (34 m)."
+],
+holes: [
+{ hole: 'Trou 1', par: 4, hcp: '10', dist: '347 m (B) / 327 m (J) • Green : 29 m', note: 'Entame équilibrée vers un grand green. Conseil : Mise en jeu sûre au centre pour un fer moyen d'approche.' },
+{ hole: 'Trou 2', par: 4, hcp: '16', dist: '349 m (B) / 338 m (J) • Green : 34 m', note: "Le green le plus profond du parcours (34 m). Conseil : Adaptez votre club d'attaque à la position réelle du mât (jusqu'à 3 clubs d'écart entre entrée et fond)." },
+{ hole: 'Trou 3', par: 3, hcp: '8', dist: '156 m (B) / 147 m (J) • Green : 28 m', note: 'Par 3 intermédiaire bien défendu. Conseil : Visez le cœur du green.' },
+{ hole: 'Trou 4', par: 4, hcp: '2', dist: '409 m (B) / 395 m (J) • Green : 31 m', note: "Le plus difficile de l'aller (395 m jaunes). Conseil : Drive long et droit requis ; si la mise en jeu est manquée, jouez devant le green pour sauver le bogey." },
+{ hole: 'Trou 5', par: 4, hcp: '14', dist: '328 m (B) / 315 m (J) • Green : 24 m', note: 'Par 4 court propice au birdie. Conseil : Hybride ou bois 3 plein fairway pour garder un plein wedge.' },
+{ hole: 'Trou 6', par: 5, hcp: '12', dist: '456 m (B) / 443 m (J) • Green : 25 m', note: 'Premier Par 5 accessible (443 m jaunes). Conseil : Construisez en 3 coups propres.' },
+{ hole: 'Trou 7', par: 4, hcp: '6', dist: '368 m (B) / 355 m (J) • Green : 24 m', note: 'Par 4 technique entre les arbres. Conseil : Privilégiez le placement au départ pour avoir une ligne claire vers le drapeau.' },
+{ hole: 'Trou 8', par: 3, hcp: '4', dist: '199 m (B) / 185 m (J) • Green : 27 m', note: 'Très long Par 3 (199 m blancs / 185 m jaunes). Conseil : Hybride ou fer long au centre du green ; ne forcez pas.' },
+{ hole: 'Trou 9', par: 5, hcp: '18', dist: '471 m (B) / 460 m (J) • Green : 27 m', note: "Par 5 de clôture de l'aller. Conseil : Opportunité de birdie avant le retour." },
+{ hole: 'Trou 10', par: 4, hcp: '9', dist: '358 m (B) / 349 m (J) • Green : 25 m', note: 'Entame du retour équilibrée. Conseil : Mise en jeu droite pour un fer moyen.' },
+{ hole: 'Trou 11', par: 5, hcp: '17', dist: '444 m (B) / 431 m (J) • Green : 23 m', note: 'Par 5 court (431 m jaunes). Conseil : Opportunité franche de birdie ou par facile.' },
+{ hole: 'Trou 12', par: 3, hcp: '3', dist: '147 m (B) / 139 m (J) • Green : 19 m', note: "Trou très sélectif. La berlinoise en bois fait partie de l'obstacle d'eau et le green est minuscule (19 m). Conseil : Prenez la canne exacte pour porter l'obstacle d'eau sans survoler ce petit green." },
+{ hole: 'Trou 13', par: 4, hcp: '1', dist: '381 m (B) / 367 m (J) • Green : 23 m', note: 'Le trou le plus difficile du parcours (367 m jaunes). Conseil : Drive solide impératif pour éviter les arbres et garder une chance de toucher le green en régulation.' },
+{ hole: 'Trou 14', par: 4, hcp: '13', dist: '321 m (B) / 307 m (J) • Green : 28 m', note: 'Par 4 intermédiaire. Conseil : Jouez le centre du fairway et attaquez ce green accueillant (28 m).' },
+{ hole: 'Trou 15', par: 3, hcp: '5', dist: '165 m (B) / 152 m (J) • Green : 22 m', note: 'Par 3 technique de 152 m (jaunes). Conseil : Fer moyen précis au milieu du green.' },
+{ hole: 'Trou 16', par: 4, hcp: '11', dist: '315 m (B) / 302 m (J) • Green : 19 m', note: 'Par 4 court (302 m jaunes) vers un green très peu profond (19 m). Conseil : Laissez le driver au sac pour vous laisser une distance de wedge que vous maîtrisez parfaitement.' },
+{ hole: 'Trou 17', par: 5, hcp: '15', dist: '460 m (B) / 445 m (J) • Green : 23 m', note: 'Par 5 abordable (445 m jaunes). Conseil : Layup propre à 100 m pour attaquer en 3.' },
+{ hole: 'Trou 18', par: 4, hcp: '7', dist: '341 m (B) / 330 m (J) • Green : 25 m', note: "Trou final très encadré : le parcours école, le parking, la route d'accès, le club-house et le chemin goudronné sont hors limites. Conseil : Sécurisez votre mise en jeu plein fairway avec un bois 3 ou hybride pour finir la partie sans pénalité." }
+]
+},
+{
+id: 'pessac-18',
+region: 'Bordeaux & Gironde',
+name: 'Golf Bluegreen Bordeaux-Pessac — Parcours 18 trous (Blanc-Bleu)',
+shortName: 'Pessac 18T',
+formatBadge: '18 trous • Par 72',
+location: '1 Rue de la Princesse (10 avenue du Golf), 33600 Pessac (Gironde), en lisière de la forêt de Bourgailh, à 15–20 min de Bordeaux',
+architect: '120 hectares de pinèdes, fondé en 1989 par Olivier Brizon',
+contact: '05 57 26 03 33 • bordeaux.pessac@bluegreen.fr',
+access: 'Tous les jours 8h00–17h30/19h30. Rocade sortie 14 (parking gratuit) ou tram B (arrêt Bougnard).',
+facilities: [
+"Practice de 90 postes (26 couverts) avec zone sur eau, 4 pitching greens, 2 putting greens, 2 bunkers d'entraînement, mini-golf, restaurant Le Master, Pro Shop, salle de séminaire."
+],
+localRules: [
+"Pierres dans bunkers amovibles ; routes/chemins à revêtement artificiel, ponts hors obstacles d'eau et arbres tuteurés inamovibles."
+],
+ratingsHeaders: ['Repère', 'Distance', 'SSS H', 'Slope H', 'SSS D', 'Slope D'],
+ratingsRows: [
+['Blanc', '6 056 m', '72,8', '143', '–', '–'],
+['Jaune', '5 691 m', '70,5', '136', '–', '–'],
+['Bleu', '5 324 m', '–', '–', '74,5', '133'],
+['Rouge', '4 910 m', '–', '–', '71,8', '130'],
+['Violet', '4 185 m', '–', '–', '–', '–']
+],
+summaryLine: '18 trous — Par 72 (6 056 m des blancs / 5 691 m des jaunes)',
+scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Green'],
+scoreRows: [
+['1', '5', '9', '481 m', '464 m', '433 m', '417 m', '377 m', '30 m'],
+['2', '4', '3', '352 m', '324 m', '308 m', '265 m', '205 m', '32 m'],
+['3', '3', '18', '156 m', '146 m', '138 m', '128 m', '105 m', '28 m'],
+['4', '4', '6', '324 m', '291 m', '280 m', '268 m', '238 m', '35 m'],
+['5', '4', '14', '345 m', '326 m', '315 m', '307 m', '277 m', '44 m'],
+['6', '3', '13', '172 m', '156 m', '144 m', '115 m', '100 m', '38 m'],
+['7', '4', '4', '369 m', '349 m', '334 m', '265 m', '245 m', '28 m'],
+['8', '4', '2', '392 m', '362 m', '326 m', '307 m', '257 m', '26 m'],
+['9', '5', '15', '506 m', '469 m', '438 m', '428 m', '378 m', '29 m'],
+['Aller', '36', '—', '3 097 m', '2 887 m', '2 716 m', '2 500 m', '2 182 m', '—'],
+['10', '4', '16', '300 m', '285 m', '275 m', '265 m', '205 m', '26 m'],
+['11', '3', '11', '155 m', '142 m', '110 m', '90 m', '85 m', '35 m'],
+['12', '5', '1', '494 m', '471 m', '428 m', '376 m', '306 m', '35 m'],
+['13', '4', '7', '347 m', '333 m', '323 m', '313 m', '253 m', '30 m'],
+['14', '4', '8', '341 m', '330 m', '320 m', '270 m', '250 m', '39 m'],
+['15', '4', '12', '333 m', '318 m', '308 m', '296 m', '256 m', '40 m'],
+['16', '5', '5', '487 m', '468 m', '421 m', '411 m', '311 m', '37 m'],
+['17', '3', '17', '142 m', '131 m', '121 m', '112 m', '110 m', '38 m'],
+['18', '4', '10', '360 m', '326 m', '302 m', '277 m', '227 m', '28 m'],
+['Retour', '36', '—', '2 959 m', '2 804 m', '2 608 m', '2 410 m', '2 003 m', '—'],
+['TOTAL', '72', '—', '6 056 m', '5 691 m', '5 324 m', '4 910 m', '4 185 m', '—']
+],
+strategies: [
+"Des mises en jeu tolérantes : Les fairways sont globalement larges, mais attention aux roughs piquants en ajonc/genêt et aux pièces d'eau latérales (trous 2, 4, 10).",
+'Le Slope élevé (136/143) vient des greens : Presque tous les greens sont surélevés, profonds (26 m à 44 m) et très torturés. Ne visez pas les drapeaux excentrés ; cherchez le bon plateau et privilégiez toujours les putts en montée !',
+"Hydratation : Parcours peu ombragé sur certaines portions en été ; pensez à la fontaine d'eau au trou n°10."
+],
+holes: [
+{ hole: 'Trou 1', par: 5, hcp: '9', dist: '481 m (B) / 464 m (J) • Green : 30 m', note: "Étang à gauche au départ, bunkers de fairway à droite sur la retombée du drive et du 2e coup, bunker à gauche du green. Conseil : Drive centre-droit (en deçà des bunkers) puis placez votre 2e coup à gauche pour ouvrir l'angle vers ce green profond (30 m)." },
+{ hole: 'Trou 2', par: 4, hcp: '3', dist: '352 m (B) / 324 m (J) • Green : 32 m', note: "Grand étang bordant le côté droit sur le tracé et l'approche, bunkers à gauche du green. Conseil : Appuyez le drive à gauche du fairway pour fuir l'eau à droite." },
+{ hole: 'Trou 3', par: 3, hcp: '18', dist: '156 m (B) / 146 m (J) • Green : 28 m', note: 'Par 3 de respiration, bunkers à droite et à gauche du green. Conseil : Fer court au centre du green.' },
+{ hole: 'Trou 4', par: 4, hcp: '6', dist: '324 m (B) / 291 m (J) • Green : 35 m', note: "Grand étang bordant tout le flanc droit du fairway et du green ! Bunker à gauche à l'approche. Conseil : Laissez le driver si besoin : un bois 3 ou hybride côté gauche du fairway sécurise le trou." },
+{ hole: 'Trou 5', par: 4, hcp: '14', dist: '345 m (B) / 326 m (J) • Green : 44 m', note: "Dogleg droit avec étang à droite à l'angle du départ, puis le plus grand green du parcours (44 m) ! Conseil : Mise en jeu gauche-centre pour contourner l'étang, puis vérifiez impérativement la position du mât sur ces 44 m de profondeur." },
+{ hole: 'Trou 6', par: 3, hcp: '13', dist: '172 m (B) / 156 m (J) • Green : 38 m', note: "Obstacle d'eau frontal, léger dénivelé et bunker à droite. Conseil : Prenez un club de plus pour porter l'eau et atteindre ce grand green (38 m)." },
+{ hole: 'Trou 7', par: 4, hcp: '4', dist: '369 m (B) / 349 m (J) • Green : 28 m', note: "Dogleg droit prononcé traversé par un fossé, petit étang à gauche à l'angle. Conseil : Placez le drive au centre-droit devant le virage sans couper trop court à gauche." },
+{ hole: 'Trou 8', par: 4, hcp: '2', dist: '392 m (B) / 362 m (J) • Green : 26 m', note: "Le trou le plus difficile de l'aller. Long Par 4 (362 m jaunes) avec obstacle d'eau à droite et hors-limites à gauche, green surélevé aux pentes sévères. Conseil : Mise en jeu droite impérative ; sur le green, jouez pour rester sous le trou afin d'éviter des putts descendants très rapides." },
+{ hole: 'Trou 9', par: 5, hcp: '15', dist: '506 m (B) / 469 m (J) • Green : 29 m', note: 'Long Par 5 plein sud revenant vers le club-house, bunkers de fairway des deux côtés et ruisseau le long de la droite. Conseil : Enchaînez 3 coups droits au centre-gauche pour éviter le ruisseau.' },
+{ hole: 'Trou 10', par: 4, hcp: '16', dist: '300 m (B) / 285 m (J) • Green : 26 m', note: "Court Par 4 avec pièce d'eau longeant tout le côté droit (fontaine d'eau sur le trou). Conseil : Fer long ou hybride plein côté gauche du fairway, puis wedge vers le centre-gauche du green." },
+{ hole: 'Trou 11', par: 3, hcp: '11', dist: '155 m (B) / 142 m (J) • Green : 35 m', note: "Survol d'obstacle d'eau frontal obligatoire vers un green de 35 m entouré de bunkers. Conseil : Choisissez un club qui porte confortablement l'eau et le premier tiers du green." },
+{ hole: 'Trou 12', par: 5, hcp: '1', dist: '494 m (B) / 471 m (J) • Green : 35 m', note: "Le trou le plus difficile du parcours. Long Par 5 rectiligne en lisière de pinède (arbres/HL à droite), bunkers de fairway et ruisseau devant/à droite du green. Conseil : Gardez la balle à gauche tout du long et assurez votre layup avant le ruisseau d'entrée de green." },
+{ hole: 'Trou 13', par: 4, hcp: '7', dist: '347 m (B) / 333 m (J) • Green : 30 m', note: "Bordé d'arbres à droite, bunkers devant le green. Conseil : Mise en jeu à gauche pour attaquer le green par l'ouverture." },
+{ hole: 'Trou 14', par: 4, hcp: '8', dist: '341 m (B) / 330 m (J) • Green : 39 m', note: "L'épouvantail du putting : green immense à 3 plateaux très prononcés précédé d'un fossé. Conseil : Identifiez absolument le plateau du drapeau (avant, milieu ou fond) : être sur le mauvais plateau rend les 2 putts presque impossibles." },
+{ hole: 'Trou 15', par: 4, hcp: '12', dist: '333 m (B) / 318 m (J) • Green : 40 m', note: "Entre les pins, ruisseau traversant à l'approche, green étiré de 40 m. Conseil : Adaptez votre fer d'attaque à la profondeur du drapeau." },
+{ hole: 'Trou 16', par: 5, hcp: '5', dist: '487 m (B) / 468 m (J) • Green : 37 m', note: "Long Par 5 longeant des plans d'eau/ruisseaux, green de 37 m bien bunkérisé. Conseil : Jouez en 3 coups posés en évitant les ruisseaux latéraux." },
+{ hole: 'Trou 17', par: 3, hcp: '17', dist: '142 m (B) / 131 m (J) • Green : 38 m', note: 'Par 3 court isolé au milieu du parcours, green de 38 m entouré de bunkers. Conseil : Ciblez le cœur du green pour assurer le par avant le dernier trou.' },
+{ hole: 'Trou 18', par: 4, hcp: '10', dist: '360 m (B) / 326 m (J) • Green : 28 m', note: "Dogleg gauche face au club-house, bunkers à la retombée du drive et étang bordant l'approche droite du green devant la terrasse du Master. Conseil : Drive au centre-droit pour ouvrir le dogleg, puis attaquez la moitié gauche du green pour fuir l'étang final." }
+]
+},
+{
+id: 'pessac-9',
+region: 'Bordeaux & Gironde',
+name: 'Golf Bluegreen Bordeaux-Pessac — Parcours 9 trous (Le Rouge)',
+shortName: 'Pessac 9T',
+formatBadge: '9 trous • Par 36',
+location: '1 Rue de la Princesse (10 avenue du Golf), 33600 Pessac (Gironde)',
+architect: 'Olivier Brizon, 1989 (mêmes site et infrastructures que le 18 trous)',
+contact: '05 57 26 03 33 • bordeaux.pessac@bluegreen.fr',
+access: 'Mêmes site et infrastructures que le 18 trous de Bordeaux-Pessac.',
+facilities: ['Practice sur eau de 90 postes, mini-golf, restaurant Le Master, Pro Shop.'],
+localRules: [
+'Identiques au 18 trous (pierres dans bunkers amovibles ; chemins artificiels, ponts hors eau et arbres tuteurés inamovibles).'
+],
+ratingsHeaders: ['Repère', 'Distance 9T', 'SSS H', 'SSS D'],
+ratingsRows: [
+['Blanc', '2 886 m', '35,7', '–'],
+['Jaune', '2 771 m', '35,2', '–'],
+['Bleu', '2 593 m', '–', '36,9'],
+['Rouge', '2 471 m', '–', '36,4'],
+['Violet', '2 079 m', '–', '–'],
+['Orange', '1 265 m', '–', '–']
+],
+summaryLine: '9 trous — Par 36 (2 886 m des blancs / 2 771 m des jaunes)',
+scoreHeaders: ['Trou', 'Par', 'Hcp', 'Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange', 'Green'],
+scoreRows: [
+['1', '5', '2', '482 m', '471 m', '430 m', '420 m', '360 m', '200 m', '21 m'],
+['2', '4', '9', '286 m', '276 m', '264 m', '230 m', '210 m', '140 m', '33 m'],
+['3', '3', '6', '128 m', '118 m', '113 m', '109 m', '70 m', '70 m', '20 m'],
+['4', '4', '1', '344 m', '329 m', '316 m', '302 m', '251 m', '90 m', '28 m'],
+['5', '4', '5', '326 m', '320 m', '310 m', '296 m', '246 m', '180 m', '33 m'],
+['6', '4', '3', '321 m', '291 m', '286 m', '274 m', '233 m', '135 m', '36 m'],
+['7', '4', '4', '345 m', '336 m', '315 m', '305 m', '270 m', '150 m', '30 m'],
+['8', '3', '7', '158 m', '150 m', '144 m', '134 m', '109 m', '80 m', '33 m'],
+['9', '5', '8', '496 m', '480 m', '415 m', '401 m', '330 m', '220 m', '41 m'],
+['TOTAL 9T', '36', '—', '2 886 m', '2 771 m', '2 593 m', '2 471 m', '2 079 m', '1 265 m', '—']
+],
+strategies: [
+'Un vrai parcours technique (pas un compact) : Très étroit, bordé de pins, avec des fairways en « tôle ondulée » et des doglegs très prononcés.',
+"Privilégiez le placement : L'eau et les drains traversent plusieurs trous (1, 2, 3, 4, 6, 7, 8). Sortez le bois 3, l'hybride ou les fers longs au départ pour rester sur les fairways ondulés."
+],
+holes: [
+{ hole: 'Trou 1', par: 5, hcp: '2', dist: '482 m (B) / 471 m (J) • Green : 21 m', note: 'Couloir très étroit vers le nord-ouest entre pins à gauche et ruisseau/étang à droite au départ, bunkers à droite, green peu profond (21 m). Conseil : Bois 3 ou hybride plein centre ; construisez en 3 coups droits pour contrôler le wedge sur ce petit green.' },
+{ hole: 'Trou 2', par: 4, hcp: '9', dist: '286 m (B) / 276 m (J) • Green : 33 m', note: 'Court Par 4 avec ruisseau/étang à droite et bunkers à gauche sur le fairway. Conseil : Fer 5 ou hybride au centre-gauche (devant les bunkers) pour attaquer ce grand green (33 m).' },
+{ hole: 'Trou 3', par: 3, hcp: '6', dist: '128 m (B) / 118 m (J) • Green : 20 m', note: "Court (118 m jaunes) mais piégeux : survol d'une pièce d'eau frontale vers un petit green (20 m) encadré de bunkers. Conseil : Prenez la canne pour porter franchement l'eau et rester au milieu du green." },
+{ hole: 'Trou 4', par: 4, hcp: '1', dist: '344 m (B) / 329 m (J) • Green : 28 m', note: "Le trou le plus difficile. Dogleg droit très prononcé contournant les pins et le ruisseau, fairway ondulé. Conseil : Placez le départ côté gauche du virage (fer long ou hybride) pour vous ouvrir la fenêtre vers le green." },
+{ hole: 'Trou 5', par: 4, hcp: '5', dist: '326 m (B) / 320 m (J) • Green : 33 m', note: 'Au nord du tracé, très étroit entre les pins, léger dogleg gauche. Conseil : Mise en jeu droite impérative ; la moindre balle dans la pinède coûte un coup.' },
+{ hole: 'Trou 6', par: 4, hcp: '3', dist: '321 m (B) / 291 m (J) • Green : 36 m', note: "Dogleg droit marqué traversé par des fossés/drains, très grand green (36 m). Conseil : Assurez le départ devant l'angle du dogleg pour éviter les drains transversaux sur le 2e coup." },
+{ hole: 'Trou 7', par: 4, hcp: '4', dist: '345 m (B) / 336 m (J) • Green : 30 m', note: 'Fairway en « tôle ondulée » croisant les drains bleus, dogleg droit. Conseil : Adaptez votre posture aux pentes du fairway et prenez un club sûr pour attaquer le green (30 m).' },
+{ hole: 'Trou 8', par: 3, hcp: '7', dist: '158 m (B) / 150 m (J) • Green : 33 m', note: "Par 3 de 150 m (jaunes) longeant l'étang intermédiaire à droite. Conseil : Visez la moitié gauche de ce grand green (33 m) pour éliminer tout risque d'eau." },
+{ hole: 'Trou 9', par: 5, hcp: '8', dist: '496 m (B) / 480 m (J) • Green : 41 m', note: "Grand Par 5 de retour vers le club-house, bordé de pins à gauche et de bunkers à droite, immense green de 41 m. Conseil : Déroulez en 3 coups propres et ajustez soigneusement votre distance d'approche selon la position du drapeau sur les 41 m de green." }
+]
+}
+];
+
+// =========================================================================
+// 3. RÈGLES & ÉTIQUETTE (6 CHAPITRES COMPLETS) + LEXIQUE COMPLET (7 CATÉGORIES)
+// =========================================================================
+const RULES_CHAPTERS = [
+{
+id: 'ethique-securite-cadence',
+number: '1',
+title: 'Éthique, Sécurité, Cadence & Tenue',
+subtitle: 'Esprit du jeu (1.2), sécurité/orage, rythme (40s / 3 min) et soin du terrain',
+entries: [
+{
+topic: 'Piliers & Esprit du jeu (Règle 1.2)',
+keywords: 'ethique etiquette respect auto-arbitrage integrite esprit du jeu 1.2 conduite',
+text: 'Trois piliers : respect des autres joueurs, du parcours et de soi-même. Auto-arbitrage, intégrité, considération et soin du terrain. Le Comité peut appliquer des sanctions (y compris disqualification pour faute grave) en cas de manquement sérieux à l’esprit du jeu.'
+},
+{
+topic: 'Sécurité & Signal « BALLE ! / FORE ! »',
+keywords: 'securite portee balle fore danger personnel',
+text: 'Ne jamais jouer si une personne est à portée de tir ou dans la zone de swing. Crier immédiatement et fortement « BALLE ! » (ou « FORE ! ») en cas de trajectoire dangereuse.'
+},
+{
+topic: 'Sécurité face à l’orage',
+keywords: 'orage foudre danger mortel pieds joints arbres eau abri',
+text: 'Interruption du jeu immédiate et obligatoire en cas d’orage/foudre. Offrir le moins de surface au sol (pieds joints), éviter arbres isolés, points hauts, cours d’eau, clôtures métalliques et parapluies à manche métallique.'
+},
+{
+topic: 'Le Tour & Cadence de jeu (Règle 5 & Ready Golf)',
+keywords: 'cadence rythme 40 secondes ready golf pret jouez recherche 3 minutes score green regle 5',
+text: 'Règle 5 : respecter l’heure de départ, ne pas s’entraîner sur le parcours avant le tour en Stroke Play et jouer sans retard déraisonnable. 40 secondes max pour jouer dès que prêt ; « Ready Golf » encouragé en Stroke Play ; recherche limitée à 3 minutes ; noter les scores au départ du trou suivant.'
+},
+{
+topic: 'Sanctions pour retard déraisonnable (Règle 5.6a)',
+keywords: 'retard sanction 5.6a penalite generale disqualification match play stroke play',
+text: '1re infraction : 1 coup de pénalité ; 2e infraction : pénalité générale (perte du trou en Match Play / 2 coups en Stroke Play) ; 3e infraction : disqualification.'
+},
+{
+topic: 'Soin du terrain & Tenue vestimentaire',
+keywords: 'divot bunker rateau pitch green chariot voiturette soft spikes tenue telephone',
+text: 'Replacer les divots ; bunkers : entrer/sortir par le côté le plus bas, ratisser les traces et poser le râteau dehors parallèle au bord ; relever les pitchs sur le green ; pas de chariots/voiturettes sur greens et départs ; soft spikes et téléphone silencieux.'
+}
+]
+},
+{
+id: 'regles-generales-equipement',
+number: '2',
+title: 'Règles Générales, Équipement & Organisation',
+subtitle: 'Devise, zones (2.4), 14 clubs (4), jeu adapté (25), conseils et cadets',
+entries: [
+{
+topic: 'Principes fondamentaux & Marque d’identification',
+keywords: 'devise balle ou elle repose marque identification perdue',
+text: '« Jouez la balle là où elle repose, jouez le parcours tel qu’il est et si vous ne pouvez faire ni l’un ni l’autre, faites ce qui est juste ». Chaque balle doit porter une marque distinctive ; une balle non identifiable est perdue.'
+},
+{
+topic: 'Zones hors jeu / Terrain en réparation (Règle 2.4)',
+keywords: 'zone jeu interdit ncz no play zone 2.4 reparation protection',
+text: 'Une zone de jeu interdit (NCZ) est une partie définie d’une condition anormale ou d’une zone à pénalité où il est strictement interdit de jouer la balle telle quelle ; le joueur doit obligatoirement se dégager.'
+},
+{
+topic: 'Équipement : 14 clubs, balles & mesure (Règle 4)',
+keywords: '14 clubs sac telemetre gps pente vent niveau bulle fil a plomb 4 4.3 club endommage',
+text: 'Règle 4 : maximum 14 clubs conformes dans le sac pendant un tour (un club endommagé en cours de jeu peut être réparé ou utilisé, mais pas remplacé sauf exception de règle locale). Télémètres et GPS autorisés pour la distance ; interdits : mesure de pente, évaluation du vent et aides physiques (niveau à bulle, fil à plomb).'
+},
+{
+topic: 'Conseils (Règle 10.2a) & Rôle du Cadet (Règle 10.3)',
+keywords: 'conseil cadet 10.2a 10.3 partenaire ligne visee alignement',
+text: 'Interdiction de demander/donner des conseils techniques ou tactiques sauf à son cadet, son partenaire ou le cadet de son partenaire (infos publiques autorisées). Un seul cadet à la fois ; interdiction de se tenir sur la ligne de visée derrière le joueur pendant le coup.'
+},
+{
+topic: 'Modifications pour joueurs handicapés (Règle 25)',
+keywords: 'handicap handigolf modifications 25 prothese béquille fauteuil',
+text: 'La Règle 25 s’applique à tous les joueurs présentant un handicap (aveugles, amputés, mobilité réduite, déficiences intellectuelles) et autorise des aménagements encadrés (aide d’un accompagnateur, béquilles, dispositifs d’assistance).'
+}
+]
+},
+{
+id: 'cinq-zones-parcours',
+number: '3',
+title: 'Les 5 Zones Réglementaires du Parcours',
+subtitle: 'Aire de départ, zone générale, bunkers, zones à pénalité et greens',
+entries: [
+{
+topic: 'Aire de départ (Teeing Area — Règle 6.2)',
+keywords: 'aire de depart teeing area 2 longueurs de club marque match play stroke play 6.2',
+text: 'Rectangle de 2 longueurs de club de profondeur délimité en façade par les bords extérieurs des marques. Jeu hors zone : en Match Play, l’adversaire peut annuler le coup ; en Stroke Play, pénalité générale (2 coups) et obligation de rejouer depuis la zone.'
+},
+{
+topic: 'Mauvaise balle (Règle 6.3c)',
+keywords: 'mauvaise balle 6.3c penalite generale match play stroke play',
+text: 'Jouer une mauvaise balle entraîne la pénalité générale (perte du trou en Match Play ; 2 coups en Stroke Play et obligation de corriger l’erreur en jouant sa propre balle avant de jouer le trou suivant).'
+},
+{
+topic: 'Zone générale & Bunkers (Règle 12)',
+keywords: 'zone generale fairway rough bunker sable toucher tester stance 12',
+text: 'Zone générale : tout le parcours hors des 4 autres zones. Bunkers : interdit de toucher le sable pour tester sa consistance ou directement devant/derrière la balle à l’essai ou au backswing ; autorisé d’enfoncer ses pieds, s’appuyer pour l’équilibre ou ratisser.'
+},
+{
+topic: 'Zones à pénalité (Règle 17) & Greens (Règle 13)',
+keywords: 'zone a penalite jaune rouge eau green drapeau bord du trou 10 secondes 13 17 13.1f 13.3',
+text: 'Zones à pénalité (jaune ou rouge) : droit de jouer la balle sans pénalité (interdictions de toucher sol/eau supprimées). Greens : drapeau laissé ou retiré (aucune pénalité si touché depuis le green). Mauvais green (13.1f) : dégagement gratuit obligatoire si la balle ou le stance s’y trouve. Balle au bord du trou (13.3) : temps de marche + 10 s d’attente ; si elle tombe ensuite, elle compte pour le dernier coup + 1 coup.'
+}
+]
+},
+{
+id: 'formes-jeu-cartes-score',
+number: '4',
+title: 'Formes de Jeu, Compétitions & Cartes de Score',
+subtitle: 'Match Play, Stroke Play, Stableford, équipes et arbitrage (20.1c)',
+entries: [
+{
+topic: 'Match Play (Règle 3.2) & Stroke Play (Règle 3.3)',
+keywords: 'match play stroke play concession hole out brut net 3.2 3.3',
+text: 'Match Play : affrontement trou par trou, concessions irrévocables. Stroke Play : cumul des coups + pénalités sur le tour, obligation de terminer chaque trou (hole out). Brut = coups réels ; Net = brut ajusté des coups de handicap.'
+},
+{
+topic: 'Formules individuelles alternatives (Règle 21)',
+keywords: 'stableford par bogey score maximum trois balles 21 bogey 1 par 2 birdie 3 eagle 4 albatros 5',
+text: 'Stableford (21.1) : double bogey ou pire = 0 pt, bogey = 1 pt, par = 2 pts, birdie = 3 pts, eagle = 4 pts, albatros = 5 pts (relevage possible dès 0 pt). Score maximum (21.2), Par/Bogey (21.3), Trois Balles Match Play (21.4).'
+},
+{
+topic: 'Formules par équipes (Règles 22, 23 & 24)',
+keywords: 'foursome quatre balles 4bbb greensome chapman scramble texas florida 22 23 24',
+text: 'Foursome : 1 balle, coups/départs alternés (impairs/pairs). Quatre Balles (4BBB) : chacun sa balle, meilleur score retenu. Greensome, Chapman, Scramble, Texas Scramble et Florida Scramble.'
+},
+{
+topic: 'Cartes de score, Responsabilités (3.3b) & 2e Balle (20.1c)',
+keywords: 'carte de score marqueur certification comite handicap minore disqualification 3.3b 20.1c deuxieme balle doute',
+text: 'Joueur et marqueur certifient la carte. Depuis 2023 : le joueur est responsable de l’exactitude des scores bruts trou par trou ; le Comité additionne et applique le handicap. Score minoré sur un trou = disqualification. En Stroke Play, en cas de doute sur une règle (20.1c(3)), on peut jouer une 2e balle et signaler les faits au Comité avant de rendre la carte.'
+}
+]
+},
+{
+id: 'drops-degagements-penalites',
+number: '5',
+title: 'Procédures de Dégagement, Drops & Pénalités',
+subtitle: 'Drop genou, balles déplacées/déviées (9.4, 11.1), mauvais endroit (14.7), gratuit & pénalité',
+entries: [
+{
+topic: 'Balle déplacée par le joueur (Règle 9.4) & Déviée (Règle 11.1)',
+keywords: 'balle deplacee 9.4 11.1 deviee accidentellement replacer green recherche',
+text: '9.4 : si le joueur déplace accidentellement sa balle au repos (hors green et hors recherche), il encourt 1 coup de pénalité et doit la replacer. 11.1 : si une balle en mouvement heurte accidentellement un joueur, son équipement ou une personne, aucune pénalité et la balle est jouée là où elle repose.'
+},
+{
+topic: 'Procédure officielle du drop (Règle 14.3) & Mauvais endroit (14.7)',
+keywords: 'drop genou debout zone de degagement 2e drop placer 14.3 14.7 mauvais endroit',
+text: 'Lâcher la balle directement depuis la hauteur du genou (joueur debout), sans lancer ni rotation, dans la zone de dégagement. Si elle roule hors de la zone : 2e drop ; si elle sort encore, la placer où le 2e drop a touché le sol. Jouer d’un mauvais endroit (14.7) : pénalité générale (2 coups en Stroke Play / perte du trou en Match Play).'
+},
+{
+topic: 'Dégagements GRATUITS (Règles 15 & 16)',
+keywords: 'gratuit detritus loose impediments obstruction amovible 15.3 anl tr gur ppd 1 longueur balle enfoncee 15 16 16.1',
+text: 'Détritus (15.1) et obstructions amovibles (15.2) : sans pénalité. Balle qui interfère sur la ligne d’un autre joueur (15.3) : sur le green, droit de demander à la marquer et la relever. Conditions anormales du parcours (16.1 : trous d’animaux, TR/GUR, obstructions inamovibles, eau temporaire) : Point le Plus Proche de Dégagement Complet (PPD) + 1 longueur de club, pas plus près du trou. En bunker (16.1c) : dégagement gratuit dans le bunker (ou hors bunker pour 1 coup). Balle enfoncée (16.3) : 1 longueur derrière l’impact dans la zone générale.'
+},
+{
+topic: 'Zones à pénalité (Règle 17 — 1 coup)',
+keywords: 'zone jaune rouge 17 1 coup coup et distance arriere sur la ligne 2 longueurs lateral',
+text: 'Zone Jaune (2 options) : coup et distance, ou arrière sur la ligne. Zone Rouge (3 options) : les 2 options + dégagement latéral dans 2 longueurs de club à partir du point d’entrée.'
+},
+{
+topic: 'Balle injouable (Règle 19)',
+keywords: 'balle injouable 19 1 coup 2 coups bunker dehors 19.3',
+text: 'Au seul jugement du joueur (hors zone à pénalité) pour 1 coup : coup et distance, arrière sur la ligne ou latéral (2 longueurs). En bunker (19.3) : drop dans le bunker (1 coup) ou arrière sur la ligne hors du bunker pour 2 coups.'
+},
+{
+topic: 'Balle perdue, Hors Limites (OB) & Provisoire (Règle 18)',
+keywords: 'balle perdue hors limites ob provisoire 3 minutes e-5 2 coups 18',
+text: 'Perdue (> 3 min) ou OB : coup et distance (+1 coup). Balle provisoire (18.3) : annoncée explicitement « provisoire » ; abandonnée si la balle d’origine est retrouvée dans les 3 minutes. Règle locale E-5 (optionnelle) : fairway le plus proche pour 2 coups.'
+}
+]
+},
+{
+id: 'whs-debuter-golf',
+number: '6',
+title: 'Système WHS & Débuter le Golf',
+subtitle: 'Index WHS, licence FFGolf, PASS Carte Verte et premier index',
+entries: [
+{
+topic: 'Système WHS (World Handicap System)',
+keywords: 'whs index 8 meilleurs 20 parcours course rating slope rating 54.0 2020',
+text: 'Unifié par R&A et USGA depuis 2020. Moyenne des 8 meilleurs différentiels de score parmi les 20 derniers parcours enregistrés (ajustés avec Course Rating et Slope Rating). Handicap maximum : 54.0.'
+},
+{
+topic: 'Licence FFGolf, PASS Carte Verte & 1er Index',
+keywords: 'licence ffgolf carte verte 30 heures 54 trous premier index debuter',
+text: 'Licence FFGolf : obligatoire pour jouer, être assuré et enregistrer ses cartes en compétition. PASS Carte Verte (~30 h de cours) : atteste autonomie, règles et étiquette. 1er index : dès 54 trous enregistrés (ex. 3 × 18 trous).'
+}
+]
+}
+];
+
+const LEXIQUE_INTRO = "Voici un lexique complet, structuré par grandes catégories, pour maîtriser l’ensemble du vocabulaire golfique — du matériel jusqu’aux règles, en passant par le parcours, la technique et le jargon de club-house.";
+const LEXIQUE_CATEGORIES = [
+{
+id: 'architecture-parcours',
+number: '1',
+shortLabel: 'Parcours',
+title: 'L’architecture du parcours',
+entries: [
+{ term: 'Aire de départ (Tee box)', def: 'Zone délimitée par deux marques (repères) d’où le joueur effectue son premier coup sur un trou.' },
+{ term: 'Fairway', def: 'Partie tondue ras reliant le départ au green. C’est la zone idéale pour jouer son coup suivant.' },
+{ term: 'Rough', def: 'Zone d’herbe plus haute et plus dense bordant le fairway. Plus il est épais (heavy rough), plus la balle est difficile à extraire.' },
+{ term: 'Pré-green (Fringe / Collier)', def: 'Fine bande d’herbe tondue légèrement plus haut que le green, mais plus ras que le fairway, qui entoure la zone de putt.' },
+{ term: 'Green', def: 'Surface tondue très ras où se trouve le trou matérialisé par le drapeau. C’est la zone du putting.' },
+{ term: 'Bunker (Fosse de sable)', def: 'Obstacle rempli de sable destiné à sanctionner un coup imprécis. On distingue les bunkers de fairway et les bunkers de green.' },
+{ term: 'Zone à pénalité (Obstacle d’eau)', def: 'Étendue d’eau (lac, rivière, étang) ou zone délimitée par des piquets jaunes ou rouges.' },
+{ term: 'Hors-limites (Out of Bounds / OB)', def: 'Zone extérieure au parcours, délimitée par des piquets blancs. Y envoyer sa balle entraîne une pénalité de coup et distance.' },
+{ term: 'Dogleg', def: 'Trou dont le fairway forme un virage marqué (à gauche ou à droite) avant d’atteindre le green.' },
+{ term: 'Drapeau (Flagstick)', def: 'Tige plantée dans le trou permettant de repérer sa position de loin.' },
+{ term: 'Ligne de jeu / Ligne de putt', def: 'Trajectoire imaginaire que le joueur souhaite faire suivre à sa balle vers la cible ou le trou.' }
+]
+},
+{
+id: 'scores-formules',
+number: '2',
+shortLabel: 'Scores',
+title: 'Les scores et formules de jeu',
+entries: [
+{ term: 'Par', def: 'Nombre théorique de coups fixé pour jouer un trou (généralement Par 3, Par 4 ou Par 5) ou l’ensemble d’un parcours (souvent Par 72 sur 18 trous).' },
+{ term: 'Albatros (Double Eagle)', def: 'Score de trois coups sous le par sur un même trou (-3).' },
+{ term: 'Eagle', def: 'Score de deux coups sous le par (-2).' },
+{ term: 'Birdie', def: 'Score d’un coup sous le par (-1).' },
+{ term: 'Bogey', def: 'Score d’un coup au-dessus du par (+1).' },
+{ term: 'Double Bogey / Triple Bogey', def: 'Score de deux (+2) ou trois (+3) coups au-dessus du par.' },
+{ term: 'Condor', def: 'Score extrêmement rare de quatre coups sous le par (-4), par exemple un trou-en-un sur un Par 5.' },
+{ term: 'Trou-en-un (Hole-in-One / Ace)', def: 'Fait d’envoyer la balle directement dans le trou dès le premier coup depuis l’aire de départ.' },
+{ term: 'Stroke Play', def: 'Formule de jeu classique où l’on additionne tous les coups joués sur l’ensemble des trous. Le plus petit total gagne.' },
+{ term: 'Match Play', def: 'Formule en duel (1 contre 1 ou équipe contre équipe) où l’on joue chaque trou indépendamment. Le vainqueur est celui qui remporte le plus de trous.' },
+{ term: 'Stableford', def: 'Formule par points où chaque score sur un trou rapporte des points en fonction du par et du handicap du joueur (0 pour un double bogey ou plus, 1 pour bogey, 2 pour par, 3 pour birdie, 4 pour eagle).' },
+{ term: 'Index (Handicap)', def: 'Indicateur numérique reflétant le niveau d’un joueur. Plus l’index est bas (proche de 0), meilleur est le joueur.' },
+{ term: 'Score Brut / Net', def: 'Le brut est le nombre réel de coups joués ; le net est le score brut ajusté en fonction des coups rendus par l’index.' },
+{ term: 'All Square (A/S)', def: 'Égalité parfaite entre deux joueurs en Match Play.' },
+{ term: 'Dormie', def: 'Situation en Match Play où un joueur possède un nombre de trous d’avance égal au nombre de trous restant à jouer (ex : 3 up avec 3 trous à jouer).' }
+]
+},
+{
+id: 'materiel-sac',
+number: '3',
+shortLabel: 'Matériel',
+title: 'Le matériel et le sac',
+entries: [
+{ term: 'Driver (Bois 1)', def: 'Club le plus long et avec le moins d’ouverture (loft), conçu pour frapper la balle le plus loin possible depuis le départ sur un tee.' },
+{ term: 'Bois de parcours (Fairway woods)', def: 'Clubs numérotés (Bois 3, 5, 7…) utilisés pour les longs coups sur le fairway ou au départ.' },
+{ term: 'Hybride (Rescue)', def: 'Club combinant les caractéristiques d’un bois et d’un fer, plus facile à jouer que les longs fers (3, 4, 5).' },
+{ term: 'Fers (Irons)', def: 'Série de clubs numérotés généralement du 4 au 9. Plus le chiffre est bas, plus le manche est long et la face fermée (trajectoire basse et longue).' },
+{ term: 'Wedges', def: 'Clubs très ouverts destinés aux approches et aux sorties de bunker : Pitching Wedge (PW), Gap/Approach Wedge (GW/AW), Sand Wedge (SW) et Lob Wedge (LW).' },
+{ term: 'Putter', def: 'Club à face plate utilisé sur le green (et parfois autour) pour faire rouler la balle jusqu’au trou.' },
+{ term: 'Loft', def: 'Angle d’ouverture de la face de club, mesuré en degrés, qui détermine la hauteur et la distance du coup.' },
+{ term: 'Lie', def: 'Angle formé entre le manche (shaft) et la semelle du club lorsque celui-ci repose à plat au sol.' },
+{ term: 'Shaft (Manche)', def: 'Tige du club (en acier ou en graphite), caractérisée par son poids et sa flexibilité (Lady, Senior/Lite, Regular, Stiff, Extra-Stiff).' },
+{ term: 'Grip', def: 'Revêtement en caoutchouc ou en matière synthétique situé en haut du manche permettant de tenir le club.' },
+{ term: 'Hosel', def: 'Douille reliant le manche (shaft) à la tête du club.' },
+{ term: 'Sweet spot', def: 'Zone idéale de frappe située au centre de la face du club pour un transfert d’énergie maximal.' },
+{ term: 'Tee', def: 'Petit support en bois ou en plastique sur lequel on pose la balle uniquement sur l’aire de départ.' },
+{ term: 'Relève-pitch (Pitchfork)', def: 'Petit outil en métal servant à réparer la marque d’impact laissée par la balle sur le green.' },
+{ term: 'Télémètre / GPS', def: 'Appareils permettant de mesurer la distance exacte jusqu’au drapeau ou aux obstacles.' }
+]
+},
+{
+id: 'coups-trajectoires',
+number: '4',
+shortLabel: 'Coups',
+title: 'Les coups et les trajectoires',
+entries: [
+{ term: 'Drive', def: 'Premier coup joué au driver (ou bois) sur un Par 4 ou un Par 5.' },
+{ term: 'Approche (Chip / Pitch)', def: 'Coup court joué autour du green. Le chip (approche roulée) vole peu et roule beaucoup ; le pitch (approche levée) vole haut et s’arrête vite.' },
+{ term: 'Lob shot', def: 'Approche très haute et très courte, destinée à franchir un obstacle proche du green.' },
+{ term: 'Bump and run', def: 'Approche basse jouée avec un club peu ouvert (fer 7 ou 8) pour faire rouler la balle sur la pente.' },
+{ term: 'Putt', def: 'Coup joué sur le green pour faire rouler la balle vers le trou.' },
+{ term: 'Lag putt', def: 'Long putt dont l’objectif principal n’est pas de rentrer directement, mais de déposer la balle au plus près du trou pour assurer le coup suivant.' },
+{ term: 'Sortie de bunker (Splash shot)', def: 'Coup consistant à frapper le sable juste avant la balle pour que la gerbe de sable la projette hors de la fosse.' },
+{ term: 'Punch shot (Coup bas)', def: 'Coup à trajectoire basse et pénétrante, idéal sous les branches ou face au vent.' },
+{ term: 'Draw', def: 'Trajectoire maîtrisée qui part légèrement à droite de la cible avant de revenir vers la gauche (pour un droitier).' },
+{ term: 'Fade', def: 'Trajectoire maîtrisée qui part légèrement à gauche de la cible avant de revenir vers la droite (pour un droitier).' },
+{ term: 'Hook', def: 'Effet involontaire et prononcé faisant partir la balle fortement vers la gauche (pour un droitier).' },
+{ term: 'Slice', def: 'Effet involontaire et prononcé faisant partir la balle fortement vers la droite (pour un droitier).' },
+{ term: 'Top (Toper)', def: 'Frapper la balle au-dessus de son équateur, ce qui la fait rouler bas et fort au sol.' },
+{ term: 'Gratte (Fat shot / Chunk)', def: 'Frapper le sol avant la balle, ce qui freine le club et fait perdre beaucoup de distance.' },
+{ term: 'Socket (Shank)', def: 'Coup catastrophique frappé avec le talon du club (hosel), faisant partir la balle quasiment à 90 degrés sur la droite (pour un droitier).' },
+{ term: 'Backspin (Rétro)', def: 'Rotation arrière imprimée à la balle qui la fait freiner brutalement ou reculer à l’atterrissage.' }
+]
+},
+{
+id: 'technique-swing',
+number: '5',
+shortLabel: 'Technique',
+title: 'Technique et mécanique du swing',
+entries: [
+{ term: 'Adresse (Setup)', def: 'Position statique du joueur devant la balle juste avant d’entamer son mouvement (grip, posture, alignement).' },
+{ term: 'Stance', def: 'Position et écartement des pieds à l’adresse.' },
+{ term: 'Alignement', def: 'Orientation du corps (pieds, hanches, épaules) et de la face de club par rapport à la cible.' },
+{ term: 'Takeaway', def: 'Début du mouvement de montée du club (les premiers centimètres après la balle).' },
+{ term: 'Backswing', def: 'Phase de montée du club derrière soi jusqu’au sommet de l’élan.' },
+{ term: 'Transition', def: 'Moment clé où le joueur passe du sommet du backswing au début de la descente.' },
+{ term: 'Downswing', def: 'Phase de descente du club vers la balle.' },
+{ term: 'Release (Libération)', def: 'Action de libérer l’angle des poignets et la rotation des avant-bras au moment de l’impact.' },
+{ term: 'Impact', def: 'Instant précis où la face de club entre en contact avec la balle.' },
+{ term: 'Follow-through', def: 'Phase qui suit immédiatement l’impact, lorsque le club continue sa course vers l’avant.' },
+{ term: 'Finish', def: 'Position finale d’équilibre du joueur une fois le swing terminé.' },
+{ term: 'Divot', def: 'Motte de gazon arrachée par le club au moment (ou juste après) l’impact.' },
+{ term: 'Tempo', def: 'Rythme et fluidité globale d’un swing, souvent décrit comme un ratio entre la durée de la montée et celle de la descente.' }
+]
+},
+{
+id: 'regles-situations',
+number: '6',
+shortLabel: 'Règles',
+title: 'Les règles et situations de jeu',
+entries: [
+{ term: 'Balle provisoire', def: 'Seconde balle jouée depuis le même endroit lorsqu’on craint que la première ne soit perdue ou hors-limites, afin de gagner du temps.' },
+{ term: 'Drop (Dropper)', def: 'Action de laisser tomber une balle à hauteur de genou dans une zone de dégagement définie, avec ou sans coup de pénalité.' },
+{ term: 'Balle injouable', def: 'Décision d’un joueur qui estime ne pas pouvoir frapper sa balle (ex : coincée dans un buisson). Il peut alors se dégager selon trois options, moyennant un coup de pénalité.' },
+{ term: 'Terrain en réparation (GUR - Ground Under Repair)', def: 'Zone signalée (souvent en bleu) où le joueur bénéficie d’un dégagement gratuit sans pénalité.' },
+{ term: 'Obstruction amovible / inamovible', def: 'Un objet artificiel (râteau, bouteille, piquet) est amovible (on peut l’enlever). Une structure fixe (chemin goudronné, banc, bouche d’arrosage) est inamovible (dégagement gratuit si elle gêne le stance ou le swing).' },
+{ term: 'Détritus (Loose impediments)', def: 'Éléments naturels non attachés (feuilles, brindilles, cailloux) que l’on peut déplacer sans pénalité, tant que la balle ne bouge pas.' },
+{ term: 'Balle pluguée (Embedded ball)', def: 'Balle enfoncée dans son propre impact dans le sol (hors bunker). Elle donne droit à un dégagement gratuit dans la zone générale.' },
+{ term: 'Lie', def: 'Désigne ici la façon dont la balle repose au sol (un bon lie sur l’herbe rase, un mauvais lie dans un trou ou un divot).' },
+{ term: 'Balle donnée (Gimme)', def: 'En Match Play ou partie amicale, l’adversaire accorde le putt restant sans que le joueur n’ait à le taper.' },
+{ term: 'Pénalité', def: 'Coup(s) ajouté(s) au score d’un joueur suite à une infraction aux règles ou à un dégagement (balle dans l’eau, OB, balle perdue).' },
+{ term: 'Honneur', def: 'Droit de jouer en premier sur l’aire de départ, accordé au joueur ayant réalisé le meilleur score sur le trou précédent.' }
+]
+},
+{
+id: 'etiquette-jargon',
+number: '7',
+shortLabel: 'Étiquette',
+title: 'L’étiquette et le jargon du parcours',
+entries: [
+{ term: 'Balle ! (Fore !)', def: 'Cri d’avertissement obligatoire pour prévenir les autres joueurs qu’une balle se dirige dangereusement vers eux.' },
+{ term: 'Pitch', def: 'Impact laissé par une balle tombant sur le green. Il est impératif de le réparer avec un relève-pitch.' },
+{ term: 'Ligne de putt', def: 'Trajectoire entre la balle d’un joueur et le trou. Par respect, on ne marche jamais sur la ligne de putt d’un partenaire de jeu.' },
+{ term: 'Ready Golf', def: 'Principe de fluidité qui encourage les joueurs à jouer dès qu’ils sont prêts (si cela ne gêne personne), plutôt que d’attendre strictement l’ordre du plus loin.' },
+{ term: 'Caddie', def: 'Personne qui porte le sac du joueur, nettoie ses clubs, lit les pentes et lui donne des conseils stratégiques.' },
+{ term: 'Marshal (Commissaire de parcours)', def: 'Officiel chargé de veiller au respect du rythme de jeu et de l’étiquette sur le terrain.' },
+{ term: 'Air shot (Whiff)', def: 'Swing complet qui manque totalement la balle. Il compte néanmoins pour un coup !' },
+{ term: 'Sandy (ou Sandie)', def: 'Sauver le par après avoir envoyé sa balle dans un bunker de green.' },
+{ term: 'Scrambling', def: 'Capacité d’un joueur à sauver le par alors qu’il a raté le green en régulation.' },
+{ term: 'GIR (Green in Regulation)', def: 'Atteindre le green en régulation, c’est-à-dire en deux coups de moins que le par (en 1 coup sur un Par 3, en 2 sur un Par 4, en 3 sur un Par 5).' },
+{ term: 'Clubhouse', def: 'Bâtiment principal du golf accueillant le pro-shop, l’accueil, les vestiaires et le restaurant (souvent surnommé le « 19e trou »).' },
+{ term: 'Practice (Driving Range)', def: 'Zone d’entraînement équipée de tapis ou de gazon permettant de taper des balles pour s’échauffer ou travailler sa technique.' }
+]
+}
+];
+
+// =========================================================================
+// 4. PERSISTANCE LOCALSTORAGE & ÉTAT GLOBAL
+// =========================================================================
+const STORAGE_KEYS = {
+courseId: 'swingo_course_id',
+courseTab: 'swingo_course_tab',
+teeFilter: 'swingo_tee_filter',
+lastWeather: 'swingo_last_weather'
+};
+let toastTimer = null;
+function savePref(key, value) {
+try { localStorage.setItem(key, value); } catch (e) {}
+}
+function loadPref(key, fallback) {
+try {
+const v = localStorage.getItem(key);
+return v !== null ? v : fallback;
+} catch (e) {
+return fallback;
+}
+}
+function loadCachedWeather() {
+try {
+const raw = localStorage.getItem(STORAGE_KEYS.lastWeather);
+if (!raw) return null;
+const parsed = JSON.parse(raw);
+if (parsed && typeof parsed.temp === 'number' && parsed.city) {
+return parsed;
+}
+} catch (e) {}
+return null;
+}
+function formatTimeLabel(timestamp) {
+const d = timestamp ? new Date(timestamp) : new Date();
+const hh = String(d.getHours()).padStart(2, '0');
+const mm = String(d.getMinutes()).padStart(2, '0');
+return `${hh}h${mm}`;
+}
+const cachedWeather = loadCachedWeather();
+const initialCourseId = loadPref(STORAGE_KEYS.courseId, 'chantilly');
+const validInitialCourseId = COURSES_DATA.some(c => c.id === initialCourseId) ? initialCourseId : 'chantilly';
+const initialCourseTab = loadPref(STORAGE_KEYS.courseTab, 'infos');
+const validInitialCourseTab = ['infos', 'strategie', 'score', 'caddy'].includes(initialCourseTab) ? initialCourseTab : 'infos';
+const state = {
+currentTab: 'home',
+practiceStep: 'sectors',
+selectedSectorId: null,
+activeRubricId: 'driver',
+selectedRoutineIndex: null,
+parcoursStep: 'regions',
+selectedRegion: null,
+selectedCourseId: validInitialCourseId,
+courseDetailTab: validInitialCourseTab,
+scoreTeeFilter: loadPref(STORAGE_KEYS.teeFilter, 'ALL'),
+rulesStep: 'menu',
+rulesSubView: 'regles',
+rulesSearchQuery: '',
+selectedRuleChapterId: null,
+allRuleChaptersExpanded: false,
+lexiqueSearchQuery: '',
+selectedLexiqueCategoryId: null,
+lexiqueCategoryFilter: 'ALL',
+allLexiqueExpanded: false,
+allCaddyHolesExpanded: false,
+weather: cachedWeather ? {
+...cachedWeather,
+loading: false,
+errorMsg: cachedWeather.updatedAt ? `Cache • ${cachedWeather.updatedAt}` : ''
+} : {
+city: 'Rueil-Malmaison',
+lat: 48.8769,
+lon: 2.1893,
+region: 'Île-de-France',
+temp: 16,
+condition: 'Conditions tempérées idéales',
+icon: 'fa-sun',
+precipitation: 0,
+humidity: 58,
+wind: 8,
+weatherCode: 1,
+isFallback: true,
+updatedAt: '',
+errorMsg: '',
+loading: false
+}
+};
+function showToast(message) {
+const toast = document.getElementById('toast');
+const msgEl = document.getElementById('toast-msg');
+if (!toast || !msgEl) return;
+msgEl.textContent = message;
+toast.classList.remove('opacity-0', 'pointer-events-none');
+toast.classList.add('opacity-100');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+toast.classList.remove('opacity-100');
+toast.classList.add('opacity-0', 'pointer-events-none');
+}, 2200);
+}
+
+// =========================================================================
+// 5. MÉTÉO LOCALE UNIVERSELLE — GUIDE DE JEU COMPLET EN 5 COMPARTIMENTS
+// =========================================================================
+function isSnowCode(code) {
+return (code >= 71 && code <= 77) || code === 85 || code === 86;
+}
+function mapWeatherCodeToLabel(code, temp, precipitation) {
+const isThunder = code === 95 || code === 96 || code === 99;
+const isSnow = isSnowCode(code);
+const isRain = !isSnow && (precipitation > 0 || (code >= 51 && code <= 82));
+if (isThunder) return { label: 'Alerte Orage', icon: 'fa-bolt' };
+if (isSnow) return { label: 'Neige & Sol froid', icon: 'fa-snowflake' };
+if (isRain) return { label: 'Pluie & Herbe humide', icon: 'fa-cloud-rain' };
+if (temp <= 10) return { label: 'Froid & Sol ferme (≤ 10 °C)', icon: 'fa-snowflake' };
+if (temp >= 23) return { label: 'Chaleur & Sol sec (≥ 23 °C)', icon: 'fa-sun' };
+return { label: 'Conditions tempérées idéales (11–22 °C)', icon: 'fa-cloud-sun' };
+}
+function formatClubDelta(total) {
+if (total === 0) return 'Club standard';
+if (total > 0) return `+${total} club${total > 1 ? 's' : ''}`;
+const abs = Math.abs(total);
+return `-${abs} club${abs > 1 ? 's' : ''}`;
+}
+function buildUnifiedWeatherCard(w) {
+const temp = Number(w.temp);
+const wind = Number(w.wind || 0);
+const rain = Number(w.precipitation || 0);
+const code = Number(w.weatherCode || 0);
+const isThunder = code === 95 || code === 96 || code === 99 || w.condition.toLowerCase().includes('orage');
+const isSnow = isSnowCode(code) || w.condition.toLowerCase().includes('neige');
+const isRain = !isSnow && (rain > 0 || (code >= 51 && code <= 82) || w.condition.toLowerCase().includes('pluie'));
+const isCold = temp <= 10 || isSnow;
+const isHot = temp >= 23;
+const isWindy = wind > 20;
+if (isThunder) {
+return {
+title: 'Alerte Orage — Arrêt du jeu immédiat',
+subtitle: 'Sécurité prioritaire sur le parcours',
+icon: 'fa-bolt',
+themeBg: 'bg-rose-50',
+themeBorder: 'border-rose-300',
+themeText: 'text-rose-950',
+accentPill: 'bg-rose-900 text-white',
+badges: [
+{ text: `${temp} °C`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
+{ text: `💨 ${Math.round(wind)} km/h`, cls: 'bg-rose-100 text-rose-900 border-rose-200' },
+{ text: 'Danger foudre', cls: 'bg-rose-900 text-white border-rose-900' }
+],
+windTitle: '',
+windLines: [],
+compartments: [
+{
+icon: 'fa-triangle-exclamation',
+iconBg: 'bg-rose-900 text-white',
+title: 'Consigne immédiate',
+tag: 'Priorité absolue',
+text: 'Interruption immédiate de la partie : éloignez-vous des arbres isolés, points hauts, mâts, clôtures métalliques et plans d’eau.'
+},
+{
+icon: 'fa-house-chimney',
+iconBg: 'bg-rose-100 text-rose-900',
+title: 'Mise à l’abri',
+tag: 'Attendre le signal',
+text: 'Regagnez le club-house ou un abri clos et attendez la levée officielle de l’alerte avant de reprendre le jeu.'
+}
+],
+checklistTag: 'Sécurité orage',
+checklist: [
+'Ranger immédiatement le parapluie à manche métallique',
+'Vêtement de pluie et serviette sèche pour protéger les grips',
+'Téléphone chargé pour suivre la levée d’alerte',
+'Marqueur de balle si l’interruption officielle est annoncée'
+]
+};
+}
+const tempOffset = isCold ? 1 : (isHot ? -1 : 0);
+const groundLabel = isSnow ? 'Sol enneigé / gelé' : (isRain ? 'Greens souples' : (isHot ? 'Sol sec • Roule +++' : (isCold ? 'Sol ferme / frais' : 'Sol équilibré')));
+const badges = [
+{
+text: isCold ? `${temp} °C • +1 club` : (isHot ? `${temp} °C • -½ à -1 club` : `${temp} °C • neutre`),
+cls: isCold ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isHot ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border-[#d9f99d]')
+},
+{
+text: `💨 ${Math.round(wind)} km/h`,
+cls: isWindy ? 'bg-slate-800 text-lime-300 border-slate-700' : 'bg-white text-[#0f1f2e] border-[#dde4ea]'
+},
+{
+text: isSnow ? `❄️ ${groundLabel}` : (isRain ? `🌧️ ${rain.toFixed(1)} mm • ${groundLabel}` : groundLabel),
+cls: isSnow ? 'bg-indigo-100 text-indigo-900 border-indigo-200' : (isRain ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-white text-[#0f1f2e] border-[#dde4ea]')
+}
+];
+let windTitle = `Vent léger (${Math.round(wind)} km/h)`;
+let windLines = [];
+if (wind < 10) {
+windLines = ['Vent léger : aucun ajustement latéral majeur à prévoir.'];
+} else if (wind <= 20) {
+windTitle = `Gestion du vent (${Math.round(wind)} km/h)`;
+windLines = [
+`↑ Face : ${formatClubDelta(tempOffset + 1)}. Swing fluide plutôt que de forcer.`,
+`↓ Dos : ${formatClubDelta(tempOffset - 1)}. Anticipez la roule supplémentaire.`,
+`↔ Travers : ${formatClubDelta(tempOffset)} + dérive. Compensez la visée côté opposé.`
+];
+} else {
+windTitle = `Vent fort (${Math.round(wind)} km/h)`;
+windLines = [
+`↑ Face : ${formatClubDelta(tempOffset + 1)} à ${formatClubDelta(tempOffset + 2)}. Swing à 80 % et balle plus basse.`,
+`↓ Dos : ${formatClubDelta(tempOffset - 1)} à ${formatClubDelta(tempOffset - 2)}. Visez l’entrée du green.`,
+`↔ Travers : ${formatClubDelta(tempOffset)} + forte dérive. Sécurisez les départs.`
+];
+}
+let distTag = 'Distance standard';
+let distText = 'Air tempéré : vos distances habituelles au carry et à la roule restent fiables sur l’ensemble du sac.';
+if (isCold && (isRain || isSnow)) {
+distTag = '+1 à +2 clubs';
+distText = 'L’air froid et humide/neigeux alourdit la balle et réduit sa compression : surclassez franchement (+1 à +2 clubs sur les pleins coups) et favorisez des trajectoires tendues.';
+} else if (isCold) {
+distTag = '+1 club';
+distText = 'L’air froid est plus dense et la balle vole moins loin : ajoutez 1 club sur vos pleins coups sans chercher à forcer la vitesse.';
+} else if (isRain) {
+distTag = '+1 club • Carry';
+distText = 'Avec l’humidité et la pluie, jouez la distance au carry avec 1 club supplémentaire en rythme fluide pour éviter les coups courts.';
+} else if (isHot) {
+distTag = '-½ à -1 club';
+distText = 'L’air chaud porte plus loin : retirez un demi à un club sur les fers et anticipez une trajectoire légèrement plus haute et longue.';
+}
+if (isWindy) {
+distText += ' Face au vent, raccourcissez le finish pour garder la balle sous le vent.';
+}
+let fairwayTag = 'Sol équilibré';
+let fairwayText = 'Bonne accroche sur le fairway et roule normale : privilégiez votre routine habituelle de mise en jeu et jouez les zones larges.';
+if (isSnow) {
+fairwayTag = 'Neige / gel';
+fairwayText = 'Conditions hivernales : vérifiez auprès du club si le parcours est ouvert (greens d’hiver fréquents) et utilisez des balles de couleur.';
+} else if (isRain) {
+fairwayTag = 'Peu de roule • Flyer';
+fairwayText = 'Sol humide et lourd : très peu de roule après l’impact sur le fairway. Dans le rough mouillé, méfiez-vous du « flyer » (l’herbe glisse entre la face et la balle : moins d’effet et +10 m possibles).';
+} else if (isHot) {
+fairwayTag = 'Roule accrue +++';
+fairwayText = 'Fairways secs et roulants : la balle court beaucoup plus loin. Sur les trous étroits ou devant des bunkers/obstacles, sécurisez avec un bois de parcours ou un hybride.';
+} else if (isCold) {
+fairwayTag = 'Sol ferme ou gras';
+fairwayText = 'Selon la rosée ou le gel matinal, le sol peut être très ferme (rebonds francs) ou lourd. Privilégiez un contact net balle-terre pour éviter les grattes.';
+}
+let approachTag = 'Ratio vol/roule normal';
+let approachText = 'Équilibre idéal pour alterner approches roulées et approches levées selon la position du drapeau. Dans le sable, appliquez votre sortie standard.';
+if (isRain) {
+approachTag = 'Carry & sable lourd';
+approachText = 'Privilégiez le carry proche du drapeau (peu de roule après réception). Le sable mouillé est compact et lourd : accélérez franchement avec une face moins ouverte pour que le club ne rebondisse pas.';
+} else if (isHot) {
+approachTag = 'Approche roulée';
+approachText = 'Sur sol sec, utilisez le sol à votre avantage avec des approches roulées (fer moyen ou wedge peu ouvert) pour sécuriser le contact. Faites attention aux bunkers secs où le sable peut être très fin ou dur.';
+} else if (isCold) {
+approachTag = 'Marge à l’entrée';
+approachText = 'Autour des greens froids, les rebonds sont moins prévisibles : préférez des coups simples au sol (hybride ou fer roulé) plutôt que des balles lobées risquées. Vérifiez la fermeté du sable avant d’entrer dans le bunker.';
+}
+let greenTag = 'Vitesse moyenne';
+let greenText = 'Les greens tiennent bien les attaques bien frappées et roulent de manière régulière. Lisez tranquillement la pente et privilégiez le dosage au tempo.';
+if (isRain) {
+greenTag = 'Souples & lents';
+greenText = 'Réception douce : les balles s’arrêtent vite sur leur pitch (attaquez plus franchement). Au putting, les greens sont plus lents : engagez un putt ferme et maintenez une bonne accélération jusqu’au trou.';
+} else if (isHot) {
+greenTag = 'Fermes & rapides';
+greenText = 'Réception ferme : faites tomber la balle à l’entrée du green plutôt qu’au mât. Au putting, les surfaces roulent vite : restez sous le trou autant que possible pour garder des putts en montée.';
+} else if (isCold) {
+greenTag = 'Rebonds fermes';
+greenText = 'Greens froids et parfois rosés : en fin de matinée ou sous rosée, les putts freinent davantage ; si le sol est très frais, les approches rebondissent plus fort. Adaptez le dosage dès le putting green.';
+}
+let bodyTag = 'Confort optimal';
+let bodyText = 'Conditions idéales pour garder un grip relâché (4–5/10), un tempo régulier et un rythme de jeu fluide sur les 18 trous.';
+if (isRain) {
+bodyTag = 'Grips au sec';
+bodyText = 'Essuyez la face et le grip avant chaque coup pour éviter que le club ne tourne à l’impact. Utilisez une serviette sous le parapluie et alternez deux gants dès qu’ils deviennent humides.';
+} else if (isCold) {
+bodyTag = 'Échauffement ++';
+bodyText = 'La rotation du buste est naturellement plus courte avec le froid et les couches de vêtements : échauffez-vous plus longtemps et gardez une balle au chaud dans la poche en alternance.';
+} else if (isHot) {
+bodyTag = 'Hydratation & rythme';
+bodyText = 'La fatigue arrive plus vite sous la chaleur : buvez régulièrement avant d’avoir soif, protégez-vous du soleil et gardez des coups d’essai courts pour préserver votre lucidité sur la fin de parcours.';
+}
+if (isWindy && !isRain) {
+bodyText += ' Adoptez une base d’appuis légèrement plus large pour rester stable au finish.';
+}
+const compartments = [
+{
+icon: 'fa-location-arrow',
+iconBg: 'bg-[#0f1f2e] text-lime-300',
+title: 'Distances & Trajectoires',
+tag: distTag,
+text: distText
+},
+{
+icon: 'fa-golf-ball-tee',
+iconBg: 'bg-[#3f6212] text-lime-200',
+title: 'Fairways, Roule & Rough',
+tag: fairwayTag,
+text: fairwayText
+},
+{
+icon: 'fa-bullseye',
+iconBg: 'bg-[#1e3a5f] text-lime-200',
+title: 'Approches & Bunker',
+tag: approachTag,
+text: approachText
+},
+{
+icon: 'fa-flag',
+iconBg: 'bg-[#4d7c0f] text-white',
+title: 'Greens & Putting',
+tag: greenTag,
+text: greenText
+},
+{
+icon: 'fa-person-walking',
+iconBg: 'bg-[#172c40] text-lime-200',
+title: 'Rythme, Corps & Matériel',
+tag: bodyTag,
+text: bodyText
+}
+];
+const checklist = [
+'Balles (6–9), tees, relève-pitch et marque-balle',
+'Gant principal, serviette de club et montre/GPS chargée',
+'Eau / gourde et petite collation énergétique'
+];
+const checklistTags = [];
+if (isCold) {
+checklistTags.push(isSnow ? 'Neige / Froid' : 'Froid');
+checklist.push('Couches chaudes respirantes (sous-vêtement thermique, polaire)');
+checklist.push('Bonnet ou tour de cou, et chaufferettes / mitaines entre les coups');
+checklist.push(isSnow ? 'Balles de couleur vive + garder une balle au chaud dans la poche' : 'Garder une balle de secours au chaud dans la poche');
+}
+if (isRain) {
+checklistTags.push('Pluie');
+checklist.push('2 gants en rotation (ou gant spécial pluie)');
+checklist.push('Serviette microfibre sèche rangée sous le parapluie');
+checklist.push('Grand parapluie, housse de sac étanche et veste/pantalon de pluie');
+checklist.push('Chaussettes et chaussures imperméables de rechange');
+}
+if (isHot) {
+checklistTags.push('Chaleur');
+checklist.push('Eau ou boisson avec électrolytes en quantité suffisante');
+checklist.push('Casquette, lunettes de soleil et crème solaire');
+checklist.push('Serviette fraîche pour garder les mains sèches');
+}
+if (isWindy) {
+checklistTags.push('Vent');
+checklist.push('Coupe-vent ajusté et casquette bien maintenue');
+checklist.push('Serviette solidement attachée au sac');
+}
+if (!isCold && !isRain && !isHot && !isWindy) {
+checklistTags.push('Tempéré');
+checklist.push('Veste légère ou coupe-vent en fond de sac au cas où');
+}
+const checklistTag = checklistTags.join(' • ');
+let themeBg = 'bg-[#f7fee7]';
+let themeBorder = 'border-[#d9f99d]';
+let themeText = 'text-[#3f6212]';
+let accentPill = 'bg-[#3f6212] text-lime-200';
+let icon = 'fa-cloud-sun';
+let title = 'Conditions tempérées — Plan de jeu';
+let subtitle = 'Équilibre idéal pour scorer proprement';
+if (isSnow) {
+themeBg = 'bg-indigo-50';
+themeBorder = 'border-indigo-300';
+themeText = 'text-indigo-950';
+accentPill = 'bg-indigo-900 text-white';
+icon = 'fa-snowflake';
+title = 'Neige & Froid — Prudence & visibilité';
+subtitle = 'Vérifiez l’ouverture du parcours et jouez des balles colorées';
+} else if (isRain && isCold) {
+themeBg = 'bg-sky-50';
+themeBorder = 'border-sky-300';
+themeText = 'text-sky-950';
+accentPill = 'bg-sky-900 text-white';
+icon = 'fa-cloud-rain';
+title = 'Pluie & Froid — Surclassement & grip sec';
+subtitle = 'Jouez pragmatique, assurez les mises en jeu';
+} else if (isRain) {
+themeBg = 'bg-sky-50';
+themeBorder = 'border-sky-300';
+themeText = 'text-sky-950';
+accentPill = 'bg-sky-800 text-white';
+icon = 'fa-cloud-rain';
+title = 'Pluie & Herbe humide — Carry prioritaire';
+subtitle = 'Prévoyez peu de roule et des putts fermes';
+} else if (isCold) {
+themeBg = 'bg-indigo-50';
+themeBorder = 'border-indigo-300';
+themeText = 'text-indigo-950';
+accentPill = 'bg-indigo-900 text-white';
+icon = 'fa-snowflake';
+title = 'Temps Froid — +1 club & rotation fluide';
+subtitle = 'Protégez le contact et échauffez-vous bien';
+} else if (isHot) {
+themeBg = 'bg-amber-50';
+themeBorder = 'border-amber-300';
+themeText = 'text-amber-950';
+accentPill = 'bg-amber-700 text-white';
+icon = 'fa-sun';
+title = 'Chaleur & Sol sec — Roule accrue';
+subtitle = 'Privilégiez les approches au sol et l’hydratation';
+} else if (isWindy) {
+themeBg = 'bg-slate-100';
+themeBorder = 'border-slate-300';
+themeText = 'text-slate-900';
+accentPill = 'bg-[#0f1f2e] text-lime-300';
+icon = 'fa-wind';
+title = 'Vent fort — Trajectoires basses & contrôle';
+subtitle = 'Stabilité, club supplémentaire et patience';
+}
+return { title, subtitle, icon, themeBg, themeBorder, themeText, accentPill, badges, windTitle, windLines, compartments, checklist, checklistTag };
+}
+async function resolveCityFromCoords(lat, lon) {
+try {
+const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=fr`;
+const resp = await fetch(bdcUrl);
+if (resp.ok) {
+const data = await resp.json();
+const city = data.city || data.locality || data.principalSubdivision;
+if (city && typeof city === 'string') {
+return city.trim();
+}
+}
+} catch (e) {}
+try {
+const gouvUrl = `https://api-adresse.data.gouv.fr/reverse/?lon=${lon}&lat=${lat}`;
+const resp = await fetch(gouvUrl);
+if (resp.ok) {
+const data = await resp.json();
+const props = data && data.features && data.features[0] && data.features[0].properties;
+if (props && (props.city || props.municipality)) {
+return (props.city || props.municipality).trim();
+}
+}
+} catch (e) {}
+return `Secteur (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`;
+}
+async function fetchLiveWeather(notifyUser = false) {
+state.weather.loading = true;
+if (state.currentTab === 'home') renderView('home');
+let lat = 48.8769;
+let lon = 2.1893;
+let cityName = 'Rueil-Malmaison';
+let isFallback = true;
+let geoError = '';
+try {
+if ('geolocation' in navigator) {
+const pos = await new Promise((resolve, reject) => {
+navigator.geolocation.getCurrentPosition(resolve, reject, {
+enableHighAccuracy: false,
+timeout: 4500,
+maximumAge: 300000
+});
+});
+const rawLat = Number(pos.coords.latitude);
+const rawLon = Number(pos.coords.longitude);
+if (Number.isFinite(rawLat) && Number.isFinite(rawLon) && Math.abs(rawLat) <= 90 && Math.abs(rawLon) <= 180) {
+lat = Number(rawLat.toFixed(4));
+lon = Number(rawLon.toFixed(4));
+isFallback = false;
+cityName = await resolveCityFromCoords(lat, lon);
+} else {
+geoError = 'Coordonnées GPS invalides';
+}
+} else {
+geoError = 'Géolocalisation non supportée';
+}
+} catch (e) {
+const prev = loadCachedWeather();
+if (prev && !prev.isFallback && typeof prev.lat === 'number' && typeof prev.lon === 'number') {
+lat = prev.lat;
+lon = prev.lon;
+cityName = prev.city;
+isFallback = false;
+geoError = 'GPS indisponible (dernière position conservée)';
+} else {
+geoError = 'Position GPS indisponible (repli Rueil-Malmaison)';
+}
+}
+try {
+const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&timezone=Europe%2FParis`;
+const resp = await fetch(url);
+if (!resp.ok) throw new Error('Réponse météo invalide');
+const data = await resp.json();
+const cur = data.current || {};
+const temp = typeof cur.temperature_2m === 'number' && Number.isFinite(cur.temperature_2m) ? Math.round(cur.temperature_2m) : 16;
+const precipitation = typeof cur.precipitation === 'number' && Number.isFinite(cur.precipitation) ? Math.max(0, cur.precipitation) : 0;
+const humidity = typeof cur.relative_humidity_2m === 'number' && Number.isFinite(cur.relative_humidity_2m) ? Math.round(cur.relative_humidity_2m) : 58;
+const wind = typeof cur.wind_speed_10m === 'number' && Number.isFinite(cur.wind_speed_10m) ? Math.max(0, Math.round(cur.wind_speed_10m)) : 8;
+const code = typeof cur.weather_code === 'number' && Number.isFinite(cur.weather_code) ? cur.weather_code : 1;
+const mapped = mapWeatherCodeToLabel(code, temp, precipitation);
+const updatedAt = formatTimeLabel();
+const nextWeather = {
+city: cityName,
+lat,
+lon,
+temp,
+condition: mapped.label,
+icon: mapped.icon,
+precipitation,
+humidity,
+wind,
+weatherCode: code,
+isFallback,
+updatedAt,
+errorMsg: geoError,
+loading: false
+};
+state.weather = nextWeather;
+savePref(STORAGE_KEYS.lastWeather, JSON.stringify(nextWeather));
+if (notifyUser) showToast(`Météo actualisée : ${cityName}`);
+} catch (err) {
+const prev = loadCachedWeather();
+if (prev) {
+state.weather = {
+...prev,
+loading: false,
+errorMsg: `Hors ligne • dernière météo à ${prev.updatedAt || 'inconnu'}`
+};
+if (notifyUser) showToast(`Hors ligne : météo de ${prev.updatedAt || 'cache'} conservée`);
+} else {
+state.weather.loading = false;
+state.weather.city = cityName;
+state.weather.isFallback = isFallback;
+state.weather.errorMsg = 'Connexion météo indisponible';
+if (notifyUser) showToast('Météo locale indisponible');
+}
+}
+if (state.currentTab === 'home') renderView('home');
+}
+
+// =========================================================================
+// 6. NAVIGATION & BOUTON RETOUR COMPACT
+// =========================================================================
+function renderBackButtonHTML(label, action) {
+if (!label || !action) return '';
+return `
+<div>
+<button onclick="${action}"
+class="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-xl bg-[#ffffff] hover:bg-[#e2e8f0] text-[#1e3a5f] border border-[#dde4ea] shadow-sm text-[11.5px] font-extrabold transition-all active:scale-95">
+<i class="fa-solid fa-arrow-left text-[10px]"></i>
+<span>${label}</span>
+</button>
+</div>
+`;
+}
+function navigateTo(tabName) {
+closeCoursePicker();
+state.currentTab = tabName;
+if (tabName === 'rules') {
+state.rulesStep = 'menu';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+}
+if (tabName === 'practice') {
+state.practiceStep = 'sectors';
+state.selectedSectorId = null;
+state.selectedRoutineIndex = null;
+}
+if (tabName === 'parcours') {
+state.parcoursStep = 'regions';
+state.selectedRegion = null;
+}
+const activeNavId = `nav-${state.currentTab}`;
+document.querySelectorAll('.nav-btn').forEach(btn => {
+const isActive = btn.id === activeNavId;
+btn.classList.toggle('text-lime-300', isActive);
+btn.classList.toggle('bg-[#172c40]', isActive);
+btn.classList.toggle('border-lime-400/35', isActive);
+btn.classList.toggle('text-[#cbd5e1]/70', !isActive);
+btn.classList.toggle('border-transparent', !isActive);
+if (isActive) {
+btn.setAttribute('aria-current', 'page');
+} else {
+btn.removeAttribute('aria-current');
+}
+});
+renderView(state.currentTab);
+scrollToTop();
+}
+function handleMainScroll(el) {
+const btn = document.getElementById('scroll-top-btn');
+if (!btn) return;
+if (el.scrollTop > 180) {
+btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+btn.classList.add('opacity-100', 'translate-y-0');
+} else {
+btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+btn.classList.remove('opacity-100', 'translate-y-0');
+}
+}
+function scrollToTop() {
+const mainEl = document.getElementById('main-content');
+if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'instant' });
+}
+function renderView(tabName) {
+const container = document.getElementById('main-content');
+if (!container) return;
+if (tabName === 'home') {
+container.innerHTML = getHomeHTML();
+} else if (tabName === 'practice') {
+container.innerHTML = getPracticeHTML();
+} else if (tabName === 'parcours') {
+container.innerHTML = getParcoursHTML();
+} else if (tabName === 'rules') {
+container.innerHTML = getRulesHTML();
+} else {
+container.innerHTML = getHomeHTML();
+}
+}
+
+// =========================================================================
+// 7. VUE ACCUEIL — 100 % DÉDIÉE À LA MÉTÉO & CONSEILS
+// =========================================================================
+function getHomeHTML() {
+const w = state.weather;
+const card = buildUnifiedWeatherCard(w);
+const statusText = w.errorMsg
+? w.errorMsg
+: (w.updatedAt ? `Mis à jour à ${w.updatedAt}` : 'Conditions en direct');
+return `
+<div class="view-fade space-y-3.5 pb-2">
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-8 h-8 rounded-xl ${w.isFallback ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]'} flex items-center justify-center shrink-0">
+<i class="fa-solid fa-location-dot text-xs"></i>
+</span>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-extrabold text-[#0f1f2e] truncate">${escapeHtml(w.city)}</span>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${w.isFallback ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#ecfccb] text-[#3f6212] border border-[#bef264]'}">
+${w.isFallback ? 'Défaut' : 'GPS'}
+</span>
+</div>
+<p class="text-[10px] font-semibold text-[#64748b] truncate">${escapeHtml(statusText)}</p>
+</div>
+</div>
+<button onclick="fetchLiveWeather(true)" title="Actualiser la position et la météo" aria-label="Actualiser la position et la météo"
+class="min-h-[38px] px-3 rounded-xl bg-[#e2e8f0] hover:bg-[#0f1f2e] text-[#1e3a5f] hover:text-lime-300 flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95 shrink-0">
+<i class="fa-solid fa-arrows-rotate text-xs ${w.loading ? 'fa-spin text-lime-600' : ''}"></i>
+<span>Actualiser</span>
+</button>
+</div>
+<div class="relative overflow-hidden bg-gradient-to-br from-[#0f1f2e] via-[#172c40] to-[#1e3a5f] text-white rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-[52px] h-[52px] rounded-2xl bg-white/10 border border-lime-300/30 flex items-center justify-center text-lime-300 text-2xl shrink-0">
+<i class="fa-solid ${w.icon}"></i>
+</div>
+<div>
+<div class="text-3xl font-bold leading-none font-display tracking-tight">${w.temp}°C</div>
+<div class="text-xs font-medium text-lime-100/95 mt-1">${escapeHtml(w.condition)}</div>
+</div>
+</div>
+<div class="text-right space-y-1.5 shrink-0">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-lime-200">
+<i class="fa-solid fa-wind text-lime-300 text-[11px]"></i>
+<span>${Math.round(w.wind || 0)} km/h</span>
+</div>
+<div class="text-[11px] font-medium text-[#e2e8f0]/90">
+<i class="fa-solid fa-droplet mr-1 text-sky-300"></i>${w.precipitation} mm • ${w.humidity}%
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+${card.badges.map(b => `
+<span class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-full border ${b.cls}">
+${escapeHtml(b.text)}
+</span>
+`).join('')}
+</div>
+<div class="rounded-2xl p-3 border ${card.themeBg} ${card.themeBorder} flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl ${card.accentPill} flex items-center justify-center text-sm shrink-0">
+<i class="fa-solid ${card.icon}"></i>
+</div>
+<div class="min-w-0">
+<div class="text-xs font-extrabold ${card.themeText} leading-snug">${escapeHtml(card.title)}</div>
+<div class="text-[11px] font-medium ${card.themeText} opacity-80 leading-snug mt-0.5">${escapeHtml(card.subtitle)}</div>
+</div>
+</div>
+</div>
+${card.windLines.length > 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2">
+<div class="flex items-center justify-between px-0.5">
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
+<i class="fa-solid fa-wind mr-1.5 text-lime-600"></i>${escapeHtml(card.windTitle)}
+</span>
+<span class="text-[10px] font-bold text-[#64748b]">Lecture directe</span>
+</div>
+<div class="bg-[#f4f6f8] rounded-2xl p-3 border border-[#dde4ea] space-y-1.5">
+${card.windLines.map(line => `
+<p class="text-xs font-semibold text-[#0f1f2e] leading-snug">${escapeHtml(line)}</p>
+`).join('')}
+</div>
+</div>
+` : ''}
+<div class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748b]">
+<i class="fa-solid fa-compass mr-1 text-lime-600"></i>Plan de jeu par compartiment
+</h2>
+<span class="text-[10px] font-bold text-[#3f6212]">Adapté à la météo</span>
+</div>
+${card.compartments.map(c => `
+<article class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl ${c.iconBg} flex items-center justify-center text-sm shrink-0 mt-0.5">
+<i class="fa-solid ${c.icon}"></i>
+</div>
+<div class="min-w-0 flex-1 space-y-1">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<h3 class="text-xs font-extrabold text-[#0f1f2e] leading-snug">${escapeHtml(c.title)}</h3>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f4f6f8] text-[#1e3a5f] border border-[#dde4ea] shrink-0">${escapeHtml(c.tag)}</span>
+</div>
+<p class="text-[11.5px] font-medium text-[#172c40] leading-relaxed">${escapeHtml(c.text)}</p>
+</div>
+</article>
+`).join('')}
+</div>
+<section class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-8 h-8 rounded-xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xs shrink-0">
+<i class="fa-solid fa-bag-shopping"></i>
+</span>
+<div class="min-w-0">
+<h3 class="text-xs font-extrabold text-[#0f1f2e] leading-tight">À penser à prendre</h3>
+<p class="text-[10px] font-semibold text-[#64748b] truncate">Conseils pratiques adaptés à la météo</p>
+</div>
+</div>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f4f6f8] text-[#1e3a5f] border border-[#dde4ea] shrink-0">${escapeHtml(card.checklistTag)}</span>
+</div>
+<ul class="pt-2 border-t border-[#e8edf2] space-y-1.5">
+${card.checklist.map(item => `
+<li class="text-[11.5px] font-semibold text-[#172c40] flex items-start gap-2.5 leading-snug">
+<span class="w-1.5 h-1.5 rounded-full bg-lime-600 mt-[6px] shrink-0"></span>
+<span>${escapeHtml(item)}</span>
+</li>
+`).join('')}
+</ul>
+</section>
+</div>
+`;
+}
+
+// =========================================================================
+// 8. VUE PRACTICE
+// =========================================================================
+function selectSector(sectorId) {
+state.selectedSectorId = sectorId;
+state.practiceStep = 'clubs';
+state.selectedRoutineIndex = null;
+renderView('practice');
+scrollToTop();
+}
+function openRoutinesList() {
+state.practiceStep = 'routines-list';
+state.selectedSectorId = null;
+state.selectedRoutineIndex = null;
+renderView('practice');
+scrollToTop();
+}
+function backToSectors() {
+state.practiceStep = 'sectors';
+state.selectedSectorId = null;
+state.selectedRoutineIndex = null;
+renderView('practice');
+scrollToTop();
+}
+function selectRubric(rubricId) {
+const rubric = PRACTICE_RUBRICS.find(r => r.id === rubricId);
+state.activeRubricId = rubricId;
+if (rubric && rubric.categoryId) {
+state.selectedSectorId = rubric.categoryId;
+}
+state.selectedRoutineIndex = null;
+state.practiceStep = 'detail';
+renderView('practice');
+scrollToTop();
+}
+function selectRoutine(index) {
+state.selectedRoutineIndex = index;
+state.practiceStep = 'routine-detail';
+renderView('practice');
+scrollToTop();
+}
+function backToClubs() {
+state.practiceStep = 'clubs';
+renderView('practice');
+scrollToTop();
+}
+function renderSectorSwitcherHTML(currentRubric) {
+const siblings = PRACTICE_RUBRICS.filter(r => r.categoryId === currentRubric.categoryId);
+if (siblings.length < 2) return '';
+return `
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${siblings.map(s => {
+const active = s.id === currentRubric.id;
+return `
+<button onclick="selectRubric('${s.id}')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${s.emoji} ${escapeHtml(s.label)}
+</button>
+`;
+}).join('')}
+</div>
+`;
+}
+function renderRoutineSwitcherHTML(activeIdx) {
+return `
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${UNIVERSAL_PRACTICE_ROUTINES.map((r, idx) => {
+const active = idx === activeIdx;
+const shortLabel = r.title.replace(/^\d+\.\s*/, '');
+return `
+<button onclick="selectRoutine(${idx})"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${idx + 1}. ${escapeHtml(shortLabel)}
+</button>
+`;
+}).join('')}
+</div>
+`;
+}
+function getPracticeHTML() {
+if (state.practiceStep === 'sectors') {
+return `
+<div class="view-fade space-y-3.5">
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">Practice & Technique 🏌️</h2>
+<p class="text-xs text-[#64748b]">Choisissez un secteur de jeu ou une séance d'entraînement</p>
+</div>
+<div class="space-y-2.5">
+${PRACTICE_CATEGORIES.map(cat => `
+<button onclick="selectSector('${cat.id}')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+${cat.emoji}
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">${escapeHtml(cat.title)}</div>
+<p class="text-xs text-[#64748b] mt-0.5">${escapeHtml(cat.description)}</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`).join('')}
+<button onclick="openRoutinesList()"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+📋
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">Séances d'entraînement</div>
+<p class="text-xs text-[#64748b] mt-0.5">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+</div>
+</div>
+`;
+}
+if (state.practiceStep === 'routines-list') {
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Practice', 'backToSectors()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">📋 Séances d'entraînement</h2>
+<p class="text-xs text-[#64748b]">Avant parcours • Complète • Long Jeu • Petit Jeu</p>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+${UNIVERSAL_PRACTICE_ROUTINES.map((r, idx) => `
+<button onclick="selectRoutine(${idx})"
+class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e] leading-snug">${escapeHtml(r.title)}</div>
+<div class="text-[11px] font-semibold text-[#64748b] mt-0.5 truncate">${escapeHtml(r.focus)}</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300">${escapeHtml(r.duration)}</span>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+</div>
+</button>
+`).join('')}
+</div>
+</div>
+`;
+}
+if (state.practiceStep === 'routine-detail') {
+const idx = typeof state.selectedRoutineIndex === 'number' ? state.selectedRoutineIndex : 0;
+const r = UNIVERSAL_PRACTICE_ROUTINES[idx] || UNIVERSAL_PRACTICE_ROUTINES[0];
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML("Séances d'entraînement", 'openRoutinesList()')}
+${renderRoutineSwitcherHTML(idx)}
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-3.5">
+<div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e8edf2]">
+<div class="min-w-0">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Séances d'entraînement</div>
+<h3 class="text-base font-bold text-[#0f1f2e] leading-snug mt-0.5">${escapeHtml(r.title)}</h3>
+<div class="text-[11px] font-bold text-[#3f6212] mt-1">Axe : ${escapeHtml(r.focus)}</div>
+</div>
+<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(r.duration)}</span>
+</div>
+<div class="rounded-2xl bg-[#f7fee7] border border-[#d9f99d] p-3 text-xs text-[#0f1f2e] leading-relaxed">
+<span class="font-extrabold">Objectif :</span> ${escapeHtml(r.objective)}
+</div>
+<div class="space-y-2">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-0.5">Déroulé de la séance</div>
+<div class="rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] p-3 space-y-2">
+${r.steps.map(s => `<p class="text-xs text-[#172c40] leading-relaxed">• ${escapeHtml(s)}</p>`).join('')}
+</div>
+</div>
+</div>
+</div>
+`;
+}
+if (state.practiceStep === 'clubs') {
+const sector = PRACTICE_CATEGORIES.find(c => c.id === state.selectedSectorId) || PRACTICE_CATEGORIES[0];
+const clubs = PRACTICE_RUBRICS.filter(r => r.categoryId === sector.id);
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Practice', 'backToSectors()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">${sector.emoji} ${escapeHtml(sector.title)}</h2>
+<p class="text-xs text-[#64748b]">${escapeHtml(sector.description)}</p>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+${clubs.map(item => `
+<button onclick="selectRubric('${item.id}')"
+class="w-full min-h-[56px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="text-xl shrink-0">${item.emoji}</span>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0f1f2e] leading-tight">${escapeHtml(item.label)}</div>
+<div class="text-[11px] text-[#64748b] truncate">${escapeHtml(item.club)}</div>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`).join('')}
+</div>
+</div>
+`;
+}
+const rubric = PRACTICE_RUBRICS.find(r => r.id === state.activeRubricId) || PRACTICE_RUBRICS[0];
+const data = PRACTICE_CONTENT[rubric.id];
+const backAction = state.selectedSectorId ? 'backToClubs()' : 'backToSectors()';
+const backLabel = state.selectedSectorId ? escapeHtml(rubric.group) : 'Practice';
+if (rubric.id === 'approches') {
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML(backLabel, backAction)}
+${renderSectorSwitcherHTML(rubric)}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">⛳ Approches</h2>
+<p class="text-xs text-[#64748b]">Les 6 types d'approche • points clés & exercice dédié</p>
+</div>
+<div class="space-y-2.5">
+${APPROCHES_TYPES.map((t, idx) => `
+<details class="group bg-[#ffffff] rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden" ${idx === 0 ? 'open' : ''}>
+<summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-2.5 hover:bg-[#f4f6f8]/60 transition-colors">
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-sm font-bold text-[#0f1f2e] leading-snug">${escapeHtml(t.label)}</span>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]">${escapeHtml(t.badgeShort)}</span>
+</div>
+<p class="text-[11px] text-[#64748b] mt-0.5 leading-snug">${escapeHtml(t.subtitle)}</p>
+</div>
+<i class="fa-solid fa-chevron-down text-[11px] text-[#94a3b8] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+</summary>
+<div class="px-4 pb-4 pt-2 border-t border-[#e8edf2] space-y-3">
+<div class="space-y-2">
+${t.essentials.map(e => `
+<div class="bg-[#f4f6f8] rounded-2xl p-3 border border-[#dde4ea]">
+<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 inline-block mb-1">${escapeHtml(e.badge)}</span>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
+</div>
+`).join('')}
+</div>
+<div class="bg-[#f7fee7] rounded-2xl p-3 border border-[#d9f99d]">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-800 mb-1">Exercice clé</div>
+<div class="text-xs font-bold text-[#0f1f2e] mb-1">${escapeHtml(t.drill.title)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(t.drill.description)}</p>
+</div>
+</div>
+</details>
+`).join('')}
+</div>
+</div>
+`;
+}
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML(backLabel, backAction)}
+${renderSectorSwitcherHTML(rubric)}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">${rubric.emoji} ${escapeHtml(rubric.label)}</h2>
+<p class="text-xs text-[#64748b]">${escapeHtml(data.subtitle)}</p>
+</div>
+<div class="space-y-2.5">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-1">Fondamentaux</div>
+${data.essentials.map(e => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea]">
+<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 inline-block mb-1.5">${escapeHtml(e.badge)}</span>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
+</div>
+`).join('')}
+</div>
+<div class="space-y-2.5">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-1">Exercices pratiques</div>
+${data.drills.map((d, idx) => `
+<div class="bg-[#f7fee7] rounded-2xl p-3.5 shadow-sm border border-[#d9f99d]">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-xs font-bold text-[#0f1f2e]">${idx + 1}. ${escapeHtml(d.title)}</span>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] shrink-0">Drill</span>
+</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(d.description)}</p>
+</div>
+`).join('')}
+</div>
+</div>
+`;
+}
+
+// =========================================================================
+// 9. VUE PARCOURS (RÉGIONS -> PARCOURS -> DÉTAIL)
+// =========================================================================
+function getRegionsList() {
+const seen = [];
+COURSES_DATA.forEach(c => {
+if (!seen.includes(c.region)) seen.push(c.region);
+});
+return seen;
+}
+function selectRegion(region) {
+state.selectedRegion = region;
+state.parcoursStep = 'courses';
+renderView('parcours');
+scrollToTop();
+}
+function backToRegions() {
+state.parcoursStep = 'regions';
+state.selectedRegion = null;
+renderView('parcours');
+scrollToTop();
+}
+function openCourseDetail(courseId) {
+const course = COURSES_DATA.find(c => c.id === courseId);
+if (!course) return;
+state.selectedCourseId = course.id;
+state.selectedRegion = course.region;
+state.parcoursStep = 'detail';
+state.allCaddyHolesExpanded = false;
+savePref(STORAGE_KEYS.courseId, state.selectedCourseId);
+renderView('parcours');
+scrollToTop();
+}
+function openCoursePicker() {
+const modal = document.getElementById('course-picker-modal');
+const listEl = document.getElementById('course-picker-list');
+if (!modal || !listEl) return;
+const regions = getRegionsList();
+listEl.innerHTML = regions.map(reg => {
+const courses = COURSES_DATA.filter(c => c.region === reg);
+return `
+<div class="space-y-1.5">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-1">${escapeHtml(reg)}</div>
+<div class="space-y-1.5">
+${courses.map(c => {
+const active = c.id === state.selectedCourseId;
+return `
+<button onclick="selectCourseFromPicker('${c.id}')"
+class="w-full text-left px-3.5 py-2.5 rounded-2xl border transition-all active:scale-[0.99] flex items-center justify-between gap-2 ${active ? 'bg-[#0f1f2e] text-white border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#0f1f2e] border-[#dde4ea] hover:bg-lime-50/60'}">
+<div class="min-w-0">
+<div class="text-xs font-bold leading-snug truncate">${escapeHtml(c.name)}</div>
+<div class="text-[10.5px] font-semibold mt-0.5 ${active ? 'text-lime-300' : 'text-[#64748b]'}">${escapeHtml(c.formatBadge)}</div>
+</div>
+${active ? '<i class="fa-solid fa-check text-lime-300 text-xs shrink-0"></i>' : '<i class="fa-solid fa-chevron-right text-[#94a3b8] text-[10px] shrink-0"></i>'}
+</button>
+`;
+}).join('')}
+</div>
+</div>
+`;
+}).join('');
+modal.classList.remove('hidden');
+}
+function closeCoursePicker() {
+const modal = document.getElementById('course-picker-modal');
+if (modal) modal.classList.add('hidden');
+}
+function selectCourseFromPicker(courseId) {
+closeCoursePicker();
+const course = COURSES_DATA.find(c => c.id === courseId);
+if (!course) return;
+state.selectedCourseId = course.id;
+state.selectedRegion = course.region;
+state.allCaddyHolesExpanded = false;
+savePref(STORAGE_KEYS.courseId, state.selectedCourseId);
+if (state.currentTab === 'parcours') {
+state.parcoursStep = 'detail';
+renderView('parcours');
+scrollToTop();
+} else {
+showToast(`Parcours actif : ${course.shortName}`);
+}
+}
+function switchCourseDetailTab(tab) {
+if (!['infos', 'strategie', 'score', 'caddy'].includes(tab)) return;
+state.courseDetailTab = tab;
+savePref(STORAGE_KEYS.courseTab, tab);
+renderView('parcours');
+}
+function setScoreTeeFilter(tee) {
+state.scoreTeeFilter = tee;
+savePref(STORAGE_KEYS.teeFilter, tee);
+renderView('parcours');
+}
+function toggleAllCaddyHoles() {
+state.allCaddyHolesExpanded = !state.allCaddyHolesExpanded;
+renderView('parcours');
+}
+function renderRatingsTable(course) {
+if (!course.ratingsRows || !course.ratingsRows.length) return '';
+return `
+<div class="bg-[#ffffff] rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<div class="px-4 py-2.5 bg-[#f4f6f8] border-b border-[#dde4ea] text-[10.5px] font-extrabold uppercase tracking-wider text-[#1e3a5f]">
+Étalonnage, SSS &amp; Slope
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-[11px] text-left border-collapse">
+<thead>
+<tr class="bg-[#0f1f2e] text-lime-200">
+${course.ratingsHeaders.map(h => `<th class="px-3 py-2 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e8edf2]">
+${course.ratingsRows.map(row => `
+<tr class="hover:bg-lime-50/40">
+${row.map((cell, i) => `<td class="px-3 py-2 whitespace-nowrap ${i === 0 ? 'font-extrabold text-[#0f1f2e]' : 'font-medium text-[#172c40]'}">${escapeHtml(cell)}</td>`).join('')}
+</tr>
+`).join('')}
+</tbody>
+</table>
+</div>
+</div>
+`;
+}
+function renderScorecardTable(course) {
+const headers = course.scoreHeaders;
+const rows = course.scoreRows;
+const filter = state.scoreTeeFilter;
+const baseCols = ['Trou', 'Par', 'Hcp', 'Hcp A', 'Hcp R', 'Hcp Card', 'Hcp Carnet', 'Temps', 'Green'];
+const teeCols = ['Blanc', 'Jaune', 'Bleu', 'Rouge', 'Violet', 'Orange', 'Orange*'];
+let visibleIndices = headers.map((_, idx) => idx);
+if (filter !== 'ALL') {
+visibleIndices = headers
+.map((h, idx) => ({ h, idx }))
+.filter(({ h }) => baseCols.includes(h) || h === filter || (filter === 'Orange' && h === 'Orange*'))
+.map(({ idx }) => idx);
+}
+const teeButtons = ['ALL', ...teeCols.filter(t => headers.includes(t))];
+return `
+<div class="space-y-3">
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${teeButtons.map(t => {
+const active = filter === t;
+const label = t === 'ALL' ? 'Tous repères' : t;
+return `
+<button onclick="setScoreTeeFilter('${t}')"
+class="min-h-[32px] px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${escapeHtml(label)}
+</button>
+`;
+}).join('')}
+</div>
+<div class="bg-[#ffffff] rounded-3xl p-3.5 border border-[#dde4ea] shadow-sm text-xs font-bold text-[#0f1f2e]">
+${escapeHtml(course.summaryLine)}
+</div>
+<div class="bg-[#ffffff] rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-[11px] text-left border-collapse">
+<thead>
+<tr class="bg-[#0f1f2e] text-lime-200">
+${visibleIndices.map(idx => `<th class="px-2.5 py-2 font-bold whitespace-nowrap">${escapeHtml(headers[idx])}</th>`).join('')}
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e8edf2]">
+${rows.map(row => {
+const label = String(row[0] || '');
+const isSummaryRow = ['Aller', 'Retour', 'TOTAL', 'TOTAL 9T', 'TOTAL 9T / 18T'].includes(label);
+return `
+<tr class="${isSummaryRow ? 'bg-[#f7fee7] font-extrabold text-[#0f1f2e]' : 'hover:bg-lime-50/40 text-[#172c40]'}">
+${visibleIndices.map(idx => {
+const cell = row[idx] !== undefined ? row[idx] : '—';
+return `<td class="px-2.5 py-2 whitespace-nowrap ${idx === 0 ? 'font-bold text-[#0f1f2e]' : ''}">${escapeHtml(cell)}</td>`;
+}).join('')}
+</tr>
+`;
+}).join('')}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+`;
+}
+function getParcoursHTML() {
+if (state.parcoursStep === 'regions') {
+const regions = getRegionsList();
+const regionIcons = {
+'Île-de-France / Oise': '🏙️',
+'Bordeaux & Gironde': '🍇'
+};
+return `
+<div class="view-fade space-y-3.5">
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">Parcours &amp; Caddy 🗺️</h2>
+<p class="text-xs text-[#64748b]">Choisissez une région pour accéder aux parcours</p>
+</div>
+<div class="space-y-2.5">
+${regions.map(reg => {
+const count = COURSES_DATA.filter(c => c.region === reg).length;
+return `
+<button onclick="selectRegion('${escapeHtml(reg)}')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+${regionIcons[reg] || '⛳'}
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">${escapeHtml(reg)}</div>
+<p class="text-xs text-[#64748b] mt-0.5">${count} parcours disponible${count > 1 ? 's' : ''}</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`;
+}).join('')}
+</div>
+</div>
+`;
+}
+if (state.parcoursStep === 'courses') {
+const reg = state.selectedRegion || getRegionsList()[0];
+const courses = COURSES_DATA.filter(c => c.region === reg);
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Régions', 'backToRegions()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">${escapeHtml(reg)}</h2>
+<p class="text-xs text-[#64748b]">${courses.length} parcours • Sélectionnez une fiche</p>
+</div>
+<div class="space-y-2.5">
+${courses.map(c => `
+<button onclick="openCourseDetail('${c.id}')"
+class="w-full text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-sm font-bold text-[#0f1f2e] leading-snug">${escapeHtml(c.name)}</span>
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]">${escapeHtml(c.formatBadge)}</span>
+</div>
+<p class="text-[11px] text-[#64748b] mt-1 line-clamp-1">${escapeHtml(c.location)}</p>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+`).join('')}
+</div>
+</div>
+`;
+}
+const course = COURSES_DATA.find(c => c.id === state.selectedCourseId) || COURSES_DATA[0];
+const tab = state.courseDetailTab;
+const tabs = [
+{ id: 'infos', label: 'Infos' },
+{ id: 'strategie', label: 'Stratégie' },
+{ id: 'score', label: 'Scorecard' },
+{ id: 'caddy', label: 'Caddy' }
+];
+return `
+<div class="view-fade space-y-3.5">
+<div class="flex items-center justify-between gap-2">
+${renderBackButtonHTML(escapeHtml(course.region), `selectRegion('${escapeHtml(course.region)}')`)}
+<button onclick="openCoursePicker()"
+class="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1.5 rounded-xl bg-[#0f1f2e] hover:bg-[#172c40] text-lime-300 border border-lime-400/35 shadow-sm text-[11px] font-extrabold transition-all active:scale-95">
+<i class="fa-solid fa-list-ul text-[10px]"></i>
+<span>Changer de parcours</span>
+</button>
+</div>
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-1.5">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">${escapeHtml(course.region)}</span>
+<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ecfccb] text-[#3f6212] border border-[#d9f99d]">${escapeHtml(course.formatBadge)}</span>
+</div>
+<h2 class="text-base font-bold text-[#0f1f2e] leading-snug">${escapeHtml(course.name)}</h2>
+<p class="text-[11.5px] text-[#64748b] leading-relaxed">${escapeHtml(course.location)}</p>
+</div>
+<div class="grid grid-cols-4 gap-1 bg-[#e2e8f0] p-1 rounded-2xl">
+${tabs.map(t => {
+const active = tab === t.id;
+return `
+<button onclick="switchCourseDetailTab('${t.id}')"
+class="py-2 rounded-xl text-[11px] font-extrabold transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 shadow-sm' : 'text-[#172c40] hover:text-[#0f1f2e]'}">
+${t.label}
+</button>
+`;
+}).join('')}
+</div>
+${tab === 'infos' ? `
+<div class="space-y-3">
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5 text-xs text-[#172c40]">
+<div><span class="font-extrabold text-[#0f1f2e]">Architecte :</span> ${escapeHtml(course.architect)}</div>
+<div><span class="font-extrabold text-[#0f1f2e]">Contact :</span> ${escapeHtml(course.contact)}</div>
+${course.access ? `<div><span class="font-extrabold text-[#0f1f2e]">Accès &amp; infos :</span> ${escapeHtml(course.access)}</div>` : ''}
+${course.facilities && course.facilities.length ? `
+<div class="pt-1 border-t border-[#e8edf2] space-y-1">
+<div class="font-extrabold text-[#0f1f2e]">Équipements</div>
+${course.facilities.map(f => `<p class="leading-relaxed">• ${escapeHtml(f)}</p>`).join('')}
+</div>
+` : ''}
+${course.localRules && course.localRules.length ? `
+<div class="pt-1 border-t border-[#e8edf2] space-y-1">
+<div class="font-extrabold text-[#0f1f2e]">Règles locales</div>
+${course.localRules.map(r => `<p class="leading-relaxed">• ${escapeHtml(r)}</p>`).join('')}
+</div>
+` : ''}
+</div>
+${renderRatingsTable(course)}
+</div>
+` : ''}
+${tab === 'strategie' ? `
+<div class="space-y-2.5">
+${course.strategies.map((s, i) => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] flex items-start gap-3">
+<span class="w-6 h-6 rounded-full bg-[#0f1f2e] text-lime-300 text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(s)}</p>
+</div>
+`).join('')}
+</div>
+` : ''}
+${tab === 'score' ? renderScorecardTable(course) : ''}
+${tab === 'caddy' ? `
+<div class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#64748b]">Conseils trou par trou (${course.holes.length} trous)</span>
+<button onclick="toggleAllCaddyHoles()"
+class="text-[11px] font-extrabold text-[#3f6212] hover:underline">
+<i class="fa-solid ${state.allCaddyHolesExpanded ? 'fa-compress' : 'fa-expand'} mr-1"></i>${state.allCaddyHolesExpanded ? 'Tout replier' : 'Tout déplier'}
+</button>
+</div>
+${course.holes.map((h, idx) => `
+<details class="group bg-[#ffffff] rounded-2xl border border-[#dde4ea] shadow-sm overflow-hidden" ${(state.allCaddyHolesExpanded || idx === 0) ? 'open' : ''}>
+<summary class="px-3.5 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-[#f4f6f8]/60">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="px-2 py-0.5 rounded-lg bg-[#0f1f2e] text-lime-300 text-[10.5px] font-extrabold shrink-0">${escapeHtml(h.hole)}</span>
+<span class="text-xs font-bold text-[#0f1f2e] truncate">Par ${h.par} • Hcp ${escapeHtml(h.hcp)}</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-[10.5px] font-semibold text-[#64748b] hidden xs:inline">${escapeHtml(h.dist)}</span>
+<i class="fa-solid fa-chevron-down text-[10px] text-[#94a3b8] transition-transform duration-200 group-open:rotate-180"></i>
+</div>
+</summary>
+<div class="px-3.5 pb-3.5 pt-2 border-t border-[#e8edf2] text-xs text-[#172c40] leading-relaxed space-y-1">
+<div class="text-[10.5px] font-semibold text-[#64748b]">${escapeHtml(h.dist)}</div>
+<p>${escapeHtml(h.note)}</p>
+</div>
+</details>
+`).join('')}
+</div>
+` : ''}
+</div>
+`;
+}
+
+// =========================================================================
+// 10. VUE RÈGLES & LEXIQUE
+// =========================================================================
+function openRulesSubView(subView) {
+state.rulesSubView = subView;
+state.rulesStep = 'list';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+renderView('rules');
+scrollToTop();
+}
+function backToRulesMenu() {
+state.rulesStep = 'menu';
+state.selectedRuleChapterId = null;
+state.selectedLexiqueCategoryId = null;
+renderView('rules');
+scrollToTop();
+}
+function selectRuleChapter(chapterId) {
+state.rulesSubView = 'regles';
+state.selectedRuleChapterId = chapterId;
+state.rulesStep = 'chapter-detail';
+renderView('rules');
+scrollToTop();
+}
+function selectLexiqueCategory(categoryId) {
+state.rulesSubView = 'lexique';
+state.selectedLexiqueCategoryId = categoryId;
+state.rulesStep = 'lexique-detail';
+renderView('rules');
+scrollToTop();
+}
+function escapeRegExp(str) {
+return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function highlightTerm(text, rawQuery) {
+const safeText = escapeHtml(text);
+const q = (rawQuery || '').trim();
+if (!q || q.length < 2) return safeText;
+try {
+const escapedQ = escapeRegExp(escapeHtml(q));
+return safeText.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="bg-lime-200 text-[#0f1f2e] rounded px-0.5">$1</mark>');
+} catch (e) {
+return safeText;
+}
+}
+function updateRulesSearch(val) {
+state.rulesSearchQuery = val;
+renderView('rules');
+restoreSearchFocus('rules-search-input', val);
+}
+function clearRulesSearch() {
+state.rulesSearchQuery = '';
+renderView('rules');
+}
+function toggleAllRuleChapters() {
+state.allRuleChaptersExpanded = !state.allRuleChaptersExpanded;
+renderView('rules');
+}
+function updateLexiqueSearch(val) {
+state.lexiqueSearchQuery = val;
+renderView('rules');
+restoreSearchFocus('lexique-search-input', val);
+}
+function clearLexiqueSearch() {
+state.lexiqueSearchQuery = '';
+renderView('rules');
+}
+function setLexiqueCategoryFilter(catId) {
+state.lexiqueCategoryFilter = catId;
+renderView('rules');
+}
+function toggleAllLexique() {
+state.allLexiqueExpanded = !state.allLexiqueExpanded;
+renderView('rules');
+}
+function restoreSearchFocus(inputId, val) {
+const input = document.getElementById(inputId);
+if (input) {
+input.focus();
+try { input.setSelectionRange(val.length, val.length); } catch (e) {}
+}
+}
+function renderRuleChapterSwitcherHTML(activeId) {
+return `
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${RULES_CHAPTERS.map(ch => {
+const active = ch.id === activeId;
+return `
+<button onclick="selectRuleChapter('${ch.id}')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+Ch. ${ch.number}
+</button>
+`;
+}).join('')}
+</div>
+`;
+}
+function renderLexiqueCategorySwitcherHTML(activeId) {
+return `
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+${LEXIQUE_CATEGORIES.map(cat => {
+const active = cat.id === activeId;
+return `
+<button onclick="selectLexiqueCategory('${cat.id}')"
+class="min-h-[34px] px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e] shadow-sm' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${cat.number}. ${escapeHtml(cat.shortLabel)}
+</button>
+`;
+}).join('')}
+</div>
+`;
+}
+function getRulesHTML() {
+const totalRulesEntries = RULES_CHAPTERS.reduce((sum, ch) => sum + ch.entries.length, 0);
+const totalLexiqueEntries = LEXIQUE_CATEGORIES.reduce((sum, cat) => sum + cat.entries.length, 0);
+if (state.rulesStep === 'menu') {
+return `
+<div class="view-fade space-y-3.5">
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">Règles &amp; Lexique 📖</h2>
+<p class="text-xs text-[#64748b]">Choisissez une rubrique de référence</p>
+</div>
+<div class="space-y-2.5">
+<button onclick="openRulesSubView('regles')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+⚖️
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">Règles &amp; Étiquette</div>
+<p class="text-xs text-[#64748b] mt-0.5">${RULES_CHAPTERS.length} chapitres • ${totalRulesEntries} points officiels</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+<button onclick="openRulesSubView('lexique')"
+class="w-full min-h-[64px] text-left bg-[#ffffff] hover:bg-lime-50/70 active:scale-[0.99] transition-all rounded-3xl p-4 shadow-sm border border-[#dde4ea] flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-[#0f1f2e] text-lime-300 flex items-center justify-center text-xl shrink-0">
+📚
+</div>
+<div>
+<div class="text-sm font-bold text-[#0f1f2e]">Lexique Golf</div>
+<p class="text-xs text-[#64748b] mt-0.5">${LEXIQUE_CATEGORIES.length} catégories • ${totalLexiqueEntries} termes</p>
+</div>
+</div>
+<i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs shrink-0"></i>
+</button>
+</div>
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1e3a5f]">
+<i class="fa-solid fa-bolt mr-1.5 text-lime-600"></i>Situations réelles sur le parcours
+</h3>
+<span class="text-[10px] font-bold text-[#64748b]">Réflexes terrain</span>
+</div>
+<div class="space-y-2">
+${REAL_SITUATION_RULES.map(sit => `
+<details class="group rounded-2xl bg-[#f4f6f8] border border-[#dde4ea] overflow-hidden">
+<summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 text-xs font-bold text-[#0f1f2e] hover:bg-[#e8edf2]/70">
+<div class="flex items-center gap-2 min-w-0">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${escapeHtml(sit.badge)}</span>
+<span class="truncate">${escapeHtml(sit.title)}</span>
+</div>
+<i class="fa-solid fa-chevron-down text-[10px] text-[#64748b] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+</summary>
+<div class="px-3.5 pb-3 pt-1.5 text-[11.5px] text-[#172c40] leading-relaxed border-t border-[#dde4ea]/70">
+${escapeHtml(sit.summary)}
+</div>
+</details>
+`).join('')}
+</div>
+</div>
+</div>
+`;
+}
+if (state.rulesSubView === 'regles' && state.rulesStep === 'chapter-detail') {
+const ch = RULES_CHAPTERS.find(c => c.id === state.selectedRuleChapterId) || RULES_CHAPTERS[0];
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Règles & Étiquette', "openRulesSubView('regles')")}
+${renderRuleChapterSwitcherHTML(ch.id)}
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-1">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Chapitre ${ch.number}</div>
+<h2 class="text-base font-bold text-[#0f1f2e] leading-snug">${escapeHtml(ch.title)}</h2>
+<p class="text-[11.5px] text-[#64748b]">${escapeHtml(ch.subtitle)}</p>
+</div>
+<div class="space-y-2.5">
+${ch.entries.map(e => `
+<div class="bg-[#ffffff] rounded-2xl p-3.5 shadow-sm border border-[#dde4ea] space-y-1">
+<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(e.topic)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${escapeHtml(e.text)}</p>
+</div>
+`).join('')}
+</div>
+</div>
+`;
+}
+if (state.rulesSubView === 'lexique' && state.rulesStep === 'lexique-detail') {
+const cat = LEXIQUE_CATEGORIES.find(c => c.id === state.selectedLexiqueCategoryId) || LEXIQUE_CATEGORIES[0];
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Lexique Golf', "openRulesSubView('lexique')")}
+${renderLexiqueCategorySwitcherHTML(cat.id)}
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] space-y-1">
+<div class="text-[10px] font-extrabold uppercase tracking-wider text-lime-700">Catégorie ${cat.number} • ${cat.entries.length} termes</div>
+<h2 class="text-base font-bold text-[#0f1f2e] leading-snug">${escapeHtml(cat.title)}</h2>
+</div>
+<div class="bg-[#ffffff] rounded-3xl p-4 shadow-sm border border-[#dde4ea] divide-y divide-[#e8edf2]">
+${cat.entries.map(e => `
+<div class="py-2.5 first:pt-0 last:pb-0">
+<div class="text-xs font-extrabold text-[#0f1f2e]">${escapeHtml(e.term)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed mt-0.5">${escapeHtml(e.def)}</p>
+</div>
+`).join('')}
+</div>
+</div>
+`;
+}
+if (state.rulesSubView === 'regles') {
+const q = normalizeText(state.rulesSearchQuery);
+const filteredChapters = RULES_CHAPTERS.map(ch => {
+if (!q) return ch;
+const matches = ch.entries.filter(e =>
+normalizeText(e.topic).includes(q) ||
+normalizeText(e.text).includes(q) ||
+normalizeText(e.keywords).includes(q) ||
+normalizeText(ch.title).includes(q)
+);
+return matches.length ? { ...ch, entries: matches } : null;
+}).filter(Boolean);
+const matchCount = filteredChapters.reduce((sum, ch) => sum + ch.entries.length, 0);
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Règles & Lexique', 'backToRulesMenu()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">⚖️ Règles &amp; Étiquette</h2>
+<p class="text-xs text-[#64748b]">6 chapitres • ${totalRulesEntries} points officiels</p>
+</div>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass text-xs text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+<input id="rules-search-input" type="search" value="${escapeHtml(state.rulesSearchQuery)}"
+oninput="updateRulesSearch(this.value)"
+placeholder="Rechercher : drop, bunker, provisoire, 40s..."
+class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-[#ffffff] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] placeholder:text-[#94a3b8] focus:outline-none focus:border-lime-600 shadow-sm" />
+${state.rulesSearchQuery ? `
+<button onclick="clearRulesSearch()" aria-label="Effacer la recherche"
+class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0f1f2e] text-xs">
+<i class="fa-solid fa-xmark"></i>
+</button>
+` : ''}
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-semibold text-[#64748b]">
+${q ? `${matchCount} résultat${matchCount > 1 ? 's' : ''}` : `${RULES_CHAPTERS.length} chapitres`}
+</span>
+${!q ? `
+<button onclick="toggleAllRuleChapters()" class="text-[11px] font-extrabold text-[#3f6212] hover:underline">
+${state.allRuleChaptersExpanded ? 'Tout replier' : 'Tout déplier'}
+</button>
+` : ''}
+</div>
+${filteredChapters.length === 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] text-xs text-[#64748b]">
+Aucune règle trouvée pour « ${escapeHtml(state.rulesSearchQuery)} ».
+</div>
+` : `
+<div class="space-y-2.5">
+${filteredChapters.map((ch, idx) => `
+<details class="group bg-[#ffffff] rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden" ${(q || state.allRuleChaptersExpanded || idx === 0) ? 'open' : ''}>
+<summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-2.5 hover:bg-[#f4f6f8]/60">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">Ch. ${ch.number}</span>
+<span class="text-sm font-bold text-[#0f1f2e] truncate">${escapeHtml(ch.title)}</span>
+</div>
+<p class="text-[11px] text-[#64748b] mt-0.5 truncate">${escapeHtml(ch.subtitle)}</p>
+</div>
+<i class="fa-solid fa-chevron-down text-[11px] text-[#94a3b8] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+</summary>
+<div class="px-4 pb-4 pt-2 border-t border-[#e8edf2] space-y-2.5">
+${ch.entries.map(e => `
+<div class="bg-[#f4f6f8] rounded-2xl p-3 border border-[#dde4ea]">
+<div class="text-xs font-extrabold text-[#0f1f2e] mb-0.5">${highlightTerm(e.topic, state.rulesSearchQuery)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed">${highlightTerm(e.text, state.rulesSearchQuery)}</p>
+</div>
+`).join('')}
+<button onclick="selectRuleChapter('${ch.id}')" class="text-[11px] font-extrabold text-[#3f6212] hover:underline">
+Ouvrir en fiche dédiée →
+</button>
+</div>
+</details>
+`).join('')}
+</div>
+`}
+</div>
+`;
+}
+const q = normalizeText(state.lexiqueSearchQuery);
+const catFilter = state.lexiqueCategoryFilter;
+const filteredLexCats = LEXIQUE_CATEGORIES
+.filter(cat => catFilter === 'ALL' || cat.id === catFilter)
+.map(cat => {
+if (!q) return cat;
+const matches = cat.entries.filter(e =>
+normalizeText(e.term).includes(q) ||
+normalizeText(e.def).includes(q) ||
+normalizeText(cat.title).includes(q)
+);
+return matches.length ? { ...cat, entries: matches } : null;
+})
+.filter(Boolean);
+const lexMatchCount = filteredLexCats.reduce((sum, cat) => sum + cat.entries.length, 0);
+return `
+<div class="view-fade space-y-3.5">
+${renderBackButtonHTML('Règles & Lexique', 'backToRulesMenu()')}
+<div>
+<h2 class="text-lg font-bold text-[#0f1f2e]">📚 Lexique Golf</h2>
+<p class="text-xs text-[#64748b]">${LEXIQUE_CATEGORIES.length} catégories • ${totalLexiqueEntries} termes</p>
+</div>
+<div class="bg-[#ffffff] rounded-2xl p-3 border border-[#dde4ea] text-[11.5px] text-[#172c40] leading-relaxed">
+${escapeHtml(LEXIQUE_INTRO)}
+</div>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass text-xs text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+<input id="lexique-search-input" type="search" value="${escapeHtml(state.lexiqueSearchQuery)}"
+oninput="updateLexiqueSearch(this.value)"
+placeholder="Rechercher un terme : draw, GIR, mulligan, slope..."
+class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-[#ffffff] border border-[#dde4ea] text-xs font-medium text-[#0f1f2e] placeholder:text-[#94a3b8] focus:outline-none focus:border-lime-600 shadow-sm" />
+${state.lexiqueSearchQuery ? `
+<button onclick="clearLexiqueSearch()" aria-label="Effacer la recherche"
+class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0f1f2e] text-xs">
+<i class="fa-solid fa-xmark"></i>
+</button>
+` : ''}
+</div>
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+<button onclick="setLexiqueCategoryFilter('ALL')"
+class="min-h-[32px] px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${catFilter === 'ALL' ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+Toutes
+</button>
+${LEXIQUE_CATEGORIES.map(cat => {
+const active = catFilter === cat.id;
+return `
+<button onclick="setLexiqueCategoryFilter('${cat.id}')"
+class="min-h-[32px] px-3 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0f1f2e] text-lime-300 border-[#0f1f2e]' : 'bg-[#ffffff] text-[#172c40] border-[#dde4ea] hover:bg-[#e2e8f0]'}">
+${cat.number}. ${escapeHtml(cat.shortLabel)}
+</button>
+`;
+}).join('')}
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-semibold text-[#64748b]">
+${q ? `${lexMatchCount} terme${lexMatchCount > 1 ? 's' : ''}` : `${filteredLexCats.length} catégorie${filteredLexCats.length > 1 ? 's' : ''}`}
+</span>
+${!q ? `
+<button onclick="toggleAllLexique()" class="text-[11px] font-extrabold text-[#3f6212] hover:underline">
+${state.allLexiqueExpanded ? 'Tout replier' : 'Tout déplier'}
+</button>
+` : ''}
+</div>
+${filteredLexCats.length === 0 ? `
+<div class="bg-[#ffffff] rounded-3xl p-6 text-center border border-[#dde4ea] text-xs text-[#64748b]">
+Aucun terme trouvé pour « ${escapeHtml(state.lexiqueSearchQuery)} ».
+</div>
+` : `
+<div class="space-y-2.5">
+${filteredLexCats.map((cat, idx) => `
+<details class="group bg-[#ffffff] rounded-3xl border border-[#dde4ea] shadow-sm overflow-hidden" ${(q || state.allLexiqueExpanded || catFilter !== 'ALL' || idx === 0) ? 'open' : ''}>
+<summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-2.5 hover:bg-[#f4f6f8]/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0f1f2e] text-lime-300 shrink-0">${cat.number}</span>
+<span class="text-sm font-bold text-[#0f1f2e] truncate">${escapeHtml(cat.title)}</span>
+</div>
+<i class="fa-solid fa-chevron-down text-[11px] text-[#94a3b8] transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+</summary>
+<div class="px-4 pb-4 pt-2 border-t border-[#e8edf2] divide-y divide-[#e8edf2]">
+${cat.entries.map(e => `
+<div class="py-2 first:pt-0 last:pb-0">
+<div class="text-xs font-extrabold text-[#0f1f2e]">${highlightTerm(e.term, state.lexiqueSearchQuery)}</div>
+<p class="text-xs text-[#172c40] leading-relaxed mt-0.5">${highlightTerm(e.def, state.lexiqueSearchQuery)}</p>
+</div>
+`).join('')}
+<button onclick="selectLexiqueCategory('${cat.id}')" class="pt-2 text-[11px] font-extrabold text-[#3f6212] hover:underline">
+Ouvrir la catégorie →
+</button>
+</div>
+</details>
+`).join('')}
+</div>
+`}
+</div>
+`;
+}
+
+// =========================================================================
+// 11. GÉNÉRATION DES ICÔNES PWA (FOX LOGO) & INITIALISATION
+// =========================================================================
+function initFoxPwaIcons() {
+const svgEl = document.getElementById('swingo-logo-svg');
+if (!svgEl) return;
+try {
+const svgData = new XMLSerializer().serializeToString(svgEl);
+const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+const url = URL.createObjectURL(svgBlob);
+const img = new Image();
+img.onload = () => {
+const canvas = document.createElement('canvas');
+canvas.width = 512;
+canvas.height = 512;
+const ctx = canvas.getContext('2d');
+const r = 108;
+ctx.beginPath();
+ctx.moveTo(r, 0);
+ctx.lineTo(512 - r, 0);
+ctx.quadraticCurveTo(512, 0, 512, r);
+ctx.lineTo(512, 512 - r);
+ctx.quadraticCurveTo(512, 512, 512 - r, 512);
+ctx.lineTo(r, 512);
+ctx.quadraticCurveTo(0, 512, 0, 512 - r);
+ctx.lineTo(0, r);
+ctx.quadraticCurveTo(0, 0, r, 0);
+ctx.closePath();
+ctx.fillStyle = '#0f1f2e';
+ctx.fill();
+ctx.clip();
+const pad = 42;
+ctx.drawImage(img, pad, pad, 512 - pad * 2, 512 - pad * 2);
+const pngDataUrl = canvas.toDataURL('image/png');
+const fav = document.getElementById('app-icon');
+const apple = document.getElementById('apple-touch-icon');
+if (fav) fav.href = pngDataUrl;
+if (apple) apple.href = pngDataUrl;
+const manifest = {
+name: 'SWINGO — Ton partenaire de jeu',
+short_name: 'Swingo',
+start_url: '.',
+display: 'standalone',
+background_color: '#0f1f2e',
+theme_color: '#0f1f2e',
+icons: [
+{ src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+]
+};
+const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+const manifestLink = document.getElementById('app-manifest');
+if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+URL.revokeObjectURL(url);
+};
+img.src = url;
+} catch (e) {}
+}
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') closeCoursePicker();
+});
+document.addEventListener('DOMContentLoaded', () => {
+initFoxPwaIcons();
+renderView('home');
+fetchLiveWeather(false);
+});
+</script>
+</body>
+</html>
